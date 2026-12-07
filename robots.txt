@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brevia-dev.github.io/sitemap.xml
