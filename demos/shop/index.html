@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterkit Business Supplies</title>
+<meta name="description" content="Demo online store for a fictional business supplies shop, designed and built by Brevia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shop owner restocking between customers, wants the right item, the real price, fast
+   IDEA a supply depot: kraft cardboard, black stencil, shipping labels; prices behave like a trade counter (volume tiers, VAT on or off)
+   PICTURE the counter itself drawn large: card reader, receipt printer, stacked boxes, tape
+   COLOUR kraft #c99a5b, ink #151515, label white #fffdf8, go green #1d7a46, alert #d9391b
+   TYPE Archivo 800 + Inter
+   LAYOUT laptop: promise left, counter scene right in a kraft band, then filters left and product grid right; phone: scene, chips, 2-column grid, cart bar */
+:root{color-scheme:light;--bg:#f4f1ea;--paper:#fffdf8;--kraft:#c99a5b;--kraftD:#a77a40;--ink:#151515;--mute:#5f5b54;--line:#dcd5c7;--go:#1d7a46;--alert:#d9391b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:7px 16px}
+.demo a{color:#fff;font-weight:600}
+.ship{background:var(--go);color:#fff;font-size:14px;text-align:center;padding:7px 16px;font-weight:500}
+.ship b{font-variant-numeric:tabular-nums}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.hd{max-width:1320px;margin:0 auto;padding:12px max(3vw,16px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.03em}
+.logo i{width:30px;height:30px;background:var(--kraft);border:2px solid var(--ink);position:relative}
+.logo i::after{content:"";position:absolute;left:-2px;right:-2px;top:9px;height:6px;background:var(--ink)}
+.srch{display:flex;border:2px solid var(--ink);background:#fff;max-width:620px;width:100%;justify-self:center}
+.srch input{flex:1;border:0;padding:9px 12px;font-size:16px;background:transparent;min-width:0}
+.srch input:focus{outline:none}
+.srch:focus-within{outline:3px solid var(--kraft)}
+.tools{display:flex;align-items:center;gap:10px}
+.vat{display:flex;border:1px solid var(--line);font-size:13px}
+.vat button{border:0;background:#fff;padding:7px 10px;cursor:pointer;min-height:36px}
+.vat button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cartbtn{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;padding:7px 14px;cursor:pointer;font-weight:600;min-height:42px}
+.cartbtn b{background:var(--kraft);color:var(--ink);min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--kraft);outline-offset:2px}
+.hero{background:var(--kraft);border-bottom:2px solid var(--ink)}
+.hero .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:end;padding:28px max(3vw,16px) 0}
+.hero h1{font-size:clamp(40px,5vw,68px);margin-bottom:14px}
+.hero p{font-size:17px;max-width:30em;margin:0 0 20px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin:0 0 0;padding:0}
+.perks li{list-style:none;padding:12px 12px 14px 0;font-size:14px}
+.perks b{display:block;font-family:Archivo,sans-serif;font-size:15px}
+.scene{height:clamp(230px,30vw,360px)}
+.scene svg{width:100%;height:100%;display:block}
+.main{max-width:1320px;margin:0 auto;padding:24px max(3vw,16px) 48px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+aside.f{position:sticky;top:84px;display:grid;gap:18px}
+.f h3{font-size:15px;margin-bottom:8px}
+.cats{display:grid;gap:2px}
+.cats button{display:flex;justify-content:space-between;border:0;background:none;text-align:left;padding:7px 8px;cursor:pointer;min-height:36px}
+.cats button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+.cats span{opacity:.6;font-variant-numeric:tabular-nums}
+.chk{display:flex;gap:8px;align-items:center;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.range{display:grid;gap:6px}
+.range input{accent-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.bar h2{font-size:26px}
+.bar select{border:1px solid var(--line);background:#fff;padding:8px 10px;min-height:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--ink)}
+.pic{background:#efe9dd;aspect-ratio:5/4;position:relative}
+.pic svg{width:100%;height:100%;display:block}
+.flag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:3px 8px}
+.flag.low{background:var(--alert)}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.sku{font-size:12px;color:var(--mute)}
+.cb h3{font-family:Inter,sans-serif;font-weight:600;font-size:15px;letter-spacing:0;line-height:1.3}
+.pr{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px}
+.pr b{font-family:Archivo,sans-serif;font-size:21px;font-variant-numeric:tabular-nums}
+.pr small{color:var(--mute);font-size:12px}
+.tier{font-size:12px;color:var(--go);font-weight:600}
+.stock{font-size:12px;display:flex;align-items:center;gap:6px}
+.stock::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--go)}
+.stock.lo::before{background:var(--alert)}
+.add{margin-top:10px;border:2px solid var(--ink);background:#fff;font-weight:600;padding:8px;cursor:pointer;min-height:42px}
+.add:hover{background:var(--ink);color:#fff}
+.empty{grid-column:1/-1;padding:40px;text-align:center;background:var(--paper);border:1px dashed var(--line)}
+dialog{border:2px solid var(--ink);padding:0;background:var(--paper);color:var(--ink);width:min(860px,calc(100vw - 20px));max-height:calc(100svh - 20px)}
+dialog::backdrop{background:rgba(20,18,14,.55)}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pd .pic{aspect-ratio:auto;min-height:300px}
+.pdb{padding:22px;display:grid;gap:12px;align-content:start}
+.pdb h2{font-size:28px}
+.x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:var(--paper);font-size:24px;cursor:pointer;z-index:2}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:#fff;padding:7px 12px;cursor:pointer;min-height:40px}
+.opts button[aria-pressed=true]{border:2px solid var(--ink);font-weight:600}
+table.tiers{border-collapse:collapse;width:100%;font-size:14px}
+.tiers td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.tiers td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiers tr.on td{font-weight:700;background:#f1eadb}
+.qty{display:inline-flex;border:1px solid var(--ink)}
+.qty button{width:40px;height:42px;border:0;background:#fff;font-size:18px;cursor:pointer}
+.qty input{width:56px;border:0;text-align:center;font-weight:600;font-size:16px;-moz-appearance:textfield}
+.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;padding:10px 18px;cursor:pointer;min-height:46px}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.go{background:var(--go);border-color:var(--go)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--paper);border-left:2px solid var(--ink);z-index:30;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.shade{position:fixed;inset:0;background:rgba(20,18,14,.45);z-index:25;display:none}
+.shade.on{display:block}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dl{flex:1;overflow:auto;padding:6px 18px}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.li .pic{aspect-ratio:1/1}
+.li h4{margin:0;font-size:14px;font-weight:600}
+.li small{color:var(--mute);display:block}
+.li .qty button{width:32px;height:32px}
+.li .qty input{width:40px;font-size:14px}
+.li .rm{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;padding:4px 0}
+.free{padding:12px 18px;border-top:1px solid var(--line);font-size:14px}
+.free .track{height:8px;background:#e9e2d3;margin-top:6px}
+.free .track i{display:block;height:100%;background:var(--go);transition:width .3s}
+.sum{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between}
+.sum .t{font-family:Archivo,sans-serif;font-weight:800;font-size:22px;margin-top:4px}
+.co{display:grid;gap:10px;padding:14px 18px}
+.co label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.co input{border:1px solid #bfb7a6;padding:9px 10px;font-size:16px;background:#fff;min-height:44px}
+.co input.bad{border-color:var(--alert)}
+.err{color:var(--alert);font-size:14px;font-weight:600;min-height:1.3em}
+.ok{text-align:center;padding:30px 20px}
+.ok .ref{font-family:Archivo,sans-serif;font-size:26px;border:2px dashed var(--ink);display:inline-block;padding:6px 14px;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:40;transition:.25s;font-size:14px;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{background:var(--ink);color:#cfc8bb;font-size:13px}
+footer .in{max-width:1320px;margin:0 auto;padding:24px max(3vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:#fff}
+.chips{display:none}
+@media(prefers-reduced-motion:reduce){.drawer,.toast,.free .track i{transition:none}}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}aside.f{display:none}.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}.chips button{flex:none;border:1px solid var(--line);background:#fff;padding:7px 12px;min-height:40px;cursor:pointer;white-space:nowrap}.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}}
+@media(max-width:760px){.hd{grid-template-columns:auto auto;}.srch{grid-column:1/-1;order:3;max-width:none}.tools{justify-self:end}.vat{display:none}.hero .in{grid-template-columns:minmax(0,1fr)}.scene{order:-1;height:210px}.perks{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.perks li{font-size:12px}.pd{grid-template-columns:minmax(0,1fr)}.pd .pic{min-height:200px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb{padding:10px}.pr b{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="demo">Demo online store for a fictional company, designed and built by <a href="https://brevia-dev.github.io/">Brevia</a>. Want a shop like this? <a href="https://brevia-dev.github.io/#contact">Get a quote</a></div>
+<div class="ship" id="ship">Order in the next <b id="cd">--</b> and it ships today. Free delivery from €150.</div>
+<header><div class="hd">
+  <a class="logo" href="#top"><i></i>Counterkit</a>
+  <form class="srch" id="sf" role="search"><input id="q" type="search" placeholder="Search boxes, labels, card readers…" aria-label="Search products"><button class="btn" type="submit" style="min-height:40px;padding:6px 14px">Search</button></form>
+  <div class="tools">
+    <div class="vat" role="group" aria-label="Show prices"><button type="button" data-v="ex" aria-pressed="true">Excl. VAT</button><button type="button" data-v="inc" aria-pressed="false">Incl. VAT</button></div>
+    <button class="cartbtn" id="cartBtn" type="button" aria-label="Open cart">Cart <b id="cartN">0</b></button>
+  </div>
+</div></header>
+
+<section class="hero" id="top"><div class="in">
+  <div>
+    <h1>Everything behind the counter.</h1>
+    <p>Packaging, labels and payment hardware for small shops, cafés and online sellers. Business prices that drop as you order more.</p>
+    <ul class="perks"><li><b>Ships today</b>order before 16:00</li><li><b>Volume pricing</b>on every product</li><li><b>VAT invoice</b>with every order</li></ul>
+  </div>
+  <div class="scene"><svg id="scene" viewBox="0 50 700 310" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg></div>
+</div></section>
+
+<div class="main">
+  <aside class="f" aria-label="Filters">
+    <div><h3>Category</h3><div class="cats" id="cats"></div></div>
+    <div class="range"><h3 style="margin:0">Max price</h3><input id="max" type="range" min="10" max="300" step="10" value="300" aria-label="Maximum price"><span id="maxL"></span></div>
+    <label class="chk"><input id="stockOnly" type="checkbox">In stock only</label>
+    <button class="btn alt" id="reset" type="button">Reset filters</button>
+  </aside>
+  <section>
+    <div class="chips" id="chips"></div>
+    <div class="bar"><h2 id="title">All products</h2><div style="display:flex;gap:10px;align-items:center"><span id="count" style="color:var(--mute);font-size:14px"></span><select id="sort" aria-label="Sort"><option value="pop">Most ordered</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="az">Name A–Z</option></select></div></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<dialog id="pdlg"><button class="x" type="button" id="px" aria-label="Close">×</button><div class="pd" id="pd"></div></dialog>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Cart"><div class="dh"><h2 style="font-size:22px">Your cart</h2><button class="x" style="position:static" type="button" id="dx" aria-label="Close cart">×</button></div><div id="dbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="in"><span>Counterkit is a fictional company. Products, prices and stock are sample content.</span><span>Online store by <a href="https://brevia-dev.github.io/">Brevia</a></span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VAT=.21;let vatOn=false;
+const money=n=>"€"+(vatOn?n*(1+VAT):n).toFixed(2);
+
+/* ---------- product drawings (200x160) ---------- */
+const sh=`<ellipse cx="100" cy="140" rx="70" ry="9" fill="#000" opacity=".12"/>`;
+const D={
+ box:(c="#c99a5b")=>`${sh}<path d="M40 60l60-24 60 24v62l-60 24-60-24z" fill="${c}"/><path d="M40 60l60 24v62l-60-24z" fill="#000" opacity=".12"/><path d="M100 84l60-24v62l-60 24z" fill="#000" opacity=".24"/><path d="M40 60l60-24 60 24-60 24z" fill="#fff" opacity=".12"/><path d="M70 48l60 24v8l-60-24z" fill="#e9dcc4"/>`,
+ mailer:()=>`${sh}<rect x="46" y="34" width="108" height="100" rx="4" fill="#d8b98a"/><path d="M46 34h108v26l-54 20-54-20z" fill="#c4a06a"/><rect x="62" y="96" width="60" height="22" fill="#fffdf8"/><path d="M68 104h40M68 110h28" stroke="#151515" stroke-width="2"/>`,
+ tape:()=>`${sh}<circle cx="100" cy="88" r="46" fill="#c99a5b"/><circle cx="100" cy="88" r="46" fill="none" stroke="#a77a40" stroke-width="6"/><circle cx="100" cy="88" r="22" fill="#efe9dd"/><circle cx="100" cy="88" r="22" fill="none" stroke="#7d5a2c" stroke-width="3"/><path d="M146 88h30v10h-32z" fill="#c99a5b"/>`,
+ printer:()=>`${sh}<path d="M78 40h44v22H78z" fill="#fffdf8" stroke="#ccc4b3"/><path d="M86 48h28M86 54h18" stroke="#151515" stroke-width="2"/><rect x="46" y="60" width="108" height="66" rx="10" fill="#2b2b2b"/><rect x="46" y="60" width="108" height="16" rx="8" fill="#3a3a3a"/><rect x="72" y="58" width="56" height="6" fill="#111"/><circle cx="138" cy="108" r="5" fill="#1d7a46"/><rect x="58" y="104" width="30" height="6" rx="3" fill="#555"/>`,
+ labels:()=>`${sh}<circle cx="86" cy="88" r="44" fill="#fffdf8" stroke="#d6cfc1" stroke-width="2"/><circle cx="86" cy="88" r="16" fill="#c99a5b"/><path d="M86 44h74v36H86" fill="#fffdf8" stroke="#d6cfc1" stroke-width="2"/><rect x="96" y="50" width="56" height="24" fill="none" stroke="#151515" stroke-width="1.5"/><path d="M102 58h30M102 64h40M102 70h22" stroke="#151515" stroke-width="2"/>`,
+ reader:()=>`${sh}<rect x="66" y="22" width="68" height="114" rx="12" fill="#1f1f1f"/><rect x="74" y="32" width="52" height="34" rx="4" fill="#9fd4b4"/><text x="100" y="54" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#123">€24.50</text>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${78+c*16}" y="${76+r*14}" width="12" height="9" rx="2" fill="#4a4a4a"/>`).join("")).join("")}<rect x="78" y="118" width="44" height="9" rx="2" fill="#1d7a46"/>`,
+ receipt:()=>`${sh}<path d="M80 24h40v40H80z" fill="#fffdf8" stroke="#d6cfc1"/><path d="M86 34h28M86 42h20M86 50h24" stroke="#151515" stroke-width="2"/><rect x="50" y="60" width="100" height="70" rx="8" fill="#e7e2d8"/><rect x="50" y="60" width="100" height="18" rx="8" fill="#d2ccc0"/><rect x="74" y="58" width="52" height="6" fill="#8f8a80"/><circle cx="134" cy="112" r="5" fill="#1d7a46"/>`,
+ rolls:()=>`${sh}${[[60,92],[100,92],[140,92],[80,62],[120,62]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]+26}" rx="20" ry="8" fill="#e5e0d6"/><rect x="${p[0]-20}" y="${p[1]}" width="40" height="26" fill="#fffdf8"/><ellipse cx="${p[0]}" cy="${p[1]}" rx="20" ry="8" fill="#f4f1ea" stroke="#d6cfc1"/><ellipse cx="${p[0]}" cy="${p[1]}" rx="6" ry="2.5" fill="#a77a40"/>`).join("")}`,
+ drawer:()=>`${sh}<path d="M30 80l70-26 70 26v40l-70 26-70-26z" fill="#2b2b2b"/><path d="M30 80l70 26v40l-70-26z" fill="#000" opacity=".25"/><path d="M30 80l70-26 70 26-70 26z" fill="#3c3c3c"/><path d="M60 104l40 15" stroke="#777" stroke-width="5" stroke-linecap="round"/>`,
+ scanner:()=>`${sh}<path d="M60 50h70l20 20-12 12-30-6-20 50H70l14-50H60z" fill="#232323"/><path d="M130 50l20 20" stroke="#d9391b" stroke-width="4"/><path d="M150 70l24-8" stroke="#d9391b" stroke-width="2" opacity=".6"/><rect x="88" y="62" width="24" height="5" fill="#555"/>`,
+ aframe:()=>`${sh}<path d="M62 136l26-108h24l26 108" fill="none" stroke="#7d5a2c" stroke-width="8"/><path d="M76 40h48l14 80H62z" fill="#2c3a33"/><path d="M84 58h32M80 72h40M86 86h28" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round"/><text x="100" y="108" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#f2c94c">OPEN</text>`,
+ neon:()=>`${sh}<rect x="34" y="44" width="132" height="72" rx="14" fill="#1b1b1b"/><text x="100" y="92" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="34" fill="none" stroke="#ff5a4e" stroke-width="2.5">OPEN</text><path d="M100 44V20" stroke="#555" stroke-width="2"/>`,
+ stickers:()=>`${sh}<circle cx="78" cy="76" r="34" fill="#151515"/><text x="78" y="82" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#fffdf8">YOUR</text><circle cx="126" cy="96" r="30" fill="#1d7a46"/><text x="126" y="101" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="14" fill="#fff">LOGO</text><circle cx="112" cy="48" r="18" fill="#c99a5b"/>`,
+ tissue:()=>`${sh}<path d="M44 120l20-70h72l20 70z" fill="#efe1cf"/><path d="M64 50l36 30 36-30" fill="none" stroke="#d4bfa2" stroke-width="2"/><path d="M50 120l18-60M150 120l-18-60" stroke="#e3d3bc" stroke-width="2"/><rect x="40" y="118" width="120" height="12" fill="#c99a5b"/>`
+};
+const art=(k,arg)=>`<svg viewBox="0 0 200 160" aria-hidden="true">${D[k](arg)}</svg>`;
+
+/* ---------- catalogue ---------- */
+const CATS=[["pack","Packaging"],["label","Labels and printing"],["pay","Payment and checkout"],["shop","Shopfront"]];
+const P=[
+ {id:"BX",cat:"pack",name:"Shipping boxes, pack of 25",draw:"box",price:18.9,tiers:[[1,18.9],[5,16.9],[10,14.5]],stock:240,pop:98,vars:[["S","S · 20×15×10 cm",0],["M","M · 30×20×15 cm",4],["L","L · 40×30×20 cm",9]]},
+ {id:"MB",cat:"pack",name:"Kraft mailer bags, pack of 100",draw:"mailer",price:24.5,tiers:[[1,24.5],[4,21.9],[10,19.5]],stock:130,pop:80,vars:[["S","Small · 22×30 cm",0],["L","Large · 32×42 cm",6]]},
+ {id:"TP",cat:"pack",name:"Paper packing tape, 6 rolls",draw:"tape",price:16.4,tiers:[[1,16.4],[5,14.9],[12,12.9]],stock:410,pop:91},
+ {id:"TS",cat:"pack",name:"Tissue paper, 240 sheets",draw:"tissue",price:21,tiers:[[1,21],[3,18.9]],stock:6,pop:40},
+ {id:"LP",cat:"label",name:"Thermal label printer, 4 inch",draw:"printer",price:159,tiers:[[1,159],[3,149]],stock:18,pop:77},
+ {id:"LB",cat:"label",name:"Shipping labels 100×150, 500 per roll",draw:"labels",price:14.9,tiers:[[1,14.9],[5,12.9],[10,10.9]],stock:520,pop:95},
+ {id:"ST",cat:"label",name:"Logo stickers, 250 printed",draw:"stickers",price:49,tiers:[[1,49],[2,44],[4,39]],stock:999,pop:66,vars:[["38","Round 38 mm",0],["50","Round 50 mm",12]]},
+ {id:"CR",cat:"pay",name:"Card reader, contactless and chip",draw:"reader",price:79,tiers:[[1,79],[3,72]],stock:42,pop:89},
+ {id:"RP",cat:"pay",name:"Receipt printer, USB and Bluetooth",draw:"receipt",price:129,tiers:[[1,129],[3,119]],stock:3,pop:58},
+ {id:"RR",cat:"pay",name:"Receipt paper rolls 57 mm, box of 20",draw:"rolls",price:13.5,tiers:[[1,13.5],[5,11.9],[10,9.9]],stock:300,pop:84},
+ {id:"CD",cat:"pay",name:"Cash drawer, 5 notes and 8 coins",draw:"drawer",price:89,tiers:[[1,89]],stock:0,pop:35},
+ {id:"BS",cat:"pay",name:"Barcode scanner, wireless",draw:"scanner",price:64,tiers:[[1,64],[3,58]],stock:27,pop:52},
+ {id:"AF",cat:"shop",name:"Pavement A-board with chalk markers",draw:"aframe",price:119,tiers:[[1,119]],stock:9,pop:44},
+ {id:"NS",cat:"shop",name:"LED Open sign, low energy",draw:"neon",price:59,tiers:[[1,59],[3,52]],stock:31,pop:61}
+];
+const unit=(p,q,v)=>{let u=p.tiers[0][1];p.tiers.forEach(t=>{if(q>=t[0])u=t[1]});const add=p.vars?(p.vars.find(x=>x[0]===v)||p.vars[0])[2]:0;return u+add};
+
+/* ---------- state ---------- */
+let cat="all",q="",max=300,stockOnly=false,sort="pop";
+let cart=[];try{cart=JSON.parse(localStorage.getItem("ck-cart")||"[]").filter(l=>P.some(p=>p.id===l.id))}catch(e){}
+const save=()=>{try{localStorage.setItem("ck-cart",JSON.stringify(cart))}catch(e){}};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2200)};
+
+function drawFilters(){
+  const all=[["all","All products"],...CATS];
+  const n=c=>c==="all"?P.length:P.filter(p=>p.cat===c).length;
+  $("cats").innerHTML=all.map(c=>`<button type="button" aria-pressed="${cat===c[0]}" data-c="${c[0]}">${c[1]}<span>${n(c[0])}</span></button>`).join("");
+  $("chips").innerHTML=all.map(c=>`<button type="button" aria-pressed="${cat===c[0]}" data-c="${c[0]}">${c[1]}</button>`).join("");
+  $("maxL").textContent=max>=300?"Any price":`Up to ${money(max)}`;
+}
+function drawGrid(){
+  const qq=q.trim().toLowerCase();
+  let list=P.filter(p=>(cat==="all"||p.cat===cat)&&p.price<=max&&(!stockOnly||p.stock>0)&&(!qq||(p.name+" "+p.id+" "+CATS.find(c=>c[0]===p.cat)[1]).toLowerCase().includes(qq)));
+  list.sort(sort==="lo"?(a,b)=>a.price-b.price:sort==="hi"?(a,b)=>b.price-a.price:sort==="az"?(a,b)=>a.name.localeCompare(b.name):(a,b)=>b.pop-a.pop);
+  $("title").textContent=qq?`Results for “${q.trim()}”`:cat==="all"?"All products":CATS.find(c=>c[0]===cat)[1];
+  $("count").textContent=`${list.length} product${list.length===1?"":"s"}`;
+  $("grid").innerHTML=list.length?list.map(p=>{const best=p.tiers[p.tiers.length-1];
+    return `<article class="card" data-id="${p.id}" tabindex="0" aria-label="${esc(p.name)}"><div class="pic">${art(p.draw)}${p.stock===0?`<span class="flag">Back in 5 days</span>`:p.stock<10?`<span class="flag low">Only ${p.stock} left</span>`:p.pop>90?`<span class="flag">Best seller</span>`:""}</div>
+    <div class="cb"><span class="sku">SKU CK-${p.id}</span><h3>${esc(p.name)}</h3>${p.tiers.length>1?`<span class="tier">From ${money(best[1])} for ${best[0]}+</span>`:""}
+    <div class="pr"><b>${money(p.price)}</b><small>${vatOn?"incl. VAT":"excl. VAT"}</small></div>
+    <span class="stock ${p.stock<10?"lo":""}">${p.stock===0?"Out of stock, ships in 5 days":p.stock<10?`Low stock, ships today`:"In stock, ships today"}</span>
+    <button class="add" type="button" data-add="${p.id}">${p.vars?"Choose options":"Add to cart"}</button></div></article>`}).join("")
+   :`<div class="empty"><b>No product matches.</b><br>Try another word or <button class="btn alt" type="button" id="clr" style="margin-top:10px">reset filters</button></div>`;
+}
+function refresh(){drawFilters();drawGrid();drawCart()}
+
+/* ---------- product dialog ---------- */
+let cur=null,curV=null,curQ=1;
+function openP(id){cur=P.find(p=>p.id===id);curV=cur.vars?cur.vars[0][0]:null;curQ=1;drawP();$("pdlg").showModal()}
+function drawP(){const p=cur,u=unit(p,curQ,curV);
+  $("pd").innerHTML=`<div class="pic">${art(p.draw)}</div><div class="pdb"><span class="sku">SKU CK-${p.id}${curV?"-"+curV:""}</span><h2>${esc(p.name)}</h2>
+  <div class="pr" style="padding:0"><b style="font-size:30px">${money(u)}</b><small>per unit, ${vatOn?"incl.":"excl."} VAT</small></div>
+  ${p.vars?`<div><b style="font-size:14px">Size</b><div class="opts" id="pv" style="margin-top:6px">${p.vars.map(v=>`<button type="button" aria-pressed="${v[0]===curV}" data-v="${v[0]}">${esc(v[1])}${v[2]?` +${money(v[2])}`:""}</button>`).join("")}</div></div>`:""}
+  ${p.tiers.length>1?`<table class="tiers"><tbody>${p.tiers.map((t,i)=>{const nx=p.tiers[i+1];const on=curQ>=t[0]&&(!nx||curQ<nx[0]);return `<tr class="${on?"on":""}"><td>${nx?(nx[0]-1===t[0]?`${t[0]}`:`${t[0]} to ${nx[0]-1}`):`${t[0]} or more`}</td><td>${money(t[1]+(p.vars?(p.vars.find(x=>x[0]===curV)[2]):0))} each</td></tr>`}).join("")}</tbody></table>`:""}
+  <div class="buy"><div class="qty"><button type="button" id="qm" aria-label="Less">−</button><input id="qv" type="number" min="1" max="99" value="${curQ}" aria-label="Quantity"><button type="button" id="qp" aria-label="More">+</button></div>
+  <button class="btn" type="button" id="padd" ${p.stock===0?"disabled":""}>${p.stock===0?"Out of stock":`Add · ${money(u*curQ)}`}</button></div>
+  <span class="stock ${p.stock<10?"lo":""}">${p.stock===0?"Back in stock in 5 days":`${p.stock>500?"500+":p.stock} in stock at our warehouse`}</span>
+  ${curQ>1&&u<p.price?`<span class="tier">You save ${money((p.price+(p.vars?p.vars.find(x=>x[0]===curV)[2]:0)-u)*curQ)} with volume pricing</span>`:""}</div>`;
+  const pv=$("pv");if(pv)pv.onclick=e=>{const b=e.target.closest("button");if(b){curV=b.dataset.v;drawP()}};
+  $("qm").onclick=()=>{if(curQ>1){curQ--;drawP()}};$("qp").onclick=()=>{if(curQ<99){curQ++;drawP()}};
+  $("qv").onchange=e=>{curQ=Math.max(1,Math.min(99,Math.round(+e.target.value)||1));drawP()};
+  $("padd").onclick=()=>{addToCart(p.id,curV,curQ);$("pdlg").close();openCart()};
+}
+$("px").onclick=()=>$("pdlg").close();
+$("pdlg").addEventListener("click",e=>{if(e.target===$("pdlg"))$("pdlg").close()});
+
+/* ---------- cart ---------- */
+function addToCart(id,v,n){const l=cart.find(x=>x.id===id&&x.v===v);if(l)l.q=Math.min(99,l.q+n);else cart.push({id,v,q:n});save();drawCart();toast(`Added ${n} × ${P.find(p=>p.id===id).name}`)}
+const FREE=150;let step="cart";
+function totals(){const sub=cart.reduce((s,l)=>{const p=P.find(x=>x.id===l.id);return s+unit(p,l.q,l.v)*l.q},0);const shipC=sub>=FREE||!sub?0:7.9;return {sub,shipC,vat:(sub+shipC)*VAT,tot:(sub+shipC)*(1+VAT),save:cart.reduce((s,l)=>{const p=P.find(x=>x.id===l.id);return s+(unit(p,1,l.v)-unit(p,l.q,l.v))*l.q},0)}}
+function drawCart(){
+  const n=cart.reduce((s,l)=>s+l.q,0);$("cartN").textContent=n;
+  const t=totals(),b=$("dbody");
+  if(step==="done")return;
+  if(!cart.length){b.innerHTML=`<div class="ok"><p>Your cart is empty.</p><button class="btn" type="button" id="shopOn">Browse products</button></div>`;$("shopOn").onclick=closeCart;return}
+  const fx=n=>"€"+n.toFixed(2);
+  const lines=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);const u=unit(p,l.q,l.v);return `<div class="li"><div class="pic">${art(p.draw)}</div><div><h4>${esc(p.name)}</h4><small>${l.v?esc(p.vars.find(x=>x[0]===l.v)[1])+" · ":""}${fx(u)} each excl. VAT</small><div style="display:flex;gap:10px;align-items:center;margin-top:6px"><div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Less">−</button><input value="${l.q}" data-i="${i}" aria-label="Quantity" type="number" min="1" max="99"><button type="button" data-i="${i}" data-d="1" aria-label="More">+</button></div><button class="rm" type="button" data-rm="${i}">Remove</button></div></div><b style="font-variant-numeric:tabular-nums">${fx(u*l.q)}</b></div>`}).join("");
+  const left=Math.max(0,FREE-t.sub);
+  b.innerHTML=step==="cart"?`<div class="dl">${lines}</div>
+   <div class="free">${left>0?`Add <b>${fx(left)}</b> more for free delivery.`:`<b>Free delivery</b> unlocked.`}<div class="track"><i style="width:${Math.min(100,t.sub/FREE*100)}%"></i></div></div>
+   <div class="sum">${t.save>0?`<div style="color:var(--go)"><span>Volume savings</span><span>−${fx(t.save)}</span></div>`:""}<div><span>Subtotal excl. VAT</span><span>${fx(t.sub)}</span></div><div><span>Delivery</span><span>${t.shipC?fx(t.shipC):"Free"}</span></div><div><span>VAT 21%</span><span>${fx(t.vat)}</span></div><div class="t"><span>Total</span><span>${fx(t.tot)}</span></div>
+   <button class="btn go" type="button" id="toCo" style="margin-top:10px">Checkout</button></div>`
+  :`<form class="co" id="coF" novalidate><h3 style="font-size:18px">Delivery and invoice</h3>
+   <label for="cN">Company name<input id="cN" autocomplete="organization"></label><label for="cV">VAT number (optional)<input id="cV" placeholder="e.g. BE0123456789"></label>
+   <label for="cE">Email for the invoice<input id="cE" type="email" autocomplete="email"></label><label for="cA">Delivery address<input id="cA" autocomplete="street-address"></label>
+   <div class="err" id="cErr" role="alert"></div></form>
+   <div class="sum" style="margin-top:auto"><div><span>${n} item${n>1?"s":""}</span><span>${fx(t.sub)}</span></div><div><span>Delivery</span><span>${t.shipC?fx(t.shipC):"Free"}</span></div><div><span>VAT 21%</span><span>${fx(t.vat)}</span></div><div class="t"><span>Total</span><span>${fx(t.tot)}</span></div>
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn alt" type="button" id="back">Back</button><button class="btn go" type="button" id="place" style="flex:1">Place order · ${fx(t.tot)}</button></div></div>`;
+  if(step==="cart"){
+    b.querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{const l=cart[+x.dataset.i];l.q=Math.max(1,Math.min(99,l.q+(+x.dataset.d)));save();drawCart()});
+    b.querySelectorAll(".li input").forEach(x=>x.onchange=()=>{cart[+x.dataset.i].q=Math.max(1,Math.min(99,Math.round(+x.value)||1));save();drawCart()});
+    b.querySelectorAll("[data-rm]").forEach(x=>x.onclick=()=>{cart.splice(+x.dataset.rm,1);save();drawCart()});
+    $("toCo").onclick=()=>{step="co";drawCart();setTimeout(()=>$("cN").focus(),50)};
+  }else{
+    $("back").onclick=()=>{step="cart";drawCart()};
+    $("place").onclick=()=>{const f=["cN","cE","cA"].map($);f.forEach(x=>x.classList.remove("bad"));let err="";
+      if($("cN").value.trim().length<2){err="Enter your company name.";$("cN").classList.add("bad")}
+      else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("cE").value.trim())){err="Enter a valid email for the invoice.";$("cE").classList.add("bad")}
+      else if($("cA").value.trim().length<6){err="Enter a delivery address.";$("cA").classList.add("bad")}
+      $("cErr").textContent=err;if(err)return;
+      const ref="CK-"+(Date.now()%1e6).toString(36).toUpperCase();const comp=$("cN").value.trim();
+      step="done";cart=[];save();$("cartN").textContent=0;
+      b.innerHTML=`<div class="ok"><h2 style="font-size:28px">Order received</h2><p>Thank you, ${esc(comp)}. Your order ships today.</p><div class="ref">${ref}</div><p style="color:var(--mute);font-size:14px">This is a demo: no order was placed and no payment taken.</p><button class="btn" type="button" id="again">Continue shopping</button></div>`;
+      $("again").onclick=()=>{step="cart";closeCart();drawCart()}};
+  }
+}
+const openCart=()=>{if(step==="done")step="cart";drawCart();$("drawer").classList.add("on");$("shade").classList.add("on");$("dx").focus()};
+const closeCart=()=>{$("drawer").classList.remove("on");$("shade").classList.remove("on")};
+$("cartBtn").onclick=openCart;$("dx").onclick=closeCart;$("shade").onclick=closeCart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
+
+/* ---------- events ---------- */
+const setCat=e=>{const b=e.target.closest("button[data-c]");if(b){cat=b.dataset.c;refresh()}};
+$("cats").onclick=setCat;$("chips").onclick=setCat;
+$("sf").onsubmit=e=>{e.preventDefault();q=$("q").value;drawGrid();$("title").scrollIntoView({block:"start",behavior:"smooth"})};
+$("q").oninput=e=>{q=e.target.value;drawGrid()};
+$("max").oninput=e=>{max=+e.target.value;refresh()};
+$("stockOnly").onchange=e=>{stockOnly=e.target.checked;drawGrid()};
+$("sort").onchange=e=>{sort=e.target.value;drawGrid()};
+const resetF=()=>{cat="all";q="";max=300;stockOnly=false;$("q").value="";$("max").value=300;$("stockOnly").checked=false;refresh()};
+$("reset").onclick=resetF;
+$("grid").addEventListener("click",e=>{if(e.target.id==="clr"){resetF();return}const add=e.target.closest("[data-add]");const card=e.target.closest(".card");
+  if(add){const p=P.find(x=>x.id===add.dataset.add);if(p.vars||p.stock===0)openP(p.id);else addToCart(p.id,null,1);return}if(card)openP(card.dataset.id)});
+$("grid").addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openP(c.dataset.id)}});
+document.querySelector(".vat").onclick=e=>{const b=e.target.closest("button");if(!b)return;vatOn=b.dataset.v==="inc";document.querySelectorAll(".vat button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));refresh();if($("pdlg").open)drawP()};
+
+/* ---------- countdown ---------- */
+const tick=()=>{const n=new Date(),cut=new Date(n);cut.setHours(16,0,0,0);const wd=n.getDay();
+  if(wd===0||wd===6||n>=cut){$("ship").innerHTML=`Orders placed now ship on the next working day. Free delivery from €150.`;return}
+  const s=Math.floor((cut-n)/1000);$("cd").textContent=`${Math.floor(s/3600)} h ${String(Math.floor(s%3600/60)).padStart(2,"0")} min`};
+tick();setInterval(tick,30000);
+
+/* ---------- hero scene ---------- */
+$("scene").innerHTML=`<rect x="0" y="300" width="700" height="60" fill="#151515"/><rect x="0" y="292" width="700" height="10" fill="#2a2a2a"/>
+<g transform="translate(20 116) scale(1.3)">${D.box("#d9ad6f")}</g><g transform="translate(70 30) scale(1.05)">${D.box("#c99a5b")}</g>
+<g transform="translate(230 150) scale(.95)">${D.tape()}</g>
+<g transform="translate(330 70) scale(1.4)">${D.receipt()}</g>
+<g transform="translate(520 90) scale(1.25)">${D.reader()}</g>`;
+
+refresh();
+}
+</script>
+</body>
+</html>
