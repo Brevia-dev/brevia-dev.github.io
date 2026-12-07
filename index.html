@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brevia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE studio de développement sérieux : sobre, précis, rassurant
+   IDEA un rapport de livraison d'équipe d'ingénierie : chaque mission se termine par un rapport vérifiable
+   PICTURE à droite du titre, un rapport de livraison type (tests, revue, fichiers, délai), puis la démo en direct
+   COLOUR champ sarcelle profond #0b5d63, blanc, encre #14161a, vert de validation ; nuit #0d1416
+   TYPE Inter Tight 600 pour les titres + Inter pour le texte, JetBrains Mono pour les détails techniques
+   LAYOUT bande sarcelle (titre + chiffres à gauche, rapport à droite), démo, offres, engagements, méthode, FAQ, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mut:light-dark(#4d555c,#a3b1b6);--teal:light-dark(#0b5d63,#4fb3ba);--tealbg:light-dark(#e6f1f2,#12272a);--rule:light-dark(#d7dcdf,#26363a);--panel:light-dark(#f6f8f9,#111d20);--err:light-dark(#a3261b,#ff8a7a);--coral:#ff6a4d;--field:light-dark(#0b5d63,#0f3b3f);--ok:light-dark(#1f6b3a,#7fd49a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--teal)}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,monospace;font-size:13.5px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.brand{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
+nav a.l:hover{color:var(--teal)}
+.lang{border:1px solid var(--rule);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;border-radius:6px;padding:8px 12px;cursor:pointer;min-height:40px}
+.field{background:var(--field);color:#fff}
+.field .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px 48px;align-items:center}
+.field h1{color:#fff}
+.field .lead{color:#d6ecee}
+.field .facts{border-top-color:#fff}
+.field .facts span{color:#cfe6e8}
+.report{background:#fff;color:#14161a;border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);overflow:hidden}
+.report header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #e3e7e9}
+.report header b{font-family:"Inter Tight",Inter,sans-serif;font-size:17px}
+.badge{font-size:13px;font-weight:600;color:#1f6b3a;background:#e4f4e9;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.report dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 18px;margin:0;padding:16px 18px;font-size:15px}
+.report dt{color:#5b646b}
+.report dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:#1f6b3a;font-weight:600}
+.report .files{border-top:1px solid #e3e7e9;padding:12px 18px 16px;font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;color:#3b444b;display:grid;gap:4px}
+.report .cap{padding:8px 18px;background:#f4f6f7;font-size:13px;color:#5b646b}
+.demoband{padding-top:clamp(28px,4vw,48px)}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:16px}
+.lead{font-size:18px;color:var(--mut);margin:14px 0 22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:0 14px;border-top:2px solid var(--ink)}
+.facts div{padding:12px 12px 0 0}
+.facts b{display:block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(22px,2.2vw,30px);font-weight:600;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mut)}
+.demo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+.app{background:var(--bg);border-right:1px solid var(--rule);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--mut)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--rule);display:inline-block}
+.bar .url{margin-left:8px;background:var(--panel);border-radius:5px;padding:3px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-bottom:1px solid var(--rule)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:6px;padding:9px 11px;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.tools input{flex:1 1 180px}
+.btn{font:500 15px Inter,sans-serif;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn:hover{filter:brightness(1.08)}
+.btn[aria-pressed=true]{background:var(--err);border-color:var(--err);color:var(--bg)}
+.list{list-style:none;margin:0;padding:6px 14px;flex:1;min-height:300px}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.list li:last-child{border-bottom:0}
+.list strong{font-weight:600}
+.list small{grid-column:1;color:var(--mut);font-size:14px}
+.price{grid-row:1/3;grid-column:2;align-self:center;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.state{padding:40px 0;text-align:center;color:var(--mut)}
+.state.err{color:var(--err)}
+.spin{width:22px;height:22px;border:3px solid var(--rule);border-top-color:var(--teal);border-radius:50%;display:inline-block;animation:r .8s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--rule);font-size:14px;color:var(--mut)}
+.pager .btn{padding:8px 14px}
+.btn:disabled{opacity:.4;cursor:default}
+.console{display:flex;flex-direction:column;min-height:100%}
+.tabs{display:flex;border-bottom:1px solid var(--rule)}
+.tabs button{flex:1;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mut);font:500 14px Inter,sans-serif;padding:12px 8px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--teal)}
+.pane{padding:14px;flex:1;overflow:auto;max-height:520px}
+.log{list-style:none;margin:0 0 12px;padding:0}
+.log li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;padding:6px 0;border-bottom:1px dashed var(--rule);font-size:13.5px;font-family:"JetBrains Mono",Consolas,monospace}
+.log .s2{color:var(--ok)}
+.log .s5{color:var(--err)}
+.log .t{color:var(--mut);white-space:nowrap}
+pre{margin:0;white-space:pre;overflow-x:auto;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:12px;line-height:1.5}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.offer{padding:22px 20px;background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:8px}
+
+
+.offer .p{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;font-size:28px;margin-top:4px;white-space:nowrap}
+.offer .d{font-size:14px;color:var(--teal);font-weight:600;white-space:nowrap}
+.offer ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.tint{background:var(--tealbg)}
+.eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:8px}
+.eng h3{font-size:18px}
+.eng p{font-size:15px;color:var(--mut)}
+.faq details{border-bottom:1px solid var(--rule);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
+.faq p{color:var(--mut);font-size:15px}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.kpis div{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule)}
+.kpis b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1.1;color:var(--teal)}
+.kpis span{font-size:14px;color:var(--mut)}
+.quote{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;box-shadow:0 12px 30px -20px rgba(0,0,0,.35)}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.tagq{font-size:12px;color:var(--mut);border:1px solid var(--rule);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.quote table{width:100%;border-collapse:collapse;font-size:15px}
+.quote th{text-align:left;font-weight:500;color:var(--mut);border-bottom:1px solid var(--rule);padding:8px 0}
+.quote td{padding:8px 0;border-bottom:1px solid var(--rule)}
+.quote .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:16px}
+.quote .tot td{font-weight:700;border-bottom:0;padding-top:12px}
+.qf{font-size:13.5px;color:var(--mut);margin:10px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 18px 46px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:15px}
+.steps li::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:color-mix(in srgb,var(--teal) 35%,transparent)}
+.steps li:last-child::after{display:none}
+.steps b{display:block}
+.form{display:grid;gap:14px;max-width:560px}
+.form label{display:grid;gap:6px;font-size:15px;font-weight:500}
+.form .hint{font-size:13.5px;color:var(--mut);font-weight:400}
+.form .bad{border-color:var(--err)}
+.form .msg{font-size:13.5px;color:var(--err);min-height:1.2em}
+
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.stack span{border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:14px;background:var(--bg)}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:900px){.offers,.eng{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.field .wrap,.demo,.cols,.case{grid-template-columns:minmax(0,1fr)}.app{border-right:0;border-bottom:1px solid var(--rule)}.pane{max-height:none}}
+@media(max-width:600px){.offers,.eng{grid-template-columns:minmax(0,1fr)}.facts b{font-size:24px}nav a.l{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="vertical-align:-4px;margin-right:8px"><rect x="0" y="0" width="10" height="10" rx="2" fill="var(--teal)"/><rect x="12" y="0" width="10" height="10" rx="2" fill="var(--teal)" opacity=".55"/><rect x="0" y="12" width="10" height="10" rx="2" fill="var(--teal)" opacity=".55"/><rect x="12" y="12" width="10" height="10" rx="2" fill="#ff6a4d"/></svg>Brevia</a>
+  <a class="l" href="#demo" data-i="nDemo">Démo en direct</a>
+  <a class="l" href="#realisation" data-i="nWork">Réalisation</a>
+  <a class="l" href="#offres" data-i="nOffers">Offres et prix</a>
+  <a class="l" href="#methode" data-i="nHow">Méthode</a>
+  <a class="l" href="#faq" data-i="nFaq">FAQ</a>
+  <a class="l" href="#contact" data-i="nContact">Contact</a>
+  <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+</div></nav>
+
+<header class="band field" id="top"><div class="wrap">
+  <div>
+    <h1 data-i="h1">Applications web Java et Angular, sur mesure.</h1>
+    <p class="lead" data-i="lead">De la correction rapide à l'application complète : API Spring Boot, interfaces Angular, bases PostgreSQL, maintenance. Un périmètre clair, un prix convenu avant de commencer, et un code testé et documenté à chaque livraison.</p>
+    <div class="facts">
+      <div><b data-i="fv1">dès 20 €</b><span data-i="f1">pour une intervention</span></div>
+      <div><b data-i="fv2">2 j à 8 sem.</b><span data-i="f2">délai de livraison</span></div>
+      <div><b>24 h</b><span data-i="f3">pour un devis</span></div>
+    </div>
+  </div>
+  <div class="report" aria-label="Exemple de rapport de livraison">
+    <header><b data-i="rT">Rapport de livraison</b><span class="badge" data-i="rB">Livré</span></header>
+    <dl>
+      <dt data-i="r1">Mission</dt><dd data-i="r1v">Endpoint d'export CSV</dd>
+      <dt data-i="r2">Stack</dt><dd>Java 17 · Spring Boot 3</dd>
+      <dt data-i="r3">Tests</dt><dd class="ok" data-i="r3v">12 / 12 réussis</dd>
+      <dt data-i="r4">Revue du code</dt><dd class="ok" data-i="r4v">Faite</dd>
+      <dt data-i="r5">Délai annoncé</dt><dd data-i="r5v">3 jours</dd>
+      <dt data-i="r6">Livré en</dt><dd class="ok" data-i="r6v">2 jours</dd>
+    </dl>
+    <div class="files"><span>src/main/java/…/ContactExportController.java</span><span>src/test/java/…/ContactExportControllerTest.java</span><span>README.md · docs/openapi.yaml</span></div>
+    <div class="cap" data-i="rCap">Exemple du rapport remis à chaque livraison</div>
+  </div>
+</div></header>
+
+<section class="band demoband" id="demo-band"><div class="wrap">
+  <div class="dh"><h2 data-i="dT">Essayez une mission type, en direct</h2><span class="note" data-i="dS">Une liste Angular branchée sur une API Spring Boot</span></div>
+  <section class="demo" id="demo" aria-label="Démo">
+    <div class="app">
+      <div class="bar"><i></i><i></i><i></i><span class="url mono">demo.local/products</span></div>
+      <form class="tools" id="q" role="search">
+        <input id="search" type="search" placeholder="Rechercher un produit" aria-label="Rechercher" data-ph="phSearch">
+        <select id="cat" aria-label="Catégorie"></select>
+        <button class="btn ghost" id="fail" type="button" aria-pressed="false" data-i="bFail">Simuler une panne</button>
+      </form>
+      <ul class="list" id="list" aria-live="polite"></ul>
+      <div class="pager">
+        <button class="btn ghost" id="prev" type="button" data-i="bPrev">Précédent</button>
+        <span id="pinfo"></span>
+        <button class="btn ghost" id="next" type="button" data-i="bNext">Suivant</button>
+      </div>
+    </div>
+    <div class="console">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t1" aria-selected="true" data-i="tReq">Requêtes</button>
+        <button role="tab" id="t2" aria-selected="false" data-i="tCode">Code Angular</button>
+        <button role="tab" id="t3" aria-selected="false" data-i="tApi">Code Spring Boot</button>
+      </div>
+      <div class="pane" id="pane"></div>
+    </div>
+  </section>
+  <p class="note" data-i="demoNote">Cette démo tourne dans votre navigateur : une petite API simulée, un service et un composant de liste avec chargement, recherche, pages et message d'erreur. Les produits sont des exemples.</p>
+</div></section>
+
+<section class="band" id="realisation"><div class="wrap case">
+  <div>
+    <h2 data-i="kT">Réalisation : une plateforme de gestion d'activité</h2>
+    <p data-i="kP">Application interne conçue et développée de bout en bout : tâches automatisées avec reprises, circuits de validation sécurisés par double authentification, traitement des emails entrants et sortants, suivi de projets et tableau de bord.</p>
+    <div class="stack"><span>Java 17</span><span>Spring Boot 3.5</span><span>Angular</span><span>PostgreSQL 16</span><span>Flyway</span><span>Docker</span><span>JUnit</span></div>
+  </div>
+  <div class="kpis">
+    <div><b>145</b><span data-i="k1">classes Java</span></div>
+    <div><b>112</b><span data-i="k2">tests automatiques</span></div>
+    <div><b>16</b><span data-i="k3">migrations de base versionnées</span></div>
+    <div><b>11</b><span data-i="k4">écrans Angular</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="offres"><div class="wrap">
+  <h2 data-i="oT">Prestations et tarifs</h2>
+  <p data-i="oP">Des interventions rapides comme des projets complets. Le périmètre et le prix sont confirmés par écrit avant le démarrage ; les projets longs sont livrés par étapes, chacune validée avec vous.</p>
+  <div class="offers">
+    <div class="offer"><h3 data-i="o1">Correction de bug</h3><div class="p">20–40 €</div><div class="d" data-i="o1d">1 à 2 jours</div><ul><li data-i="o1a">Diagnostic écrit</li><li data-i="o1b">Correctif et test qui le prouve</li></ul></div>
+    <div class="offer"><h3 data-i="o2">Endpoint REST</h3><div class="p">30–60 €</div><div class="d" data-i="o2d">2 à 3 jours</div><ul><li data-i="o2a">Spring Boot, validation, erreurs claires</li><li data-i="o2b">Tests unitaires et doc OpenAPI</li></ul></div>
+    <div class="offer"><h3 data-i="o3">Composant Angular</h3><div class="p">40–80 €</div><div class="d" data-i="o3d">2 à 4 jours</div><ul><li data-i="o3a">Liste, formulaire, recherche, pages</li><li data-i="o3b">États chargement et erreur</li></ul></div>
+    <div class="offer"><h3 data-i="o4">Docker et mise en route</h3><div class="p">30–50 €</div><div class="d" data-i="o4d">1 à 2 jours</div><ul><li data-i="o4a">Dockerfile et docker-compose</li><li data-i="o4b">README pas à pas, secrets hors du code</li></ul></div>
+      <div class="offer"><h3 data-i="o5">Application web complète</h3><div class="p" data-i="o5p">sur devis</div><div class="d" data-i="o5d">2 à 8 semaines</div><ul><li data-i="o5a">Angular, Spring Boot, PostgreSQL</li><li data-i="o5b">Livraison par étapes, chacune validée</li></ul></div>
+    <div class="offer"><h3 data-i="o6">Maintenance et évolutions</h3><div class="p" data-i="o6p">forfait mensuel</div><div class="d" data-i="o6d">engagement au mois</div><ul><li data-i="o6a">Corrections, mises à jour, nouvelles fonctions</li><li data-i="o6b">Un compte rendu chaque mois</li></ul></div>
+</div>
+</div></section>
+
+<section class="band tint" id="devis"><div class="wrap case">
+  <div>
+    <h2 data-i="vT">À quoi ressemble un devis</h2>
+    <p data-i="vP">Avant tout travail, vous recevez un devis écrit : chaque tâche, son prix, la date de livraison et les conditions. Rien n'est facturé en dehors.</p>
+  </div>
+  <div class="quote" aria-label="Exemple de devis">
+    <div class="qh"><b data-i="vH">Devis · Export CSV des contacts</b><span class="tagq" data-i="vX">Exemple</span></div>
+    <div class="scroll"><table>
+      <thead><tr><th data-i="vC1">Tâche</th><th class="n" data-i="vC2">Prix</th></tr></thead>
+      <tbody>
+        <tr><td data-i="v1">Cadrage et lecture du code existant</td><td class="n">5 €</td></tr>
+        <tr><td data-i="v2">Endpoint GET /contacts/export (CSV)</td><td class="n">20 €</td></tr>
+        <tr><td data-i="v3">Tests unitaires et d'intégration</td><td class="n">10 €</td></tr>
+        <tr><td data-i="v4">Documentation OpenAPI et README</td><td class="n">5 €</td></tr>
+        <tr class="tot"><td data-i="vTot">Total, prix fixe</td><td class="n">40 €</td></tr>
+      </tbody>
+    </table></div>
+    <p class="qf" data-i="vF">Livraison : 3 jours après accord · Paiement par la plateforme, à la validation · Retouches dans le périmètre incluses</p>
+  </div>
+</div></section>
+
+<section class="band" id="engagements"><div class="wrap">
+  <h2 data-i="eT">Engagements</h2>
+  <div class="eng">
+    <div><h3 data-i="e1">Code testé</h3><p data-i="e1t">Chaque livraison passe ses tests automatiques. Les résultats figurent dans le rapport de livraison.</p></div>
+    <div><h3 data-i="e2">Documentation</h3><p data-i="e2t">Un README pour installer et lancer le projet, et une note qui explique ce qui a été fait et pourquoi.</p></div>
+    <div><h3 data-i="e3">Code à vous</h3><p data-i="e3t">Le code livré vous appartient entièrement, sans dépendance cachée ni licence payante ajoutée.</p></div>
+    <div><h3 data-i="e4">Confidentialité</h3><p data-i="e4t">Votre code et vos données ne sont partagés avec personne. Accord de confidentialité possible sur demande.</p></div>
+    <div><h3 data-i="e5">Paiement protégé</h3><p data-i="e5t">Le paiement passe par la plateforme de freelance et n'est libéré qu'à la validation de la livraison.</p></div>
+    <div><h3 data-i="e6">Réponse sous 24 h</h3><p data-i="e6t">Du lundi au vendredi, heure de Paris. Un point d'avancement à chaque étape terminée.</p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="methode"><div class="wrap cols">
+  <div>
+    <h2 data-i="mT">Comment se passe une mission</h2>
+    <p data-i="mP">Vous savez à chaque étape où on en est. Pas de surprise sur le prix ni sur le délai.</p>
+    <div class="stack"><span>Java 17</span><span>Spring Boot 3</span><span>Angular</span><span>TypeScript</span><span>PostgreSQL</span><span>REST / OpenAPI</span><span>Docker</span><span>Maven</span><span>JUnit</span></div>
+  </div>
+  <ol class="steps">
+    <li><b data-i="s1">Vous décrivez le besoin</b><span data-i="s1t">Quelques lignes suffisent. Je pose les questions utiles.</span></li>
+    <li><b data-i="s2">Devis sous 24 h</b><span data-i="s2t">Périmètre précis, prix fixe et date de livraison.</span></li>
+    <li><b data-i="s3">Développement et points d'étape</b><span data-i="s3t">Un message court à chaque étape terminée.</span></li>
+    <li><b data-i="s4">Livraison complète</b><span data-i="s4t">Code, tests, README pour l'installer, et une explication de ce qui a été fait.</span></li>
+    <li><b data-i="s5">Retouches incluses</b><span data-i="s5t">Les ajustements dans le périmètre convenu sont compris dans le prix.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap cols">
+  <h2 data-i="qT">Questions fréquentes</h2>
+  <div class="faq">
+    <details><summary data-i="q1">Comment est fixé le prix ?</summary><p data-i="q1t">Après lecture de votre besoin, je vous envoie un devis avec le périmètre exact, le prix et la date de livraison. Le prix ne change pas ensuite.</p></details>
+    <details><summary data-i="q2">Et si le résultat ne convient pas ?</summary><p data-i="q2t">Les ajustements qui restent dans le périmètre convenu sont inclus. Le paiement passe par la plateforme, qui protège les deux parties.</p></details>
+    <details><summary data-i="q3">Pouvez-vous travailler sur mon code existant ?</summary><p data-i="q3t">Oui. Je travaille sur une copie ou une branche dédiée, et je vous livre les changements avec leurs tests.</p></details>
+    <details><summary data-i="q4">Prenez-vous les projets longs ?</summary><p data-i="q4t">Oui. Un projet de plusieurs semaines est découpé en étapes, avec une démonstration et une livraison à chaque étape. Vous ne payez une étape qu'une fois validée.</p></details>
+  </div>
+</div></section>
+
+<section class="band tint" id="contact"><div class="wrap cols">
+  <div>
+    <h2 data-i="cT">Parlons de votre mission</h2>
+    <p data-i="cP">Je travaille par les plateformes de freelance : le paiement y est protégé pour vous comme pour moi. Écrivez-moi par la messagerie de la plateforme où vous avez trouvé ce site.</p>
+    <p class="note" data-i="cN">Pour un devis plus rapide, préparez votre brief avec le formulaire : il le met en forme et le copie, prêt à coller dans votre message.</p>
+  </div>
+  <form class="form" id="cf" novalidate>
+    <label for="fTech"><span data-i="lTech">Technologie</span><select id="fTech"><option>Java / Spring Boot</option><option>Angular / TypeScript</option><option>PostgreSQL</option><option>Docker</option><option data-i="optOther">Autre</option></select></label>
+    <label for="fNeed"><span data-i="lNeed">Le besoin</span><span class="hint" data-i="lNeedH">Ce qui ne marche pas ou ce qu'il faut créer.</span><textarea id="fNeed" rows="5"></textarea></label>
+    <label for="fWhen"><span data-i="lWhen">Délai souhaité</span><select id="fWhen"><option data-i="w1">Dès que possible</option><option data-i="w2">Sous une semaine</option><option data-i="w3">Pas pressé</option></select></label>
+    <div class="msg" id="fMsg" role="alert"></div>
+    <div><button class="btn" type="submit" data-i="bPrep">Préparer et copier mon brief</button></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>Brevia · <span data-i="foot">Développement Java, Spring Boot et Angular</span></span>
+  <span data-i="foot2">Devis sous 24 h, livraison par étapes</span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T={
+fr:{kT:"Réalisation : une plateforme de gestion d'activité",kP:"Application interne conçue et développée de bout en bout : tâches automatisées avec reprises, circuits de validation sécurisés par double authentification, traitement des emails entrants et sortants, suivi de projets et tableau de bord.",k1:"classes Java",k2:"tests automatiques",k3:"migrations de base versionnées",k4:"écrans Angular",vT:"À quoi ressemble un devis",vP:"Avant tout travail, vous recevez un devis écrit : chaque tâche, son prix, la date de livraison et les conditions. Rien n'est facturé en dehors.",vH:"Devis · Export CSV des contacts",vX:"Exemple",vC1:"Tâche",vC2:"Prix",v1:"Cadrage et lecture du code existant",v2:"Endpoint GET /contacts/export (CSV)",v3:"Tests unitaires et d'intégration",v4:"Documentation OpenAPI et README",vTot:"Total, prix fixe",vF:"Livraison : 3 jours après accord · Paiement par la plateforme, à la validation · Retouches dans le périmètre incluses",e5:"Paiement protégé",e5t:"Le paiement passe par la plateforme de freelance et n'est libéré qu'à la validation de la livraison.",e6:"Réponse sous 24 h",e6t:"Du lundi au vendredi, heure de Paris. Un point d'avancement à chaque étape terminée.",nWork:"Réalisation",fv1:"dès 20 €",fv2:"2 j à 8 sem.",o5:"Application web complète",o5p:"sur devis",o5d:"2 à 8 semaines",o5a:"Angular, Spring Boot, PostgreSQL",o5b:"Livraison par étapes, chacune validée",o6:"Maintenance et évolutions",o6p:"forfait mensuel",o6d:"engagement au mois",o6a:"Corrections, mises à jour, nouvelles fonctions",o6b:"Un compte rendu chaque mois",rT:"Rapport de livraison",rB:"Livré",r1:"Mission",r1v:"Endpoint d'export CSV",r2:"Stack",r3:"Tests",r3v:"12 / 12 réussis",r4:"Revue du code",r4v:"Faite",r5:"Délai annoncé",r5v:"3 jours",r6:"Livré en",r6v:"2 jours",rCap:"Exemple du rapport remis à chaque livraison",eT:"Engagements",e1:"Code testé",e1t:"Chaque livraison passe ses tests automatiques. Les résultats figurent dans le rapport de livraison.",e2:"Documentation",e2t:"Un README pour installer et lancer le projet, et une note qui explique ce qui a été fait et pourquoi.",e3:"Code à vous",e3t:"Le code livré vous appartient entièrement, sans dépendance cachée ni licence payante ajoutée.",e4:"Confidentialité",e4t:"Votre code et vos données ne sont partagés avec personne. Accord de confidentialité possible sur demande.",qT:"Questions fréquentes",q1:"Comment est fixé le prix ?",q1t:"Après lecture de votre besoin, je vous envoie un devis avec le périmètre exact, le prix et la date de livraison. Le prix ne change pas ensuite.",q2:"Et si le résultat ne convient pas ?",q2t:"Les ajustements qui restent dans le périmètre convenu sont inclus. Le paiement passe par la plateforme, qui protège les deux parties.",q3:"Pouvez-vous travailler sur mon code existant ?",q3t:"Oui. Je travaille sur une copie ou une branche dédiée, et je vous livre les changements avec leurs tests.",q4:"Prenez-vous les projets longs ?",q4t:"Oui. Un projet de plusieurs semaines est découpé en étapes, avec une démonstration et une livraison à chaque étape. Vous ne payez une étape qu'une fois validée.",nFaq:"FAQ",nDemo:"Démo en direct",nOffers:"Offres et prix",nHow:"Méthode",nContact:"Contact",h1:"Applications web Java et Angular, sur mesure.",lead:"De la correction rapide à l'application complète : API Spring Boot, interfaces Angular, bases PostgreSQL, maintenance. Un périmètre clair, un prix convenu avant de commencer, et un code testé et documenté à chaque livraison.",dT:"Essayez une mission type, en direct",dS:"Une liste Angular branchée sur une API Spring Boot",stamp:"Tests + README",stampSvg:"LIVRÉ",lTech:"Technologie",optOther:"Autre",lWhen:"Délai souhaité",w1:"Dès que possible",w2:"Sous une semaine",w3:"Pas pressé",foot2:"Devis sous 24 h, livraison par étapes",f1:"pour une intervention",f2:"délai de livraison",f3:"pour un devis",phSearch:"Rechercher un produit",bFail:"Simuler une panne",bPrev:"Précédent",bNext:"Suivant",tReq:"Requêtes",tCode:"Code Angular",tApi:"Code Spring Boot",demoNote:"Cette démo tourne dans votre navigateur : une petite API simulée, un service et un composant de liste avec chargement, recherche, pages et message d'erreur. Les produits sont des exemples.",oT:"Prestations et tarifs",oP:"Des interventions rapides comme des projets complets. Le périmètre et le prix sont confirmés par écrit avant le démarrage ; les projets longs sont livrés par étapes, chacune validée avec vous.",o1:"Correction de bug",o1d:"1 à 2 jours",o1a:"Diagnostic écrit",o1b:"Correctif et test qui le prouve",o2:"Endpoint REST",o2d:"2 à 3 jours",o2a:"Spring Boot, validation, erreurs claires",o2b:"Tests unitaires et doc OpenAPI",o3:"Composant Angular",o3d:"2 à 4 jours",o3a:"Liste, formulaire, recherche, pages",o3b:"États chargement et erreur",o4:"Docker et mise en route",o4d:"1 à 2 jours",o4a:"Dockerfile et docker-compose",o4b:"README pas à pas, secrets hors du code",mT:"Comment se passe une mission",mP:"Vous savez à chaque étape où on en est. Pas de surprise sur le prix ni sur le délai.",s1:"Vous décrivez le besoin",s1t:"Quelques lignes suffisent. Je pose les questions utiles.",s2:"Devis sous 24 h",s2t:"Périmètre précis, prix fixe et date de livraison.",s3:"Développement et points d'étape",s3t:"Un message court à chaque étape terminée.",s4:"Livraison complète",s4t:"Code, tests, README pour l'installer, et une explication de ce qui a été fait.",s5:"Retouches incluses",s5t:"Les ajustements dans le périmètre convenu sont compris dans le prix.",cT:"Parlons de votre mission",cP:"Je travaille par les plateformes de freelance : le paiement y est protégé pour vous comme pour moi. Écrivez-moi par la messagerie de la plateforme où vous avez trouvé ce site.",bCopy:"Copier",cN:"Pour un devis plus rapide, préparez votre brief avec le formulaire : il le met en forme et le copie, prêt à coller dans votre message.",lNeed:"Le besoin",lNeedH:"Ce qui ne marche pas ou ce qu'il faut créer.",bPrep:"Préparer et copier mon brief",foot:"Développement Java, Spring Boot et Angular",
+all:"Toutes catégories",loading:"Chargement des produits…",error:"Le serveur ne répond pas (erreur 503). Réessayez dans un instant.",empty:"Aucun produit ne correspond à cette recherche.",page:(p,n,t)=>`Page ${p} sur ${n} · ${t} produits`,copied:"Copié",copyFail:"Copie impossible : sélectionnez le texte",eNeed:"Décrivez le besoin en une phrase au moins.",prepared:"Brief copié : collez-le dans votre message sur la plateforme.",subj:"Brief de mission",tech:"Technologie",when:"Délai",need:"Besoin",logNote:"Chaque recherche appelle l'API simulée. Les temps sont réels, la panne est simulée.",apiNote:"Le contrôleur Spring Boot qui servirait cette liste, avec pagination et recherche."},
+en:{kT:"Case study: a business operations platform",kP:"Internal application designed and built end to end: automated tasks with retries, approval flows secured by two-factor authentication, inbound and outbound email processing, project tracking and a dashboard.",k1:"Java classes",k2:"automated tests",k3:"versioned database migrations",k4:"Angular screens",vT:"What a quote looks like",vP:"Before any work starts, you receive a written quote: every task, its price, the delivery date and the terms. Nothing is billed outside it.",vH:"Quote · Contacts CSV export",vX:"Sample",vC1:"Task",vC2:"Price",v1:"Scoping and reading the existing code",v2:"GET /contacts/export endpoint (CSV)",v3:"Unit and integration tests",v4:"OpenAPI docs and README",vTot:"Total, fixed price",vF:"Delivery: 3 days after approval · Payment through the platform, on approval · Revisions within scope included",e5:"Protected payment",e5t:"Payment goes through the freelance platform and is only released once you approve the delivery.",e6:"Reply within 24 hours",e6t:"Monday to Friday, Paris time. A progress update as each step is done.",nWork:"Case study",fv1:"from €20",fv2:"2 days to 8 wks",o5:"Complete web application",o5p:"on quote",o5d:"2 to 8 weeks",o5a:"Angular, Spring Boot, PostgreSQL",o5b:"Milestone delivery, each one approved",o6:"Maintenance and new features",o6p:"monthly plan",o6d:"month-to-month",o6a:"Fixes, updates, new features",o6b:"A report every month",rT:"Delivery report",rB:"Delivered",r1:"Job",r1v:"CSV export endpoint",r2:"Stack",r3:"Tests",r3v:"12 / 12 passed",r4:"Code review",r4v:"Done",r5:"Promised",r5v:"3 days",r6:"Delivered in",r6v:"2 days",rCap:"Sample of the report sent with every delivery",eT:"Commitments",e1:"Tested code",e1t:"Every delivery passes its automated tests. The results are in the delivery report.",e2:"Documentation",e2t:"A README to install and run the project, and a note explaining what was done and why.",e3:"Your code",e3t:"The delivered code is fully yours, with no hidden dependency or paid licence added.",e4:"Confidentiality",e4t:"Your code and data are shared with no one. An NDA is possible on request.",qT:"Frequently asked questions",q1:"How is the price set?",q1t:"After reading your request, I send a quote with the exact scope, price and delivery date. The price does not change afterwards.",q2:"What if the result is not right?",q2t:"Adjustments within the agreed scope are included. Payment goes through the platform, which protects both sides.",q3:"Can you work on my existing code?",q3t:"Yes. I work on a copy or a dedicated branch and deliver the changes with their tests.",q4:"Do you take longer projects?",q4t:"Yes. A project of several weeks is split into milestones, each with a demo and a delivery. You only pay for a milestone once you approve it.",nFaq:"FAQ",nDemo:"Live demo",nOffers:"Offers and prices",nHow:"How I work",nContact:"Contact",h1:"Custom Java and Angular web applications.",lead:"From quick fixes to complete applications: Spring Boot APIs, Angular interfaces, PostgreSQL databases, maintenance. A clear scope, a price agreed before work starts, and tested, documented code at every delivery.",dT:"Try a typical job, live",dS:"An Angular list wired to a Spring Boot API",stamp:"Tests + README",stampSvg:"SHIPPED",lTech:"Technology",optOther:"Other",lWhen:"Preferred deadline",w1:"As soon as possible",w2:"Within a week",w3:"No rush",foot2:"Quote within 24 hours, delivery in milestones",f1:"for a quick job",f2:"delivery time",f3:"to get a quote",phSearch:"Search a product",bFail:"Simulate an outage",bPrev:"Previous",bNext:"Next",tReq:"Requests",tCode:"Angular code",tApi:"Spring Boot code",demoNote:"This demo runs in your browser: a small simulated API, a service and a list component with loading, search, pages and an error message. The products are examples.",oT:"Services and pricing",oP:"Quick interventions as well as complete projects. Scope and price are confirmed in writing before work starts; longer projects are delivered in milestones, each one approved by you.",o1:"Bug fix",o1d:"1 to 2 days",o1a:"Written diagnosis",o1b:"Fix plus a test that proves it",o2:"REST endpoint",o2d:"2 to 3 days",o2a:"Spring Boot, validation, clear errors",o2b:"Unit tests and OpenAPI docs",o3:"Angular component",o3d:"2 to 4 days",o3a:"List, form, search, paging",o3b:"Loading and error states",o4:"Docker setup",o4d:"1 to 2 days",o4a:"Dockerfile and docker-compose",o4b:"Step-by-step README, secrets out of the code",mT:"How a job runs",mP:"You know where things stand at every step. No surprise on price or deadline.",s1:"You describe the need",s1t:"A few lines are enough. I ask the useful questions.",s2:"Quote within 24 hours",s2t:"Precise scope, fixed price and delivery date.",s3:"Development with updates",s3t:"A short message as each step is done.",s4:"Complete delivery",s4t:"Code, tests, a README to install it, and an explanation of what was done.",s5:"Revisions included",s5t:"Adjustments within the agreed scope are part of the price.",cT:"Let's talk about your project",cP:"I work through freelance platforms, where payment is protected for both of us. Message me on the platform where you found this site.",bCopy:"Copy",cN:"For a faster quote, prepare your brief with the form: it formats it and copies it, ready to paste into your message.",lNeed:"What you need",lNeedH:"What is broken or what should be built.",bPrep:"Prepare and copy my brief",foot:"Java, Spring Boot and Angular development",
+all:"All categories",loading:"Loading products…",error:"The server is not responding (error 503). Please try again in a moment.",empty:"No product matches this search.",page:(p,n,t)=>`Page ${p} of ${n} · ${t} products`,copied:"Copied",copyFail:"Copy failed: select the text",eNeed:"Describe the need in at least one sentence.",prepared:"Brief copied: paste it into your message on the platform.",subj:"Job brief",tech:"Technology",when:"Deadline",need:"Need",logNote:"Each search calls the simulated API. Timings are real, the outage is simulated.",apiNote:"The Spring Boot controller that would serve this list, with paging and search."}};
+let lang="fr";
+try{const s=localStorage.getItem("lang");if(s==="en"||s==="fr")lang=s}catch(e){}
+const t=k=>T[lang][k];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const CATS=[["hw","Matériel","Hardware"],["sw","Logiciels","Software"],["of","Bureau","Office"]];
+const P=[["Clavier mécanique","Mechanical keyboard","hw",89],["Écran 27 pouces","27-inch monitor","hw",249],["Souris sans fil","Wireless mouse","hw",29],["Licence IDE annuelle","Yearly IDE licence","sw",169],["Support d'écran","Monitor stand","of",45],["Casque audio","Headset","hw",79],["Sauvegarde cloud 1 To","Cloud backup 1 TB","sw",59],["Lampe de bureau","Desk lamp","of",35],["Station d'accueil USB-C","USB-C dock","hw",129],["Gestionnaire de mots de passe","Password manager","sw",36],["Chaise ergonomique","Ergonomic chair","of",310],["Webcam HD","HD webcam","hw",65],["Suite bureautique","Office suite","sw",99],["Tableau blanc","Whiteboard","of",49]].map((p,i)=>({id:i+1,fr:p[0],en:p[1],cat:p[2],price:p[3]}));
+const SIZE=5;
+let page=0,fail=false,tab="t1",logs=[],seq=0;
+
+function api(q,cat,pg){
+  const started=performance.now();
+  return new Promise(res=>setTimeout(()=>{
+    const ms=Math.round(performance.now()-started);
+    const url=`/api/products?search=${encodeURIComponent(q)}&category=${cat}&page=${pg}&size=${SIZE}`;
+    if(fail){logs.unshift({s:503,url,ms});res({ok:false});return}
+    const qq=q.trim().toLowerCase();
+    const all=P.filter(p=>(cat==="all"||p.cat===cat)&&(!qq||p.fr.toLowerCase().includes(qq)||p.en.toLowerCase().includes(qq)));
+    logs.unshift({s:200,url,ms});
+    res({ok:true,total:all.length,items:all.slice(pg*SIZE,pg*SIZE+SIZE)});
+  },350+Math.random()*350));
+}
+
+async function load(){
+  const my=++seq;
+  const list=$("list");
+  list.innerHTML=`<li class="state" style="display:block"><span class="spin"></span>${esc(t("loading"))}</li>`;
+  $("prev").disabled=$("next").disabled=true;$("pinfo").textContent="";
+  const r=await api($("search").value,$("cat").value,page);
+  if(my!==seq)return;
+  renderPane();
+  if(!r.ok){list.innerHTML=`<li class="state err" style="display:block">${esc(t("error"))}</li>`;return}
+  if(!r.items.length){list.innerHTML=`<li class="state" style="display:block">${esc(t("empty"))}</li>`;return}
+  const cn=Object.fromEntries(CATS.map(c=>[c[0],lang==="fr"?c[1]:c[2]]));
+  const fmt=new Intl.NumberFormat(lang==="fr"?"fr-FR":"en-GB",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+  list.innerHTML=r.items.map(p=>`<li><strong>${esc(p[lang])}</strong><span class="price">${esc(fmt.format(p.price))}</span><small>${esc(cn[p.cat])} · #${p.id}</small></li>`).join("");
+  const n=Math.max(1,Math.ceil(r.total/SIZE));
+  $("pinfo").textContent=t("page")(page+1,n,r.total);
+  $("prev").disabled=page===0;$("next").disabled=page>=n-1;
+}
+
+const NG=`@Injectable({ providedIn: 'root' })
+export class ProductService {
+  private http = inject(HttpClient);
+
+  list(search: string, category: string, page: number) {
+    const params = { search, category, page, size: 5 };
+    return this.http.get<Page<Product>>('/api/products', { params });
+  }
+}
+
+@Component({
+  selector: 'app-products',
+  template: \`
+    @if (state() === 'loading') { <app-spinner /> }
+    @if (state() === 'error') { <p class="error">{{ error }}</p> }
+    @for (p of page()?.content; track p.id) {
+      <app-product-row [product]="p" />
+    } @empty { <p>Aucun produit.</p> }
+  \`
+})
+export class ProductsComponent {
+  private service = inject(ProductService);
+  state = signal<'loading' | 'ready' | 'error'>('loading');
+  page = signal<Page<Product> | null>(null);
+
+  load(search: string, category: string, page: number) {
+    this.state.set('loading');
+    this.service.list(search, category, page).subscribe({
+      next: p => { this.page.set(p); this.state.set('ready'); },
+      error: () => this.state.set('error')
+    });
+  }
+}`;
+const SB=`@RestController
+@RequestMapping("/api/products")
+class ProductController {
+
+    private final ProductRepository products;
+
+    ProductController(ProductRepository products) {
+        this.products = products;
+    }
+
+    @GetMapping
+    Page<ProductDto> list(@RequestParam(defaultValue = "") String search,
+                          @RequestParam(defaultValue = "all") String category,
+                          @PageableDefault(size = 5, sort = "name") Pageable page) {
+        return products.search(search.trim(), category, page)
+                       .map(ProductDto::from);
+    }
+}
+
+record ProductDto(long id, String name, String category, BigDecimal price) {
+    static ProductDto from(Product p) {
+        return new ProductDto(p.getId(), p.getName(), p.getCategory(), p.getPrice());
+    }
+}
+
+@WebMvcTest(ProductController.class)
+class ProductControllerTest {
+    @Autowired MockMvc mvc;
+    @MockitoBean ProductRepository products;
+
+    @Test
+    void returnsTheFirstPage() throws Exception {
+        when(products.search(eq(""), eq("all"), any()))
+            .thenReturn(new PageImpl<>(List.of(sample())));
+        mvc.perform(get("/api/products"))
+           .andExpect(status().isOk())
+           .andExpect(jsonPath("$.content[0].name").value("Clavier mécanique"));
+    }
+}`;
+
+function renderPane(){
+  const pane=$("pane");
+  if(tab==="t1"){
+    pane.innerHTML=`<ul class="log">${logs.slice(0,8).map(l=>`<li><span class="${l.s===200?"s2":"s5"}">${l.s}</span><span>GET</span><span style="overflow-wrap:anywhere">${esc(l.url)}</span><span class="t">${l.ms} ms</span></li>`).join("")}</ul><p class="note">${esc(t("logNote"))}</p>`;
+  }else{
+    const code=tab==="t2"?NG:SB;
+    pane.innerHTML=`<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn ghost" type="button" id="copyCode">${esc(t("bCopy"))}</button></div><pre><code>${esc(code)}</code></pre>${tab==="t3"?`<p class="note">${esc(t("apiNote"))}</p>`:""}`;
+    $("copyCode").addEventListener("click",()=>copy(code));
+  }
+}
+
+const toastEl=$("toast");let toastT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove("on"),2600)}
+async function copy(text,msg){
+  try{await navigator.clipboard.writeText(text);toast(msg||t("copied"))}catch(e){toast(t("copyFail"))}
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=T[lang][el.dataset.i];if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=T[lang][el.dataset.ph]);
+  $("lang").textContent=lang==="fr"?"EN":"FR";
+  $("lang").setAttribute("aria-label",lang==="fr"?"Switch to English":"Passer en français");
+  const v=$("cat").value||"all";
+  $("cat").innerHTML=`<option value="all">${esc(t("all"))}</option>`+CATS.map(c=>`<option value="${c[0]}">${esc(lang==="fr"?c[1]:c[2])}</option>`).join("");
+  $("cat").value=v;
+  load();
+}
+
+$("lang").addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()});
+let deb;
+$("search").addEventListener("input",()=>{clearTimeout(deb);deb=setTimeout(()=>{page=0;load()},250)});
+$("q").addEventListener("submit",e=>{e.preventDefault();page=0;load()});
+$("cat").addEventListener("change",()=>{page=0;load()});
+$("prev").addEventListener("click",()=>{if(page>0){page--;load()}});
+$("next").addEventListener("click",()=>{page++;load()});
+$("fail").addEventListener("click",e=>{fail=!fail;e.currentTarget.setAttribute("aria-pressed",String(fail));load()});
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{tab=b.id;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));renderPane()}));
+$("cf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=$("fNeed");
+  d.classList.remove("bad");
+  let err="";
+  if(d.value.trim().length<15){err=t("eNeed");d.classList.add("bad")}
+  $("fMsg").textContent=err;
+  if(err)return;
+  const sel=x=>x.options[x.selectedIndex].text;
+  const text=`${t("subj")}
+${t("tech")} : ${sel($("fTech"))}
+${t("when")} : ${sel($("fWhen"))}
+${t("need")} :
+${d.value.trim()}`;
+  copy(text,t("prepared"));
+});
+applyLang();
+}
+</script>
+</body>
+</html>
