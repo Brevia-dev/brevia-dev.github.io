@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suds and Snouts Booking</title>
+<meta name="description" content="Demo booking site for a fictional dog grooming salon, designed and built by Brevia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and cheerful: dog owners booking a bath on their phone
+   IDEA the salon's appointment card next to the bathtub: what you pick appears on the dog
+   PICTURE a big illustrated dog in a blue clawfoot tub; its size, coat and bow change with the booking
+   COLOUR sunny yellow #ffd23f, ink #1e1b33, tub blue #3a6fd8, coral #ff6b4a, foam white
+   TYPE Fredoka + Nunito
+   LAYOUT laptop: booking card left, tub scene right in a yellow field; phone: title, scene, booking, sticky total bar */
+:root{color-scheme:light;--bg:#fffaf0;--sun:#ffd23f;--ink:#1e1b33;--blue:#3a6fd8;--coral:#ff6b4a;--line:#e9dfc8;--mute:#615b70;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4vw,46px)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:#fff;font-weight:700}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{background:var(--sun)}
+nav .in{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:14px max(5vw,16px)}
+.logo{font-family:Fredoka,sans-serif;font-weight:700;font-size:24px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav a.l{text-decoration:none;font-weight:700}
+.first{background:var(--sun)}
+.first .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;padding:clamp(12px,2vw,28px) max(5vw,16px) clamp(32px,4vw,56px)}
+.first h1{font-size:clamp(40px,5vw,66px);margin-bottom:10px}
+.first .sub{margin:0 0 20px;max-width:30em}
+.scene{position:sticky;top:16px;aspect-ratio:1/1;max-height:620px;width:100%}
+.scene svg{width:100%;height:100%;display:block}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 2px 0 var(--ink);border:2px solid var(--ink)}
+.q{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.q:first-child{margin-top:0}
+.q i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:15px;display:grid;place-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;padding:6px 14px;cursor:pointer;text-align:left;line-height:1.2;font-weight:700}
+.opts button small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.opts button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.opts button[aria-pressed=true] small{color:#d8d4e6}
+.opts button:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.svc{display:grid;gap:8px}
+.svc button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%}
+.svc button b{white-space:nowrap}
+.name{display:grid;gap:6px;font-weight:700;font-size:15px;margin-top:12px}
+.name input,.who input{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;background:#fff}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.who label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input.bad{border-color:var(--coral)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:2px dashed var(--line)}
+.total b{font-family:Fredoka,sans-serif;font-size:30px}
+.total span{color:var(--mute);font-size:15px}
+.go{min-height:52px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;padding:10px 26px;cursor:pointer;font-size:17px}
+.go:hover{background:#ec5434}
+.err{color:#c23516;font-weight:700;min-height:1.4em;margin-top:8px;font-size:15px}
+.done{display:none;text-align:center}
+.done.on{display:block}
+.done h2{margin:6px 0 10px}
+.ref{display:inline-block;font-family:Fredoka,sans-serif;font-size:26px;border:2px dashed var(--ink);border-radius:12px;padding:6px 16px;margin:10px 0}
+.ghost{min-height:48px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:800;padding:8px 20px;cursor:pointer}
+.prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:start}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:12px 8px;border-bottom:2px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-family:Fredoka,sans-serif;font-weight:600}
+td.me{background:#fff3c4;font-weight:800}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.tip{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px}
+.tip h3{font-size:21px;margin-bottom:6px}
+.tip p{margin:0;color:var(--mute)}
+.visit{background:var(--blue);color:#fff}
+.visit .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.visit p{margin:6px 0}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.bar{display:none}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+.bub{animation:rise 5s linear infinite}
+@keyframes wag{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(16deg)}}
+#tail{transform-box:fill-box;transform-origin:0% 100%;animation:wag 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.bub,#tail{animation:none}}
+@media(max-width:860px){.first .in,.prices{grid-template-columns:minmax(0,1fr)}.scene{position:static;max-height:340px;max-width:380px;margin:0 auto;order:-1}.head{order:-2}.tips,.visit .in{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}
+ .bar{display:flex;position:sticky;bottom:0;z-index:4;background:var(--ink);color:#fff;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,16px)}.bar b{font-family:Fredoka,sans-serif;font-size:22px}.bar .go{min-height:44px;padding:6px 18px}}
+@media(max-width:480px){.who{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo">Demo booking site for a fictional salon, designed and built by <a href="https://brevia-dev.github.io/">Brevia</a>. Want online booking for your business? <a href="https://brevia-dev.github.io/#contact">Get a quote</a></div>
+<nav><div class="in">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="18" r="7" fill="#1e1b33"/><circle cx="7" cy="10" r="3.4" fill="#1e1b33"/><circle cx="13" cy="6" r="3.4" fill="#1e1b33"/><circle cx="19" cy="6" r="3.4" fill="#1e1b33"/><circle cx="24" cy="11" r="3.4" fill="#1e1b33"/></svg>Suds &amp; Snouts</a>
+  <a class="l" href="#prices">Prices</a>
+  <a class="l" href="#visit">Find us</a>
+  <a class="l" href="tel:+3215550199">+32 1 555 01 99</a>
+</div></nav>
+
+<section class="first" id="top"><div class="in">
+  <div class="head" style="grid-column:1/-1"><h1>Book a bath for your dog</h1><p class="sub">Three groomers, warm water, no cages. Pick what your dog needs and see the price before you book.</p></div>
+  <div class="card" id="bookCard">
+    <form id="bf" novalidate>
+      <div class="q"><i>1</i>Your dog</div>
+      <div class="opts" id="size"></div>
+      <div class="opts" id="coat" style="margin-top:8px"></div>
+      <label class="name" for="dog">Dog's name<input id="dog" value="Biscuit" autocomplete="off" maxlength="20"></label>
+      <div class="q"><i>2</i>Service</div>
+      <div class="opts svc" id="svc"></div>
+      <div class="opts" id="extra" style="margin-top:8px"></div>
+      <div class="q"><i>3</i>Groomer</div>
+      <div class="opts" id="who"></div>
+      <div class="q"><i>4</i>Day and time</div>
+      <div class="opts" id="days"></div>
+      <div class="opts" id="slots" style="margin-top:8px"></div>
+      <div class="q"><i>5</i>Your details</div>
+      <div class="who"><label for="nm">Your name<input id="nm" autocomplete="name"></label><label for="ph">Mobile<input id="ph" type="tel" autocomplete="tel"></label></div>
+      <div class="total"><div><b id="tot"></b><br><span id="dur"></span></div><button class="go" type="submit">Book this slot</button></div>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+    <div class="done" id="done" aria-live="polite"></div>
+  </div>
+  <div class="scene"><svg id="scene" viewBox="0 0 500 500" role="img" aria-label="Your dog in the bath"></svg></div>
+</div></section>
+
+<section class="band" id="prices"><div class="in prices">
+  <div><h2>Prices</h2><p>By size, because a Great Dane takes longer to dry than a dachshund. Your current choice is highlighted.</p><p style="color:var(--mute)">Matted coats may need extra time; we always ask before adding anything.</p></div>
+  <div class="tbl"><table><thead><tr><th>Service</th><th>Small</th><th>Medium</th><th>Large</th></tr></thead><tbody id="ptab"></tbody></table></div>
+</div>
+<div class="in tips">
+  <div class="tip"><h3>Before you come</h3><p>A short walk first, so your dog arrives calm and empty.</p></div>
+  <div class="tip"><h3>While you wait</h3><p>Drop off and go, we text you a photo when it's time to pick up.</p></div>
+  <div class="tip"><h3>Nervous dogs</h3><p>Ask for a quiet slot at opening time. No dryer noise, towel only.</p></div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="in">
+  <div><h2>Find us</h2><p>Rue des Tanneurs 18, 1000 Brussels</p></div>
+  <div><h3>Hours</h3><p>Monday to Friday, 9:00 to 18:00</p><p>Saturday, 9:00 to 14:00</p><p>Closed Sunday</p></div>
+  <div><h3>Questions</h3><p>+32 1 555 01 99</p><p>Free parking in the courtyard.</p></div>
+</div></section>
+<footer><div class="in"><span>Suds &amp; Snouts is a fictional salon. Groomers, prices and address are sample content.</span><span>Booking site by <a href="https://brevia-dev.github.io/">Brevia</a></span></div></footer>
+<div class="bar" id="bar"><div><b id="barTot"></b> <span id="barDur" style="opacity:.8"></span></div><button class="go" type="button" id="barGo">Book</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SIZES=[["s","Small","under 10 kg"],["m","Medium","10 to 25 kg"],["l","Large","over 25 kg"]];
+const COATS=[["short","Short coat"],["long","Long coat"]];
+const SVC=[["bath","Bath and blow-dry",{s:35,m:45,l:60},{s:60,m:75,l:90}],["groom","Full groom with cut",{s:55,m:70,l:90},{s:90,m:120,l:150}],["nails","Nail trim only",{s:12,m:12,l:15},{s:15,m:15,l:20}]];
+const EXTRA=[["teeth","Teeth brushing",8,10],["bow","Bow or bandana",3,0]];
+const STAFF=[["any","First available",null],["lina","Lina","grooms cats too"],["marco","Marco","loves big dogs"],["yuki","Yuki","quiet hands, nervous dogs"]];
+let st={size:"m",coat:"long",svc:"bath",extra:new Set(["bow"]),who:"any",day:0,slot:null};
+const price=()=>{const s=SVC.find(x=>x[0]===st.svc);let p=s[2][st.size]+(st.coat==="long"&&st.svc!=="nails"?10:0);let d=s[3][st.size]+(st.coat==="long"&&st.svc!=="nails"?15:0);EXTRA.forEach(e=>{if(st.extra.has(e[0])){p+=e[2];d+=e[3]}});return {p,d}};
+const now=new Date();
+const days=[];for(let i=0;days.length<6;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(d.getDay()!==0)days.push(d)}
+const hoursOf=d=>d.getDay()===6?[9,14]:[9,18];
+const busy=(d,who,t)=>{const k=d.getDate()*13+(t/30)*7+who.charCodeAt(0)*5;return k%4===0||k%9===0};
+const fmtT=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}`;
+const slotsFor=()=>{const d=days[st.day],[a,b]=hoursOf(d),dur=price().d,out=[];const isToday=d.toDateString()===now.toDateString();const nowM=now.getHours()*60+now.getMinutes();
+  for(let m=a*60;m+dur<=b*60;m+=30){if(isToday&&m<nowM+60)continue;const team=st.who==="any"?STAFF.slice(1):STAFF.filter(s=>s[0]===st.who);const free=team.find(s=>!busy(d,s[0],m));out.push({m,free:free?free[1]:null})}return out};
+const opt=(on,v,label,small,extra="")=>`<button type="button" aria-pressed="${on}" data-v="${v}" ${extra}>${label}${small?`<small>${small}</small>`:""}</button>`;
+function render(){
+  $("size").innerHTML=SIZES.map(s=>opt(st.size===s[0],s[0],s[1],s[2])).join("");
+  $("coat").innerHTML=COATS.map(c=>opt(st.coat===c[0],c[0],c[1],c[0]==="long"?"+€10, +15 min":"")).join("");
+  $("svc").innerHTML=SVC.map(s=>`<button type="button" aria-pressed="${st.svc===s[0]}" data-v="${s[0]}"><span>${s[1]}<small>about ${s[3][st.size]} min for a ${SIZES.find(z=>z[0]===st.size)[1].toLowerCase()} dog</small></span><b>€${s[2][st.size]}</b></button>`).join("");
+  $("extra").innerHTML=EXTRA.map(e=>opt(st.extra.has(e[0]),e[0],`${st.extra.has(e[0])?"✓ ":"+ "}${e[1]}`,`€${e[2]}`)).join("");
+  $("who").innerHTML=STAFF.map(s=>opt(st.who===s[0],s[0],s[1],s[2])).join("");
+  $("days").innerHTML=days.map((d,i)=>opt(st.day===i,i,d.toDateString()===now.toDateString()?"Today":d.toLocaleDateString("en-GB",{weekday:"short"}),d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}))).join("");
+  const sl=slotsFor();if(st.slot!==null&&!sl.some(s=>s.m===st.slot&&s.free))st.slot=null;
+  $("slots").innerHTML=sl.length?sl.map(s=>opt(st.slot===s.m,s.m,fmtT(s.m),s.free?(st.who==="any"?s.free:""):"taken",s.free?"":"disabled")).join(""):`<span style="color:var(--mute)">No time left today for this service. Try another day.</span>`;
+  const {p,d}=price();$("tot").textContent=`€${p}`;$("dur").textContent=`about ${Math.floor(d/60)?Math.floor(d/60)+" h ":""}${d%60?d%60+" min":""}`.trim()+(st.slot!==null?`, ${fmtT(st.slot)} to ${fmtT(st.slot+d)}`:"");
+  $("barTot").textContent=`€${p}`;$("barDur").textContent=st.slot!==null?fmtT(st.slot):"choose a time";
+  $("ptab").innerHTML=SVC.map(s=>`<tr><td>${s[1]}</td>${SIZES.map(z=>`<td class="${s[0]===st.svc&&z[0]===st.size?"me":""}">€${s[2][z[0]]}</td>`).join("")}</tr>`).join("")+`<tr><td>Long coat supplement</td><td colspan="3">€10</td></tr>`;
+  drawScene();
+}
+function bind(id,fn){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled){fn(b.dataset.v);render()}})}
+bind("size",v=>st.size=v);bind("coat",v=>st.coat=v);bind("svc",v=>st.svc=v);bind("who",v=>st.who=v);bind("days",v=>{st.day=+v;st.slot=null});bind("slots",v=>st.slot=+v);
+bind("extra",v=>st.extra.has(v)?st.extra.delete(v):st.extra.add(v));
+$("dog").addEventListener("input",drawScene);
+
+/* ---------- scene ---------- */
+function drawScene(){
+  const k={s:.72,m:.9,l:1.08}[st.size];const long=st.coat==="long";const nm=$("dog").value.trim()||"Your dog";
+  const fur="#c98b4f",dark="#8a5a2e";
+  const ears=long?`<path d="M-58 -40c-30 10-40 60-24 96 10 6 24 2 28-10l14-70z" fill="${dark}"/><path d="M58 -40c30 10 40 60 24 96-10 6-24 2-28-10l-14-70z" fill="${dark}"/>`:`<path d="M-50 -48l-26-46 46 24z" fill="${dark}"/><path d="M50 -48l26-46-46 24z" fill="${dark}"/>`;
+  const tufts=long?Array.from({length:7},(_,i)=>`<circle cx="${-36+i*12}" cy="-62" r="10" fill="${fur}"/>`).join(""):"";
+  const bow=st.extra.has("bow")?`<g transform="translate(44 -136) rotate(20)"><path d="M0 0l-26-14v28zM0 0l26-14v28z" fill="#ff6b4a"/><circle r="7" fill="#e04e2e"/></g>`:"";
+  const foam=st.svc==="nails"?"":Array.from({length:14},(_,i)=>`<circle cx="${70+i*26}" cy="${300+Math.sin(i*1.7)*10}" r="${22+(i*7)%14}" fill="#fff"/>`).join("");
+  const bubbles=st.svc==="nails"?"":Array.from({length:9},(_,i)=>`<circle class="bub" style="animation-delay:${(i*.55).toFixed(2)}s" cx="${110+i*34}" cy="${280}" r="${5+(i*3)%8}" fill="#fff" stroke="#bcd3f7" stroke-width="2"/>`).join("");
+  const tool=st.svc==="groom"?`<g transform="translate(400 150) rotate(30)"><rect x="-8" y="0" width="16" height="70" rx="6" fill="#1e1b33"/><path d="M-22 0h44l-6-26h-32z" fill="#3a6fd8"/></g>`:st.svc==="nails"?`<g transform="translate(410 170) rotate(-20)"><path d="M0 0l40 60M30 0l-40 60" stroke="#1e1b33" stroke-width="10" stroke-linecap="round"/><circle cx="-14" cy="74" r="14" fill="none" stroke="#ff6b4a" stroke-width="8"/><circle cx="44" cy="74" r="14" fill="none" stroke="#ff6b4a" stroke-width="8"/></g>`:"";
+  $("scene").innerHTML=`<defs><linearGradient id="tub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f82e6"/><stop offset="1" stop-color="#2c57b8"/></linearGradient></defs>
+  <circle cx="250" cy="240" r="210" fill="#ffe27a"/>
+  <rect x="40" y="440" width="420" height="14" rx="7" fill="#1e1b33" opacity=".12"/>
+  ${tool}
+  <g transform="translate(250 ${300-120*k}) scale(${k})"><path id="tail" d="M70 40c30-10 50-40 44-70" stroke="${dark}" stroke-width="16" stroke-linecap="round" fill="none"/>
+   <ellipse cx="0" cy="60" rx="78" ry="64" fill="${fur}"/>
+   <g transform="translate(0 -40)">${ears}<ellipse cx="0" cy="0" rx="66" ry="58" fill="${fur}"/>${tufts}
+    <ellipse cx="0" cy="26" rx="36" ry="26" fill="#f1d2a8"/><ellipse cx="0" cy="12" rx="13" ry="9" fill="#1e1b33"/>
+    <circle cx="-24" cy="-12" r="8" fill="#1e1b33"/><circle cx="24" cy="-12" r="8" fill="#1e1b33"/><circle cx="-21" cy="-15" r="2.6" fill="#fff"/><circle cx="27" cy="-15" r="2.6" fill="#fff"/>
+    <path d="M-12 34q12 10 24 0" stroke="#1e1b33" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-6 38q6 16 12 0" fill="#ff6b4a"/></g>${bow}</g>
+  ${foam}
+  <path d="M40 300h420c0 80-50 120-110 120H150C90 420 40 380 40 300z" fill="url(#tub)"/>
+  <rect x="30" y="290" width="440" height="22" rx="11" fill="#2c57b8"/><rect x="30" y="290" width="440" height="8" rx="4" fill="#7aa2ff" opacity=".7"/>
+  <path d="M120 418l-18 34h30l10-34zM380 418l18 34h-30l-10-34z" fill="#1e1b33"/>
+  ${bubbles}
+  <g transform="translate(250 372)"><rect x="-${Math.min(150,30+nm.length*9)}" y="-20" width="${Math.min(300,60+nm.length*18)}" height="40" rx="20" fill="#fff"/><text text-anchor="middle" y="7" font-family="Fredoka,Nunito,sans-serif" font-weight="600" font-size="20" fill="#1e1b33">${esc(nm.slice(0,16))}</text></g>`;
+}
+
+/* ---------- submit ---------- */
+const submit=e=>{if(e)e.preventDefault();const nm=$("nm"),ph=$("ph");nm.classList.remove("bad");ph.classList.remove("bad");let err="";
+  if(st.slot===null)err="Choose a time first.";else if(nm.value.trim().length<2){err="Add your name.";nm.classList.add("bad")}else if(ph.value.replace(/\D/g,"").length<8){err="Add a mobile number so we can text you.";ph.classList.add("bad")}
+  $("err").textContent=err;if(err){(st.slot===null?$("slots"):(nm.classList.contains("bad")?nm:ph)).scrollIntoView({block:"center",behavior:"smooth"});return}
+  const d=days[st.day],{p,d:dur}=price(),s=slotsFor().find(x=>x.m===st.slot);const who=st.who==="any"?s.free:STAFF.find(x=>x[0]===st.who)[1];
+  const dog=$("dog").value.trim()||"your dog";const ref="SS-"+(d.getDate()*1000+st.slot).toString(36).toUpperCase();
+  const start=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,st.slot),end=new Date(start.getTime()+dur*60000);
+  $("bf").style.display="none";$("bar").style.display="none";
+  $("done").innerHTML=`<h2>See you, ${esc(dog)}!</h2><p>${esc(SVC.find(x=>x[0]===st.svc)[1])} with ${esc(who)}, ${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})} at ${fmtT(st.slot)}. Total €${p}, paid at the salon.</p><div class="ref">${ref}</div><p style="color:var(--mute);font-size:15px">This is a demo: no booking was sent and no text will arrive.</p><p><button class="ghost" type="button" id="ics">Add to my calendar</button> <button class="ghost" type="button" id="again">Book another dog</button></p>`;
+  $("done").classList.add("on");$("bookCard").scrollIntoView({block:"start",behavior:"smooth"});
+  const z=t=>t.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  $("ics").onclick=()=>{const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Suds and Snouts demo//EN","BEGIN:VEVENT",`UID:${ref}@demo`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(start)}`,`DTEND:${z(end)}`,`SUMMARY:${dog.replace(/[,;\\]/g," ")} at Suds and Snouts`,"LOCATION:Rue des Tanneurs 18\\, Brussels","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="grooming.ics";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+  $("again").onclick=()=>{$("done").classList.remove("on");$("bf").style.display="";$("bar").style.display="";st.slot=null;render()};
+};
+$("bf").addEventListener("submit",submit);$("barGo").addEventListener("click",()=>{if(st.slot===null)$("slots").scrollIntoView({block:"center",behavior:"smooth"});else submit()});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runway Cash Forecast</title>
+<meta name="description" content="Demo landing page for a fictional software product, designed and built by Brevia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion (product launch) with the rigour of work: founders deciding if they can afford next year
+   IDEA an annual report cover: the cash curve as one huge printed mass, the answer printed at its edge
+   PICTURE the live cash runway: a vermilion block that shrinks month by month to zero, driven by the visitor's own numbers
+   COLOUR white, black, vermilion #ff4a1c; night #120d0b
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT laptop: headline and calculator left 40%, the runway mass bleeding off the right and bottom; phone: headline, mass, calculator */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#0b0b0b,#f6f1ee);--mute:light-dark(#5d5a58,#b4aba6);--line:light-dark(#e2dedb,#3a2f2a);--red:#ff4a1c;--redInk:light-dark(#d93a10,#ff7a55);--soft:light-dark(#f6f3f1,#1d1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(38px,5vw,64px)}
+h3{font-size:26px;font-weight:700}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.demo{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:inherit;font-weight:600}
+nav{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;padding:16px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:28px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 40%,60% 40%,60% 100%,0 100%)}
+nav a.l{text-decoration:none;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;cursor:pointer;border-radius:0}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,5.5fr) minmax(0,6.5fr);min-height:min(88svh,820px);border-bottom:2px solid var(--ink)}
+.copy{padding:clamp(24px,4vw,56px) clamp(16px,3vw,40px) clamp(24px,4vw,48px) max(5vw,16px);display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:clamp(48px,6vw,92px)}
+.hero .sub{margin:0;color:var(--mute);max-width:28em}
+.calc{border:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.calc label{display:grid;gap:4px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.calc label:nth-child(odd){border-right:1px solid var(--line)}
+.calc .row{display:flex;align-items:baseline;gap:6px;color:var(--ink)}
+.calc input[type=number]{width:100%;border:0;background:transparent;font-family:"Sofia Sans Condensed",sans-serif;font-weight:700;font-size:28px;padding:0;-moz-appearance:textfield}
+.calc input::-webkit-inner-spin-button{-webkit-appearance:none}
+.calc input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--red);min-height:28px}
+.calc .out{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 14px;background:var(--ink);color:var(--bg);font-size:15px}
+.calc .out b{font-family:"Sofia Sans Condensed",sans-serif;font-size:30px}
+.fig{position:relative;min-height:420px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:"Instrument Sans",sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig .big{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(64px,9vw,140px);fill:#fff;stroke:none}
+.fig .bigs{font-size:16px;font-weight:600;fill:#fff;stroke:none}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:40px}
+.trio svg{width:100%;height:auto;display:block;margin-bottom:16px}
+.trio p{color:var(--mute);margin:8px 0 0}
+.steps{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
+.steps ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps li b{font-family:"Sofia Sans Condensed",sans-serif;font-size:44px;line-height:1;color:var(--red)}
+.steps li p{margin:6px 0 0;color:var(--mute)}
+.inv{background:var(--ink);color:var(--bg)}
+.inv .mute{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:32px}
+.toggle{display:inline-flex;border:2px solid var(--bg)}
+.toggle button{min-height:44px;padding:6px 16px;border:0;background:transparent;color:var(--bg);cursor:pointer;font-weight:600}
+.toggle button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--bg)}
+.plan{padding:26px;border-right:1px solid color-mix(in srgb,var(--bg) 30%,transparent);display:flex;flex-direction:column;gap:12px}
+.plan:last-child{border-right:0}
+.plan.pick{background:var(--red);color:#fff}
+.plan .price{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:60px;line-height:1}
+.plan .price small{font-family:"Instrument Sans",sans-serif;font-size:16px;font-weight:500}
+.plan ul{margin:0;padding-left:20px;flex:1}
+.plan li{margin:6px 0}
+.plan .btn{border-color:currentColor;background:transparent;color:inherit}
+.plan.pick .btn{background:#fff;color:#0b0b0b;border-color:#fff}
+.save{font-size:14px;min-height:1.4em}
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--red)}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin:10px 0 0;max-width:46em}
+.cta{background:var(--red);color:#fff}
+.cta .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.cta form{display:flex;flex-wrap:wrap;gap:10px}
+.cta input{flex:1 1 220px;min-height:52px;border:2px solid #fff;background:transparent;color:#fff;padding:8px 14px;font-size:17px}
+.cta input::placeholder{color:#ffd8cc}
+.cta .btn{background:#fff;color:#0b0b0b;border-color:#fff}
+.cta .msg{flex-basis:100%;min-height:1.4em;font-weight:600}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.fig{min-height:360px;order:2}.copy .calcwrap{order:3}.steps,.faq,.cta .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.trio,.plans{grid-template-columns:minmax(0,1fr)}.plan{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}nav a.l{display:none}}
+@media(max-width:900px){.copy{display:contents}.copy>*{margin-inline:max(5vw,16px)}.copy>.top{order:1;margin-top:24px}.copy>.calcwrap{order:3;margin-block:20px 32px}}
+</style>
+</head>
+<body>
+<div class="demo">Demo landing page for a fictional product, designed and built by <a href="https://brevia-dev.github.io/">Brevia</a>. Need one for your launch? <a href="https://brevia-dev.github.io/#contact">Get a quote</a></div>
+<nav>
+  <a class="logo" href="#top"><i></i>Runway</a>
+  <a class="l" href="#how">How it works</a>
+  <a class="l" href="#pricing">Pricing</a>
+  <a class="l" href="#faq">FAQ</a>
+  <a class="btn" href="#start">Start free</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="copy">
+    <div class="top" style="display:grid;gap:22px">
+      <h1>Know when your cash runs out.</h1>
+      <p class="sub">Runway reads your bank account every morning and draws the day your cash runs out, so you can act a year early instead of a week late.</p>
+    </div>
+    <div class="calcwrap">
+      <div class="calc" role="group" aria-label="Runway calculator">
+        <label for="cash">Cash in the bank<span class="row">€<input id="cash" type="number" min="0" step="1000" value="180000"></span></label>
+        <label for="burn">Monthly costs<span class="row">€<input id="burn" type="number" min="0" step="500" value="24000"></span></label>
+        <label for="rev">Monthly revenue<span class="row">€<input id="rev" type="number" min="0" step="500" value="9000"></span></label>
+        <label for="g">Revenue growth per month<span class="row"><input id="g" type="number" min="0" max="20" step="1" value="4">%</span></label>
+        <label for="gr" style="border-right:0;grid-column:1/-1">Drag to test growth<input id="gr" type="range" min="0" max="20" step="1" value="4"></label>
+        <div class="out" aria-live="polite"><span id="outTxt">Cash runs out in</span><b id="outN"></b></div>
+      </div>
+    </div>
+  </div>
+  <div class="fig"><svg id="chart" role="img" aria-label="Projected cash balance month by month"></svg></div>
+</header>
+
+<section class="band" id="features"><div class="in">
+  <h2>One number, checked every morning.</h2>
+  <div class="trio">
+    <div><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="0" y="20" width="300" height="80" fill="var(--soft)"/><rect x="0" y="20" width="12" height="80" fill="var(--red)"/><g font-family="Instrument Sans,sans-serif" font-size="14" fill="var(--ink)"><text x="28" y="52">Office rent</text><text x="272" y="52" text-anchor="end">−€3,200</text><text x="28" y="82">Client payment</text><text x="272" y="82" text-anchor="end" fill="var(--redInk)">+€6,400</text></g></svg><h3>Reads your bank</h3><p>Read-only connection to 2,000 European banks. Every payment lands in the right category without a spreadsheet.</p></div>
+    <div><svg viewBox="0 0 300 120" aria-hidden="true"><path d="M0 100V30h50v12h50v14h50v16h50v14h50v14h50v0z" fill="var(--red)"/><path d="M0 100V30h50v8h50v6h50v4h50v2h50v2h50v48z" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Tests decisions</h3><p>Hire someone in March? Lose your biggest client? See both futures side by side before you decide.</p></div>
+    <div><svg viewBox="0 0 300 120" aria-hidden="true"><rect x="60" y="14" width="180" height="92" fill="var(--soft)"/><rect x="60" y="14" width="180" height="24" fill="var(--ink)"/><text x="150" y="31" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" fill="var(--bg)">Monday 8:00</text><text x="150" y="80" text-anchor="middle" font-family="Sofia Sans Condensed,sans-serif" font-weight="800" font-size="34" fill="var(--redInk)">14 months</text></svg><h3>Warns you early</h3><p>A short email every Monday, and an alert the day your runway drops under the limit you chose.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="in steps">
+  <h2>Set up in ten minutes.</h2>
+  <ol>
+    <li><b>1</b><div><h3>Connect your account</h3><p>Pick your bank and sign in on its own page. Runway only gets read access.</p></div></li>
+    <li><b>2</b><div><h3>Check the categories</h3><p>We sort the last twelve months for you. Fix the few we got wrong, once.</p></div></li>
+    <li><b>3</b><div><h3>Add what you know is coming</h3><p>A new hire, a loan, a big contract. The forecast updates as you type.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="band inv" id="pricing"><div class="in">
+  <div class="ph"><h2>Simple pricing.</h2><div><div class="toggle" role="group" aria-label="Billing period"><button type="button" aria-pressed="true" data-p="m">Monthly</button><button type="button" aria-pressed="false" data-p="y">Yearly</button></div><div class="save mute" id="save">Pay yearly and get two months free.</div></div></div>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section class="band" id="faq"><div class="in faq">
+  <h2>Questions.</h2>
+  <div>
+    <details open><summary>Can Runway move money?</summary><p>No. The bank connection is read-only. Runway can see balances and transactions, never make a payment.</p></details>
+    <details><summary>Which banks work?</summary><p>Most banks in the EU and the UK, through a licensed open-banking provider. You can also upload a CSV export.</p></details>
+    <details><summary>Is my data used for anything else?</summary><p>No. Your data is stored in the EU, encrypted, and deleted 30 days after you close your account.</p></details>
+    <details><summary>Do I need an accountant to use it?</summary><p>No. Runway is for the owner. Your accountant can get a read-only seat for free.</p></details>
+  </div>
+</div></section>
+
+<section class="band cta" id="start"><div class="in">
+  <h2>See your runway before Friday.</h2>
+  <form id="sf" novalidate>
+    <input id="em" type="email" placeholder="you@company.com" aria-label="Work email" autocomplete="email">
+    <button class="btn" type="submit">Start 14-day trial</button>
+    <div class="msg" id="msg" role="status">No card needed.</div>
+  </form>
+</div></section>
+
+<footer><div class="in"><span>Runway is a fictional product. Figures, banks and prices are sample content.</span><span>Landing page by <a href="https://brevia-dev.github.io/">Brevia</a></span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=n=>"€"+Math.round(n).toLocaleString("en-GB");
+const chart=$("chart");let series=[],months=null;
+function compute(){
+  const cash=Math.max(0,+$("cash").value||0),burn=Math.max(0,+$("burn").value||0),rev=Math.max(0,+$("rev").value||0),g=Math.min(20,Math.max(0,+$("g").value||0))/100;
+  series=[cash];let c=cash,r=rev;months=null;
+  for(let m=1;m<=36;m++){c+=r-burn;r*=1+g;series.push(c);if(c<=0&&months===null){months=m;break}}
+  const prof=series.length>1&&series[series.length-1]>series[series.length-2];
+  $("outTxt").textContent=months?"Cash runs out in":prof&&series.length>36?"Profitable before cash runs out:":"Still positive after 36 months";
+  $("outN").textContent=months?`${months} month${months>1?"s":""}`:"36+ months";
+  draw();
+}
+function draw(){
+  const W=chart.clientWidth,H=chart.clientHeight;if(!W||!H)return;
+  const n=Math.max(series.length-1,3),max=Math.max(...series,1);
+  const top=H*.30,bottom=H;const x=i=>i/n*W;const y=v=>bottom-(Math.max(v,0)/max)*(bottom-top);
+  let d=`M0 ${H}`;series.forEach((v,i)=>{d+=`L${x(i).toFixed(1)} ${y(i?series[i-1]:v).toFixed(1)}L${x(i).toFixed(1)} ${y(v).toFixed(1)}`});
+  const lastX=x(series.length-1);d+=`L${lastX} ${H}Z`;
+  const step=W<560?6:3;let ticks="";
+  for(let i=step;i<series.length-1;i+=step){ticks+=`<line x1="${x(i)}" x2="${x(i)}" y1="${y(series[i])}" y2="${H}" stroke="var(--bg)" stroke-width="1" opacity=".55"/><text x="${x(i)+6}" y="${y(series[i])-10}">${eur(series[i])}</text>`}
+  const end=new Date();end.setMonth(end.getMonth()+(months||36));
+  const lbl=months?`Out of cash in ${end.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}`:`Still ${eur(series[series.length-1])} in ${end.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}`;
+  chart.innerHTML=`<path d="${d}" fill="#ff4a1c"/>${ticks}
+   <text class="big" x="${Math.min(W*.06,40)}" y="${H-40}">${months||"36+"}</text>
+   <text class="bigs" x="${Math.min(W*.06,40)+4}" y="${H-18}">${months?"months of runway":"months and counting"}</text>
+   <text x="${Math.min(W*.06,40)}" y="${top-20}">Today ${eur(series[0])}</text>
+   ${months?`<text x="${Math.max(16,lastX-12)}" y="${H-12}" text-anchor="end" style="font-weight:600">${lbl}</text>`:`<text x="${W-16}" y="${top-20}" text-anchor="end" style="font-weight:600">${lbl}</text>`}`;
+}
+const ro=new ResizeObserver(draw);ro.observe(chart);
+["cash","burn","rev"].forEach(id=>$(id).addEventListener("input",compute));
+$("g").addEventListener("input",()=>{$("gr").value=$("g").value;compute()});
+$("gr").addEventListener("input",()=>{$("g").value=$("gr").value;compute()});
+compute();
+
+const PLANS=[["Solo",19,"For freelancers and one-person companies",["1 bank account","12-month forecast","Monday email"]],["Team",49,"For small companies with a payroll",["5 bank accounts","36-month forecast","Scenarios: hires, loans, clients","Accountant seat"]],["Studio",99,"For agencies running several entities",["Unlimited accounts","Several companies","Custom alerts","Priority support"]]];
+let period="m";
+const drawPlans=()=>{$("plans").innerHTML=PLANS.map((p,i)=>{const price=period==="m"?p[1]:Math.round(p[1]*10/12);return `<div class="plan ${i===1?"pick":""}"><h3>${p[0]}</h3><div>${p[2]}</div><div class="price">€${price}<small> / month${period==="y"?", billed yearly":""}</small></div><ul>${p[3].map(f=>`<li>${f}</li>`).join("")}</ul><a class="btn" href="#start">${i===1?"Start free trial":"Choose "+p[0]}</a></div>`}).join("");
+  $("save").textContent=period==="y"?"Two months free included.":"Pay yearly and get two months free.";
+  document.querySelectorAll(".toggle button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===period)))};
+document.querySelector(".toggle").addEventListener("click",e=>{const b=e.target.closest("button");if(b){period=b.dataset.p;drawPlans()}});drawPlans();
+
+$("sf").addEventListener("submit",e=>{e.preventDefault();const v=$("em").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$("msg").textContent="Enter a valid work email.";$("em").focus();return}
+  $("msg").textContent=`Thanks. In a real launch, ${v} would now get a sign-in link. This is a demo: nothing was sent.`;$("em").value=""});
+}
+</script>
+</body>
+</html>
