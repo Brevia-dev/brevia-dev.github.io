@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azrak Seafood Terrace</title>
+<meta name="description" content="Demo website for a fictional seafood restaurant, designed and built by Brevia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm and sunny: a seaside restaurant people want to book tonight
+   IDEA a whitewashed Sidi Bou Saïd terrace: blue door, bougainvillea, the sea framed in the arch
+   PICTURE the arched blue doorway opening on the bay, boat bobbing, flowers spilling over
+   COLOUR whitewash #fbfaf6, door blue #1652a8, deep sea #0b2f63, bougainvillea #d61f6c, terracotta #c8643b
+   TYPE Young Serif (hand-painted sign lettering) + Work Sans
+   LAYOUT laptop: doorway 55% left, name and booking actions right; phone: name, doorway, actions */
+:root{color-scheme:light;--bg:#fbfaf6;--ink:#10213b;--blue:#1652a8;--deep:#0b2f63;--pink:#d61f6c;--terra:#c8643b;--line:#d9dde3;--soft:#eef3fa}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:22px}
+a{color:inherit}
+button,input,select{font:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:#fff;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-family:"Young Serif",serif;font-size:24px;color:var(--blue);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav a.l{text-decoration:none;font-weight:500}
+nav a.l:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--soft)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.first{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(36px,5vw,64px)}
+.door{position:relative;height:min(78svh,660px);min-height:420px}
+.door svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{font-size:clamp(52px,7.4vw,96px);color:var(--blue)}
+.hero .sub{font-size:clamp(18px,1.8vw,21px);margin:18px 0 26px;max-width:30em}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:600;margin-bottom:18px}
+.dot{width:11px;height:11px;border-radius:50%;background:#2e9a5a;box-shadow:0 0 0 4px color-mix(in srgb,#2e9a5a 22%,transparent)}
+.dot.off{background:#a2a9b3;box-shadow:none}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:26px;color:var(--blue)}
+.facts span{font-size:14px}
+.sea{background:var(--deep);color:#fff}
+.sea .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.sea p{color:#d6e2f5;max-width:34em}
+.catch{list-style:none;margin:0;padding:0}
+.catch li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.catch .nm{font-family:"Young Serif",serif;font-size:21px}
+.catch .pr{white-space:nowrap;font-weight:600;text-align:right}
+.catch .how{font-size:14px;color:#b9cbe6}
+.left{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:13px;color:#b9cbe6}
+.bar{flex:1;height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:#7fb6ff;border-radius:3px}
+.catch li.out .nm,.catch li.out .pr{opacity:.45;text-decoration:line-through}
+.calc{margin-top:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
+.calc label{display:grid;gap:6px;font-size:14px;color:#d6e2f5}
+.calc select,.calc input{min-height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:#fff;color:var(--ink);padding:8px 12px;font-size:16px}
+.calc output{grid-column:1/-1;font-size:15px;color:#d6e2f5}
+.calc output b{font-family:"Young Serif",serif;font-weight:400;font-size:30px;color:#fff;margin-right:8px}
+.menu .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:26px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 56px}
+.dish{padding:16px 0;border-bottom:1px solid var(--line)}
+.dish .row{display:flex;align-items:baseline;gap:10px}
+.dish .row h3{font-size:20px}
+.dish .row i{flex:1;border-bottom:2px dotted #b8c2d0;transform:translateY(-4px)}
+.dish .row b{white-space:nowrap;font-weight:600}
+.dish p{margin:6px 0 0;font-size:15px;color:#4a5568}
+.tag{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;color:var(--pink);vertical-align:2px}
+.book{background:var(--soft)}
+.book .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
+.lbl{font-weight:600;margin:20px 0 10px}
+.lbl:first-child{margin-top:0}
+.days,.slots{display:flex;flex-wrap:wrap;gap:8px}
+.days button,.slots button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:6px 12px}
+.days button{min-width:64px;display:grid;line-height:1.2;text-align:center}
+.days button small{font-size:13px;color:#5b6676}
+.days button[aria-pressed=true],.slots button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.days button[aria-pressed=true] small{color:#d6e2f5}
+.slots button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.step button{width:48px;height:48px;border:0;background:#fff;font-size:22px;cursor:pointer;color:var(--blue)}
+.step output{min-width:64px;text-align:center;font-weight:600}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fields label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.fields input{min-height:46px;border:1.5px solid #c3cbd6;border-radius:10px;padding:8px 12px;font-size:16px;background:#fff;color:var(--ink)}
+.fields input.bad{border-color:var(--pink)}
+.err{color:var(--pink);font-size:14px;min-height:1.4em;margin:10px 0}
+.ticket{position:sticky;top:90px;background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.ticket .top{background:var(--blue);color:#fff;padding:20px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ticket .top h3{font-size:24px}
+.ticket dl{margin:0;padding:8px 22px 4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}
+.ticket dt,.ticket dd{padding:12px 0;border-bottom:1px dashed var(--line);margin:0}
+.ticket dt{color:#5b6676;padding-right:16px}
+.ticket dd{text-align:right;font-weight:600}
+.ticket .stamp{margin:16px 22px 22px;padding:12px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:#5b6676;font-size:14px}
+.ticket.done .stamp{border-color:#2e9a5a;color:#1d6b3d;background:#effaf3;font-weight:600}
+.ticket .code{font-family:"Young Serif",serif;font-size:26px;display:block;color:var(--ink);margin-top:4px}
+.visit .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{font-weight:600;color:var(--blue)}
+.visit p{margin:8px 0}
+footer{background:var(--ink);color:#c9d3e3}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#boat{animation:none!important}}
+@keyframes bob{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(6px,-4px) rotate(1.5deg)}}
+@media(max-width:900px){.visit .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.visit .in>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){.first,.sea .in,.book .in{grid-template-columns:minmax(0,1fr)}.door{height:400px;min-height:0;order:2}.hero{display:contents}.hero .txt{order:1}.hero .more{order:3}.dishes{grid-template-columns:minmax(0,1fr)}.ticket{position:static}nav a.l{display:none}}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields,.calc{grid-template-columns:minmax(0,1fr)}.visit .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website for a fictional restaurant, designed and built by <a href="https://brevia-dev.github.io/">Brevia</a>. Want one like it? <a href="https://brevia-dev.github.io/#contact">Get a quote</a></div>
+<nav><div class="in">
+  <a class="logo" href="#top"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 30V13a11 11 0 0 1 22 0v17z" fill="#1652a8"/><path d="M7 30V14a6 6 0 0 1 12 0v16z" fill="#8fc3ef"/></svg>Azrak</a>
+  <a class="l" href="#catch">Today's catch</a>
+  <a class="l" href="#menu">Menu</a>
+  <a class="l" href="#visit">Visit</a>
+  <a class="btn" href="#book">Book a table</a>
+</div></nav>
+
+<header class="first" id="top">
+  <div class="door" aria-hidden="true"><svg id="scene" viewBox="0 0 600 660" preserveAspectRatio="xMidYMid slice"></svg></div>
+  <div class="hero">
+    <div class="txt">
+      <div class="status"><span class="dot" id="dot"></span><span id="open">Open today</span></div>
+      <h1>Azrak</h1>
+      <p class="sub">Fish landed this morning in Sidi Bou Saïd harbour, grilled over olive wood and served on a terrace above the bay.</p>
+    </div>
+    <div class="more">
+      <div class="acts"><a class="btn" href="#book">Book a table</a><a class="btn ghost" href="#catch">See today's catch</a></div>
+      <div class="facts">
+        <div><b>40</b><span>seats on the terrace</span></div>
+        <div><b>7 am</b><span>fish arrives from the boats</span></div>
+        <div><b>1987</b><span>the family's first boat</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band sea" id="catch"><div class="in">
+  <div>
+    <h2>Today's catch</h2>
+    <p>Our fisherman calls at seven with what came in. Choose your fish, choose its weight, and we cook it the way you like: grilled, baked in salt, or in a spicy tomato sauce.</p>
+    <div class="calc">
+      <label for="cFish">Fish<select id="cFish"></select></label>
+      <label for="cW">Weight (g)<input id="cW" type="number" min="300" max="2000" step="50" value="600"></label>
+      <output id="cOut" for="cFish cW"></output>
+    </div>
+  </div>
+  <ul class="catch" id="catchList"></ul>
+</div></section>
+
+<section class="band menu" id="menu"><div class="in">
+  <div class="head"><h2>The menu</h2><div class="tabs" role="tablist" id="tabs"></div></div>
+  <div class="dishes" id="dishes"></div>
+</div></section>
+
+<section class="band book" id="book"><div class="in">
+  <form class="panel" id="bf" novalidate>
+    <h2 style="margin-bottom:22px">Book a table</h2>
+    <div class="lbl">Day</div><div class="days" id="days"></div>
+    <div class="lbl">Time</div><div class="slots" id="slots"></div>
+    <div class="lbl">Guests</div>
+    <div class="step"><button type="button" id="gm" aria-label="One guest less">−</button><output id="gn">2</output><button type="button" id="gp" aria-label="One guest more">+</button></div>
+    <div class="lbl">Your details</div>
+    <div class="fields">
+      <label for="bName">Name<input id="bName" autocomplete="name"></label>
+      <label for="bPhone">Phone<input id="bPhone" type="tel" autocomplete="tel"></label>
+    </div>
+    <div class="err" id="bErr" role="alert"></div>
+    <button class="btn" type="submit">Request this table</button>
+  </form>
+  <aside class="ticket" id="ticket" aria-live="polite">
+    <div class="top"><h3>Your table</h3><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 17l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.5"/></svg></div>
+    <dl><dt>Day</dt><dd id="tDay"></dd><dt>Time</dt><dd id="tTime"></dd><dt>Guests</dt><dd id="tG"></dd><dt>Table</dt><dd id="tT"></dd></dl>
+    <div class="stamp" id="tStamp">Choose a time, then send your request. We confirm by text message within the hour.</div>
+  </aside>
+</div></section>
+
+<section class="band visit" id="visit"><div class="in">
+  <div><h2>Visit us</h2><p>12 Rue Sidi Dhrif, Sidi Bou Saïd, Tunisia</p><p>+216 71 555 010</p><p>Five minutes' walk from the TGM station, at the top of the white steps.</p></div>
+  <div><h3 style="margin-bottom:10px">Opening hours</h3><table class="hours" id="hours"></table></div>
+  <div><h3 style="margin-bottom:10px">Good to know</h3><p>Terrace heated from November to March.</p><p>Vegetarian dishes every day.</p><p>Private dinners up to 40 guests on request.</p></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="in">
+  <span>Azrak is a fictional restaurant. Names, prices and ratings are sample content.</span>
+  <span>Website by <a href="https://brevia-dev.github.io/">Brevia</a></span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- scene ---------- */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const studs=[];for(let a=0;a<=180;a+=12){const r=a*Math.PI/180;studs.push(`<circle cx="${(300-196*Math.cos(r)).toFixed(1)}" cy="${(270-196*Math.sin(r)).toFixed(1)}" r="4.5" fill="#0b2f63"/>`)}
+for(let y=300;y<=640;y+=34){studs.push(`<circle cx="104" cy="${y}" r="4.5" fill="#0b2f63"/><circle cx="496" cy="${y}" r="4.5" fill="#0b2f63"/>`)}
+const flowers=[];
+for(let i=0;i<150;i++){const t=rnd();const x=30+t*330+rnd()*40;const y=40+Math.pow(t,1.6)*120+rnd()*70+(t<.25?rnd()*200:0);const s=5+rnd()*9;
+  flowers.push(rnd()<.32?`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(s*1.3).toFixed(1)}" ry="${(s*.6).toFixed(1)}" transform="rotate(${(rnd()*180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})" fill="${rnd()<.5?"#3f7d3a":"#2f6430"}"/>`
+  :`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${s.toFixed(1)}" fill="${["#d61f6c","#e83f86","#b5155a","#f06aa2"][Math.floor(rnd()*4)]}"/>`)}
+const glints=[];for(let i=0;i<26;i++){const x=120+rnd()*360,y=470+rnd()*150,w=8+rnd()*26;glints.push(`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="2" rx="1" fill="#fff" opacity="${(.25+rnd()*.45).toFixed(2)}"/>`)}
+const lattice=[];for(let x=112;x<488;x+=32){lattice.push(`<path d="M${x} 640V586a16 16 0 0 1 32 0V640" fill="none" stroke="#1652a8" stroke-width="5"/>`)}
+$("scene").innerHTML=`<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbdf0"/><stop offset="1" stop-color="#e9f4fc"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a6fc4"/><stop offset="1" stop-color="#0b2f63"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ebe8df"/></linearGradient>
+<clipPath id="arch"><path d="M120 660V270a180 180 0 0 1 360 0V660z"/></clipPath></defs>
+<rect width="600" height="660" fill="url(#wall)"/>
+<path d="M0 0h600v660H0z" fill="#d8d3c6" opacity=".18"/>
+<g clip-path="url(#arch)">
+ <rect x="100" y="60" width="400" height="600" fill="url(#sky)"/>
+ <circle cx="390" cy="250" r="38" fill="#fff4c9"/><circle cx="390" cy="250" r="60" fill="#fff4c9" opacity=".25"/>
+ <path d="M100 420 Q190 380 260 404 T420 396 T520 410 V460 H100z" fill="#8aa9c9" opacity=".7"/>
+ <path d="M100 440 Q220 418 330 430 T520 426 V470 H100z" fill="#5f86b3" opacity=".7"/>
+ <rect x="100" y="452" width="400" height="208" fill="url(#water)"/>
+ ${glints.join("")}
+ <g id="boat" style="transform-box:fill-box;transform-origin:center;animation:bob 6s ease-in-out infinite">
+  <path d="M232 492h92l-14 20h-66z" fill="#c8643b"/><path d="M244 512h66l-3 4h-60z" fill="#0b2f63" opacity=".35"/>
+  <path d="M276 490V420" stroke="#5a3b22" stroke-width="3"/><path d="M279 424l34 60h-34z" fill="#fff"/><path d="M273 430l-26 54h26z" fill="#f3efe4"/>
+ </g>
+ ${lattice.join("")}<rect x="104" y="582" width="392" height="6" fill="#1652a8"/>
+</g>
+<path d="M104 660V270a196 196 0 0 1 392 0V660" fill="none" stroke="#1652a8" stroke-width="30"/>
+<path d="M88 660V270a212 212 0 0 1 424 0V660" fill="none" stroke="#0b2f63" stroke-width="3" opacity=".35"/>
+${studs.join("")}
+<path d="M0 0h360c-30 40-80 30-120 70s-60 120-120 150S30 240 0 300z" fill="#2f6430" opacity=".25"/>
+${flowers.join("")}
+<g transform="translate(470 560)"><path d="M10 100 L0 30 h80 l-10 70z" fill="#c8643b"/><path d="M0 30h80v12H0z" fill="#a24f2c"/><path d="M40 30 C20 -10 0 0 -6 -20 M40 30 C50 -20 70 -10 84 -34 M40 30 C30 0 44 -30 40 -50" stroke="#2f6430" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-20" r="9" fill="#3f7d3a"/><circle cx="84" cy="-34" r="10" fill="#3f7d3a"/><circle cx="40" cy="-50" r="11" fill="#3f7d3a"/></g>
+<rect y="652" width="600" height="8" fill="#c9c2b2"/>`;
+
+/* ---------- open now ---------- */
+const HOURS=[["Monday",null],["Tuesday",[12,15,19,23.5]],["Wednesday",[12,15,19,23.5]],["Thursday",[12,15,19,23.5]],["Friday",[12,15,19,24]],["Saturday",[12,24]],["Sunday",[12,22]]];
+const fmtH=h=>{const H=Math.floor(h)%24,m=Math.round((h%1)*60);return `${String(H).padStart(2,"0")}:${String(m).padStart(2,"0")}`};
+const now=new Date();const wd=(now.getDay()+6)%7;const hr=now.getHours()+now.getMinutes()/60;
+$("hours").innerHTML=HOURS.map((d,i)=>{const t=d[1]?(d[1].length===4?`${fmtH(d[1][0])}–${fmtH(d[1][1])}, ${fmtH(d[1][2])}–${fmtH(d[1][3])}`:`${fmtH(d[1][0])}–${fmtH(d[1][1])}`):"Closed";return `<tr class="${i===wd?"today":""}"><td>${d[0]}</td><td>${t}</td></tr>`}).join("");
+{const h=HOURS[wd][1];let msg="Closed today, open tomorrow from noon",on=false;
+ if(h){const ranges=[];for(let i=0;i<h.length;i+=2)ranges.push([h[i],h[i+1]]);
+  const cur=ranges.find(r=>hr>=r[0]&&hr<r[1]);const next=ranges.find(r=>hr<r[0]);
+  if(cur){on=true;msg=`Open now, until ${fmtH(cur[1])}`}else if(next){msg=`Opens today at ${fmtH(next[0])}`}else msg="Closed now, see you tomorrow"}
+ $("open").textContent=msg;$("dot").classList.toggle("off",!on)}
+
+/* ---------- catch ---------- */
+const CATCH=[["Sea bream","Dorade royale","Grilled over olive wood",78,6.2,9],["Sea bass","Loup de mer","Baked in a salt crust",72,4.1,8],["Red mullet","Rouget","Fried, with harissa butter",64,2.6,6],["Grouper","Mérou","Spicy tomato sauce, capers",96,1.2,5],["Octopus","Poulpe","Charred, chickpea purée",58,0,4],["King prawns","Gambas royales","Garlic, lemon, chilli",110,1.8,4]];
+$("catchList").innerHTML=CATCH.map(c=>`<li class="${c[4]?"":"out"}"><span><span class="nm">${esc(c[0])}</span><br><span class="how">${esc(c[2])}</span></span><span class="pr">${c[3]} TND / kg</span><span class="left"><span class="bar"><i style="width:${Math.round(c[4]/c[5]*100)}%"></i></span>${c[4]?c[4].toFixed(1).replace(".0","")+" kg left":"Sold out today"}</span></li>`).join("");
+$("cFish").innerHTML=CATCH.filter(c=>c[4]).map((c,i)=>`<option value="${CATCH.indexOf(c)}">${esc(c[0])}</option>`).join("");
+const calc=()=>{const c=CATCH[+$("cFish").value];let w=+$("cW").value||0;const ok=w>=300&&w<=2000;
+ $("cOut").innerHTML=ok?`<b>${Math.round(c[3]*w/1000)} TND</b>for ${w} g of ${esc(c[0].toLowerCase())}, about ${w<500?"1 person":w<900?"2 people":w<1400?"3 people":"4 people"}`:`Choose between 300 g and 2 kg.`};
+$("cFish").addEventListener("change",calc);$("cW").addEventListener("input",calc);calc();
+
+/* ---------- menu ---------- */
+const MENU={Starters:[["Tunisian salad","Tomato, cucumber, onion, tuna, egg, olive oil from Zaghouan",14,"Vegetarian option"],["Brik à l'œuf","Crisp pastry, runny egg, tuna, parsley, capers",9,""],["Mechouia","Grilled peppers and tomato, garlic, caraway, grated egg",13,"Vegetarian"],["Fish soup","Rockfish, saffron, croutons and rouille",18,""]],
+Mains:[["Couscous au poisson","Grouper, pumpkin, chickpeas, a spicy fish broth",42,"House favourite"],["Grilled catch of the day","By weight, see the board above. Served with salad and fries",null,""],["Seafood pasta","Mussels, prawns, squid, cherry tomato, chilli",38,""],["Vegetable tajine","Baked eggs, cheese, spinach, potato",24,"Vegetarian"]],
+Desserts:[["Assida zgougou","Aleppo pine cream, almonds, pistachio",14,"Seasonal"],["Bambalouni","Warm sugared doughnut, honey, citrus zest",9,""],["Orange salad","Blood orange, orange blossom water, cinnamon",11,"Vegan"],["Ice cream","Pistachio, fig or lemon, made in Tunis",10,""]],
+Drinks:[["Mint tea with pine nuts","Served in the glass, poured from height",6,""],["Citronnade","Whole lemons blended with sugar and ice",7,""],["Turkish coffee","With orange blossom on request",5,""],["Local wine","Glass of white from Cap Bon",16,""]]};
+let cat="Starters";
+const drawMenu=()=>{$("tabs").innerHTML=Object.keys(MENU).map(k=>`<button type="button" role="tab" aria-selected="${k===cat}" data-k="${k}">${k}</button>`).join("");
+ $("dishes").innerHTML=MENU[cat].map(d=>`<div class="dish"><div class="row"><h3>${esc(d[0])}</h3><i></i><b>${d[2]==null?"by weight":d[2]+" TND"}</b></div><p>${esc(d[1])}${d[3]?`<span class="tag">${esc(d[3])}</span>`:""}</p></div>`).join("")};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.k;drawMenu()}});drawMenu();
+
+/* ---------- booking ---------- */
+const days=[];for(let i=0;i<8;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if((d.getDay()+6)%7!==0)days.push(d)}
+const SL=["12:30","13:00","13:30","19:30","20:00","20:30","21:00","21:30"];
+const full=(d,s)=>((d.getDate()*7+SL.indexOf(s)*3)%5===0);
+let day=0,slot=null,guests=2,done=false;
+const dLong=d=>d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const drawBook=()=>{
+ $("days").innerHTML=days.map((d,i)=>`<button type="button" aria-pressed="${i===day}" data-i="${i}">${d.toDateString()===now.toDateString()?"Today":d.toLocaleDateString("en-GB",{weekday:"short"})}<small>${d.getDate()} ${d.toLocaleDateString("en-GB",{month:"short"})}</small></button>`).join("");
+ const d=days[day];const isToday=d.toDateString()===now.toDateString();const wdi=(d.getDay()+6)%7;
+ $("slots").innerHTML=SL.filter(s=>wdi!==6||s<"21:00").map(s=>{const [h,m]=s.split(":").map(Number);const past=isToday&&h+m/60<=hr+.5;const off=past||full(d,s);return `<button type="button" aria-pressed="${s===slot}" data-s="${s}" ${off?"disabled":""}>${s}</button>`}).join("");
+ $("gn").textContent=guests;
+ $("tDay").textContent=dLong(d);$("tTime").textContent=slot||"Not chosen";$("tG").textContent=guests+(guests>1?" guests":" guest");
+ $("tT").textContent=guests<=2?"Terrace, sea view":guests<=6?"Terrace, long table":"Inside, private room";
+};
+$("days").addEventListener("click",e=>{const b=e.target.closest("button");if(b){day=+b.dataset.i;slot=null;reset();drawBook()}});
+$("slots").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled){slot=b.dataset.s;reset();drawBook()}});
+$("gm").addEventListener("click",()=>{if(guests>1){guests--;reset();drawBook()}});
+$("gp").addEventListener("click",()=>{if(guests<12){guests++;reset();drawBook()}});
+const reset=()=>{if(done){done=false;$("ticket").classList.remove("done");$("tStamp").textContent="Choose a time, then send your request. We confirm by text message within the hour."}};
+$("bf").addEventListener("submit",e=>{e.preventDefault();
+ const n=$("bName"),p=$("bPhone");n.classList.remove("bad");p.classList.remove("bad");let err="";
+ if(!slot)err="Please choose a time.";
+ else if(n.value.trim().length<2){err="Please enter your name.";n.classList.add("bad")}
+ else if(p.value.replace(/\D/g,"").length<8){err="Please enter a phone number we can text.";p.classList.add("bad")}
+ $("bErr").textContent=err;if(err)return;
+ done=true;const code="AZ-"+(days[day].getDate()*100+SL.indexOf(slot)*11+guests).toString(36).toUpperCase().padStart(3,"0");
+ $("ticket").classList.add("done");
+ $("tStamp").innerHTML=`Request received, ${esc(n.value.trim().split(" ")[0])}. Your reference<span class="code">${code}</span><span style="font-weight:400">This is a demo: no booking was sent.</span>`;
+});
+drawBook();
+}
+</script>
+</body>
+</html>

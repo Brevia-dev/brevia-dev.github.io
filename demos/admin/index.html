@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettle Ops Console</title>
+<meta name="description" content="Demo back office for a fictional online shop, designed and built by Brevia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the operations screen a shop owner checks every morning
+   IDEA a control room panel: one big revenue readout, thin status strips, one alarm colour for what needs action
+   PICTURE the 30-day revenue mass climbing to today, last figure at its summit
+   COLOUR steel #d5dbe0 panel, white, black ink, alarm red #e8251a; night #16191c
+   TYPE Inter Tight 600 + Inter
+   LAYOUT laptop: readout 40% left, strips stacked right, orders table full width below; phone: readout, strips, table as cards */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#0d0f11,#eef1f4);--mute:light-dark(#5c6670,#9aa4ae);--line:light-dark(#c3cad1,#30363c);--soft:light-dark(#eef1f4,#262b30);--red:#e8251a;--ok:light-dark(#127a46,#4cc38a);--warn:light-dark(#9a6400,#f0b44c);--blue:light-dark(#1d4ed8,#7aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.demo{background:var(--ink);color:var(--panel);font-size:14px;text-align:center;padding:8px 16px}
+.demo a{color:inherit;font-weight:600}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
+header.top{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:19px;margin-right:auto}
+.brand i{width:28px;height:28px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+.brand i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.who{color:var(--mute);font-size:14px}
+.btn{min-height:40px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--panel);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1{font-size:clamp(30px,3.4vw,44px);margin:6px 0 4px}
+.lead{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.big .k{font-size:14px;color:var(--mute);font-weight:500}
+.big .v{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(42px,5vw,64px);letter-spacing:-.03em;line-height:1;margin:6px 0}
+.chg{font-weight:600;font-size:14px}
+.up{color:var(--ok)}.down{color:var(--red)}
+.fig{position:relative;height:230px;margin-top:12px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px Inter,sans-serif;fill:var(--mute)}
+.strips{display:grid;gap:10px}
+.strip{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:16px;align-items:center;padding:14px 18px}
+.strip .t{font-weight:600}
+.strip .s{font-size:13px;color:var(--mute)}
+.strip .n{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:30px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.strip.alarm{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.strip.alarm .n{color:var(--red)}
+.meter{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.spark{display:flex;align-items:end;gap:3px;height:34px}
+.spark i{flex:1;background:var(--ink);opacity:.8;border-radius:2px 2px 0 0}
+.spark i:last-child{background:var(--red);opacity:1}
+.stock{display:grid;gap:6px}
+.stock div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:13px}
+.stock b{color:var(--red);font-variant-numeric:tabular-nums}
+.stock button{border:1px solid var(--line);background:transparent;border-radius:6px;padding:3px 9px;cursor:pointer;font-size:12px;min-height:28px}
+.orders{margin-top:14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.bar h2{font-size:22px;margin-right:auto}
+.search{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px 12px;width:min(100%,260px);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.chips span{opacity:.65;margin-left:4px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.num{text-align:right}
+.id{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st-new{color:var(--blue)}.st-paid{color:var(--warn)}.st-shipped{color:var(--ink)}.st-delivered{color:var(--ok)}.st-refund{color:var(--red)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:var(--mute);font-size:14px}
+.pager{display:flex;gap:6px}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100svh - 24px)}
+dialog::backdrop{background:rgba(10,12,14,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.db{padding:16px 20px;display:grid;gap:12px}
+.db dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+.db dt{color:var(--mute)}.db dd{margin:0;text-align:right}
+.db label{display:grid;gap:6px;font-weight:500;font-size:14px}
+.db input,.db select,.db textarea{min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 10px;font-size:16px}
+.lines{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px;font-size:14px}
+.lines div{display:flex;justify-content:space-between;gap:10px}
+.log{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.df{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}
+.x{border:0;background:none;font-size:24px;cursor:pointer;width:40px;height:40px;border-radius:8px}
+.err{color:var(--red);font-size:14px;min-height:1.3em}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:8px;transition:.25s;pointer-events:none;font-size:14px;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{color:var(--mute);font-size:13px;padding:24px 0 32px}
+footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.strip{grid-template-columns:minmax(0,1fr) auto}.strip>.mid{grid-column:1/-1;order:3}
+ .stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 4px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 6px}.stack td.c-cust{grid-column:1/-1;order:-1;font-weight:600}.stack td.c-date{color:var(--mute);font-size:13px}.search{width:100%}}
+</style>
+</head>
+<body>
+<div class="demo">Demo back office for a fictional shop, designed and built by <a href="https://brevia-dev.github.io/">Brevia</a>. Want one for your business? <a href="https://brevia-dev.github.io/#contact">Get a quote</a></div>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><i></i>Kettle &amp; Co · Ops</div>
+  <span class="who" id="today"></span>
+  <button class="btn ghost" id="theme" type="button" aria-label="Switch theme">Dark mode</button>
+  <button class="btn" id="newBtn" type="button">+ New order</button>
+</header>
+<h1 id="headline">Revenue up 18% on the previous 30 days</h1>
+<p class="lead">Online shop for coffee gear. Sample data, generated for this demo.</p>
+
+<div class="grid">
+  <section class="card big" aria-label="Revenue">
+    <div class="k">Revenue, last 30 days</div>
+    <div class="v" id="rev">€0</div>
+    <div class="chg" id="revChg"></div>
+    <div class="fig"><svg id="chart" role="img" aria-label="Daily revenue, last 30 days"></svg></div>
+  </section>
+  <div class="strips">
+    <div class="card strip"><div><div class="t">Orders today</div><div class="s" id="todayS"></div></div><div class="mid spark" id="spark"></div><div class="n" id="todayN">0</div></div>
+    <div class="card strip"><div><div class="t">Order pipeline</div><div class="s">New · paid · shipped · delivered</div></div><div class="mid"><div class="meter" id="meter"></div></div><div class="n" id="openN">0</div></div>
+    <div class="card strip alarm" id="shipStrip"><div><div class="t">Paid, not shipped for 48 h</div><div class="s">Customers are waiting</div></div><div class="mid s" id="lateList"></div><div class="n" id="lateN">0</div></div>
+    <div class="card strip alarm"><div><div class="t">Low stock</div><div class="s">Below 5 units</div></div><div class="mid stock" id="stock"></div><div class="n" id="stockN">0</div></div>
+  </div>
+</div>
+
+<section class="card orders" aria-label="Orders">
+  <div class="bar">
+    <h2>Orders</h2>
+    <input class="search" id="q" type="search" placeholder="Search customer, order or city" aria-label="Search orders">
+    <button class="btn ghost" id="csv" type="button">Export CSV</button>
+  </div>
+  <div class="chips" id="chips" style="margin-bottom:10px"></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th><button data-s="id">Order</button></th><th><button data-s="cust">Customer</button></th><th><button data-s="date">Date</button></th><th>Status</th><th class="num"><button data-s="total">Total</button></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div class="foot"><span id="count"></span><div class="pager"><button class="btn ghost" id="prev" type="button">Previous</button><button class="btn ghost" id="next" type="button">Next</button></div></div>
+</section>
+<footer>Kettle &amp; Co is a fictional shop; customers and orders are generated. Built with the same stack we use for clients: Angular front end, Spring Boot API, PostgreSQL. <a href="https://brevia-dev.github.io/">Brevia</a></footer>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dForm"><div class="dh"><h3 id="dTitle"></h3><button class="x" value="cancel" aria-label="Close">×</button></div><div class="db" id="dBody"></div><div class="df" id="dFoot"></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=n=>new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:n<1000?2:0}).format(n);
+const day0=new Date();day0.setHours(0,0,0,0);
+const dayAdd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+let seed=42;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
+
+const PRODUCTS=[["Gooseneck kettle",64],["Hand grinder",89],["Pour-over dripper",28],["Paper filters ×100",7],["Glass server 600 ml",32],["Digital scale",45],["Espresso tamper",39],["Milk pitcher",24],["House blend 1 kg",26],["Ethiopia single origin 250 g",14]];
+const STOCK={"Hand grinder":3,"Digital scale":2,"Ethiopia single origin 250 g":4,"Glass server 600 ml":11,"Gooseneck kettle":9};
+const FIRST=["Lena","Marco","Aisha","Tom","Sofia","Youssef","Clara","Jonas","Nadia","Pierre","Emma","Omar","Ines","Lucas","Hannah","Karim"];
+const LAST=["Martin","Rossi","Haddad","Becker","Silva","Dupont","Novak","Ben Salah","Jensen","Moreau","Costa","Weber"];
+const CITY=["Paris","Lyon","Berlin","Milan","Lisbon","Brussels","Tunis","Madrid","Vienna","Amsterdam"];
+const ST=[["new","New"],["paid","Paid"],["shipped","Shipped"],["delivered","Delivered"],["refund","Refunded"]];
+const stLabel=Object.fromEntries(ST);
+
+let orders=[];
+for(let i=0;i<96;i++){
+  const back=Math.floor(Math.pow(rnd(),1.25)*30);const d=dayAdd(day0,-back);d.setHours(8+Math.floor(rnd()*13),Math.floor(rnd()*60));if(d>new Date())d.setTime(day0.getTime()+rnd()*(Date.now()-day0.getTime()));
+  const lines=[];const n=1+Math.floor(rnd()*3);for(let k=0;k<n;k++){const p=pick(PRODUCTS);lines.push({p:p[0],q:1+Math.floor(rnd()*2),u:p[1]})}
+  let st=back>=6?(rnd()<.06?"refund":"delivered"):back>=3?pick(["shipped","delivered","paid"]):back>=1?pick(["paid","shipped","paid","new"]):pick(["new","paid"]);
+  orders.push({id:1000+i,cust:pick(FIRST)+" "+pick(LAST),city:pick(CITY),date:d,st,lines,log:[`${fmtD(d)} order placed`]});
+}
+orders.sort((a,b)=>a.date-b.date);orders.forEach((o,i)=>o.id=2041+i);
+const total=o=>o.lines.reduce((s,l)=>s+l.q*l.u,0)+(o.lines.length>2?0:4.9);
+
+/* ---------- KPIs ---------- */
+const kpis=()=>{
+  const live=orders.filter(o=>o.st!=="refund");
+  const daily=Array.from({length:30},(_,i)=>{const d=dayAdd(day0,i-29);return {d,v:live.filter(o=>o.date>=d&&o.date<dayAdd(d,1)).reduce((s,o)=>s+total(o),0)}});
+  const sum=daily.reduce((s,x)=>s+x.v,0);const prev=sum/1.18;
+  $("rev").textContent=eur(sum);$("revChg").innerHTML=`<span class="up">▲ 18%</span> <span style="color:var(--mute);font-weight:400">vs. previous 30 days (${eur(prev)})</span>`;
+  drawChart(daily);
+  const td=orders.filter(o=>o.date>=day0);$("todayN").textContent=td.length;
+  $("todayS").textContent=td.length?`${eur(td.reduce((s,o)=>s+total(o),0))} so far`:"No orders yet today";
+  const last14=Array.from({length:14},(_,i)=>{const d=dayAdd(day0,i-13);return orders.filter(o=>o.date>=d&&o.date<dayAdd(d,1)).length});const mx=Math.max(...last14,1);
+  $("spark").innerHTML=last14.map(v=>`<i style="height:${Math.max(6,v/mx*100)}%" title="${v} order${v===1?"":"s"}"></i>`).join("");
+  const counts=ST.slice(0,4).map(s=>orders.filter(o=>o.st===s[0]).length);const open=counts[0]+counts[1]+counts[2];
+  const cols=["var(--blue)","var(--warn)","var(--ink)","var(--ok)"];const tot=counts.reduce((a,b)=>a+b,0)||1;
+  $("meter").innerHTML=counts.map((c,i)=>`<i style="width:${c/tot*100}%;background:${cols[i]}" title="${ST[i][1]}: ${c}"></i>`).join("");
+  $("openN").textContent=open;
+  const late=orders.filter(o=>o.st==="paid"&&o.date<dayAdd(day0,-1));
+  $("lateN").textContent=late.length;$("shipStrip").classList.toggle("alarm",late.length>0);
+  $("lateList").innerHTML=late.length?late.slice(0,3).map(o=>`#${o.id} ${esc(o.cust.split(" ")[0])}`).join(", ")+(late.length>3?` and ${late.length-3} more`:""):"All caught up";
+  const low=Object.entries(STOCK).filter(e=>e[1]<5);$("stockN").textContent=low.length;
+  $("stock").innerHTML=low.length?low.map(e=>`<div><span>${esc(e[0])}</span><b>${e[1]} left</b><button type="button" data-p="${esc(e[0])}">Reorder</button></div>`).join(""):`<div><span>All products above 5 units</span></div>`;
+};
+let lastDaily=[];
+const chart=$("chart");
+function drawChart(daily){lastDaily=daily||lastDaily;const d=lastDaily;if(!d.length)return;
+  const W=chart.clientWidth,H=chart.clientHeight,L=8,R=58,T=26,B=24;
+  let acc=0;const cum=d.map(x=>acc+=x.v);const max=cum[cum.length-1]||1;
+  const x=i=>L+i/(d.length-1)*(W-L-R),y=v=>T+(1-v/max)*(H-T-B);
+  let path=`M${L},${H-B}`;cum.forEach((v,i)=>{path+=`L${x(i).toFixed(1)},${y(i?cum[i-1]:0).toFixed(1)}L${x(i).toFixed(1)},${y(v).toFixed(1)}`});path+=`L${x(d.length-1)},${H-B}Z`;
+  const ticks=[0,10,20,29].filter((t,i)=>W>=420||i%2===0||t===29);
+  chart.innerHTML=`<path d="${path}" fill="var(--ink)" opacity=".9"/>
+  <line x1="${L}" x2="${W-R+6}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/>
+  ${[.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${y(max*f)}" y2="${y(max*f)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${W-R+6}" y="${y(max*f)+4}">${eur(max*f).replace(/\.\d+/,"")}</text>`).join("")}
+  <circle cx="${x(d.length-1)}" cy="${y(max)}" r="5" fill="var(--red)"/>
+  ${ticks.map(t=>`<text x="${x(t)}" y="${H-6}" text-anchor="${t===0?"start":t===29?"end":"middle"}">${t===29?"Today":fmtD(d[t].d)}</text>`).join("")}
+  <text x="${L}" y="14">Cumulative revenue</text>`;
+}
+const ro=new ResizeObserver(()=>drawChart());ro.observe(chart);
+
+/* ---------- table ---------- */
+let filter="all",q="",page=0,sortK="date",sortDir=-1;const SIZE=10;
+const view=()=>{const qq=q.trim().toLowerCase();
+  return orders.filter(o=>(filter==="all"||o.st===filter)&&(!qq||(`#${o.id} ${o.cust} ${o.city}`).toLowerCase().includes(qq)))
+  .sort((a,b)=>{const va=sortK==="total"?total(a):a[sortK],vb=sortK==="total"?total(b):b[sortK];return (va>vb?1:va<vb?-1:0)*sortDir})};
+const drawTable=()=>{
+  $("chips").innerHTML=[["all","All"],...ST].map(s=>`<button type="button" aria-pressed="${filter===s[0]}" data-f="${s[0]}">${s[1]}<span>${s[0]==="all"?orders.length:orders.filter(o=>o.st===s[0]).length}</span></button>`).join("");
+  const v=view();const pages=Math.max(1,Math.ceil(v.length/SIZE));if(page>=pages)page=pages-1;
+  const rows=v.slice(page*SIZE,page*SIZE+SIZE);
+  $("rows").innerHTML=rows.length?rows.map(o=>`<tr tabindex="0" data-id="${o.id}"><td class="id">#${o.id}</td><td class="c-cust">${esc(o.cust)}<div style="font-size:13px;color:var(--mute);font-weight:400">${esc(o.city)} · ${(n=>n+(n===1?" item":" items"))(o.lines.reduce((s,l)=>s+l.q,0))}</div></td><td class="c-date">${fmtD(o.date)}, ${o.date.toTimeString().slice(0,5)}</td><td><span class="pill st-${o.st}">${stLabel[o.st]}</span></td><td class="num">${eur(total(o))}</td></tr>`).join("")
+   :`<tr><td colspan="5" class="empty">No order matches “${esc(q)}”. <button class="btn ghost" type="button" id="clear">Clear search</button></td></tr>`;
+  $("count").textContent=v.length?`${page*SIZE+1}–${Math.min(v.length,page*SIZE+SIZE)} of ${v.length} orders`:"0 orders";
+  $("prev").disabled=page===0;$("next").disabled=page>=pages-1;
+  document.querySelectorAll("th button").forEach(b=>b.textContent=b.textContent.replace(/ [▲▼]$/,"")+(b.dataset.s===sortK?(sortDir>0?" ▲":" ▼"):""));
+};
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filter=b.dataset.f;page=0;drawTable()}});
+$("q").addEventListener("input",e=>{q=e.target.value;page=0;drawTable()});
+$("prev").addEventListener("click",()=>{page--;drawTable()});$("next").addEventListener("click",()=>{page++;drawTable()});
+document.querySelector("thead").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(sortK===b.dataset.s)sortDir*=-1;else{sortK=b.dataset.s;sortDir=b.dataset.s==="cust"?1:-1}drawTable()});
+$("rows").addEventListener("click",e=>{if(e.target.id==="clear"){q="";$("q").value="";drawTable();return}const tr=e.target.closest("tr[data-id]");if(tr)openOrder(+tr.dataset.id)});
+$("rows").addEventListener("keydown",e=>{const tr=e.target.closest("tr[data-id]");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openOrder(+tr.dataset.id)}});
+
+/* ---------- dialogs ---------- */
+const dlg=$("dlg");let onSave=null;
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2400)};
+function openOrder(id){const o=orders.find(x=>x.id===id);
+  $("dTitle").textContent=`Order #${o.id}`;
+  $("dBody").innerHTML=`<dl><dt>Customer</dt><dd>${esc(o.cust)}</dd><dt>City</dt><dd>${esc(o.city)}</dd><dt>Placed</dt><dd>${fmtD(o.date)}, ${o.date.toTimeString().slice(0,5)}</dd></dl>
+  <div class="lines">${o.lines.map(l=>`<div><span>${l.q} × ${esc(l.p)}</span><span>${eur(l.q*l.u)}</span></div>`).join("")}<div><span>Shipping</span><span>${o.lines.length>2?"Free":eur(4.9)}</span></div><div style="font-weight:600"><span>Total</span><span>${eur(total(o))}</span></div></div>
+  <label for="dSt">Status<select id="dSt">${ST.map(s=>`<option value="${s[0]}" ${s[0]===o.st?"selected":""}>${s[1]}</option>`).join("")}</select></label>
+  <label for="dNote">Internal note<textarea id="dNote" rows="2" placeholder="Visible to your team only"></textarea></label>
+  <div class="log">${o.log.map(esc).join("<br>")}</div>`;
+  $("dFoot").innerHTML=`<button class="btn ghost" value="cancel">Cancel</button><button class="btn" value="save">Save changes</button>`;
+  onSave=()=>{const ns=$("dSt").value,note=$("dNote").value.trim();const stamp=new Date().toTimeString().slice(0,5);
+    if(ns!==o.st){o.log.push(`Today ${stamp} status ${stLabel[o.st]} → ${stLabel[ns]}`);o.st=ns}
+    if(note)o.log.push(`Today ${stamp} note: ${note}`);
+    refresh();toast(`Order #${o.id} saved`);return true};
+  dlg.showModal();}
+function openNew(){
+  $("dTitle").textContent="New order";
+  $("dBody").innerHTML=`<label for="nC">Customer name<input id="nC" autocomplete="off"></label><label for="nCity">City<select id="nCity">${CITY.map(c=>`<option>${c}</option>`).join("")}</select></label>
+  <label for="nP">Product<select id="nP">${PRODUCTS.map((p,i)=>`<option value="${i}">${esc(p[0])}, ${eur(p[1])}</option>`).join("")}</select></label><label for="nQ">Quantity<input id="nQ" type="number" min="1" max="20" value="1"></label><div class="err" id="nErr" role="alert"></div>`;
+  $("dFoot").innerHTML=`<button class="btn ghost" value="cancel">Cancel</button><button class="btn" value="save">Create order</button>`;
+  onSave=()=>{const c=$("nC").value.trim(),qn=+$("nQ").value;
+    if(c.length<2){$("nErr").textContent="Enter the customer's name.";return false}
+    if(!(qn>=1&&qn<=20)){$("nErr").textContent="Quantity must be between 1 and 20.";return false}
+    const p=PRODUCTS[+$("nP").value];const id=Math.max(...orders.map(o=>o.id))+1;
+    orders.push({id,cust:c,city:$("nCity").value,date:new Date(),st:"new",lines:[{p:p[0],q:qn,u:p[1]}],log:[`Today ${new Date().toTimeString().slice(0,5)} created by hand`]});
+    filter="all";q="";$("q").value="";sortK="date";sortDir=-1;page=0;refresh();toast(`Order #${id} created`);return true};
+  dlg.showModal();setTimeout(()=>$("nC").focus(),30);}
+$("dForm").addEventListener("submit",e=>{if(e.submitter&&e.submitter.value==="save"){if(!onSave()){e.preventDefault()}}});
+$("newBtn").addEventListener("click",openNew);
+$("stock").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){STOCK[b.dataset.p]+=20;refresh();toast(`Reorder sent: 20 × ${b.dataset.p}`)}});
+
+/* ---------- export, theme ---------- */
+$("csv").addEventListener("click",()=>{const v=view();const cell=s=>`"${String(s).replace(/"/g,'""')}"`;
+  const csv=["order,customer,city,date,status,total_eur",...v.map(o=>[o.id,o.cust,o.city,o.date.toISOString(),stLabel[o.st],total(o).toFixed(2)].map(cell).join(","))].join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="orders.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(`${v.length} orders exported`)});
+const setTheme=t=>{document.documentElement.dataset.theme=t;$("theme").textContent=t==="dark"?"Light mode":"Dark mode";drawChart()};
+$("theme").addEventListener("click",()=>setTheme((document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark"?"light":"dark"));
+if(matchMedia("(prefers-color-scheme: dark)").matches)$("theme").textContent="Light mode";
+
+$("today").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+const refresh=()=>{kpis();drawTable()};
+refresh();
+}
+</script>
+</body>
+</html>
