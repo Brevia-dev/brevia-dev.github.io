@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://brevia-dev.pages.dev/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://brevia-dev.pages.dev/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
   <url><loc>https://brevia-dev.pages.dev/demos/restaurant/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://brevia-dev.pages.dev/demos/admin/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://brevia-dev.pages.dev/demos/saas/</loc><lastmod>2026-12-08</lastmod></url>
@@ -10,7 +10,7 @@
   <url><loc>https://brevia-dev.pages.dev/services/excel-google-sheets/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://brevia-dev.pages.dev/services/conversion-pdf-excel-word/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://brevia-dev.pages.dev/services/chatbot-faq-site/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://brevia-dev.pages.dev/services/site-vitrine-wordpress/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://brevia-dev.pages.dev/services/site-vitrine-wordpress/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://brevia-dev.pages.dev/services/traduction-fr-en-ar/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://brevia-dev.pages.dev/developpeur/</loc><priority>0.9</priority></url>
+  <url><loc>https://brevia-dev.pages.dev/developpeur/</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>
