@@ -15,68 +15,73 @@
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://brevia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body data-vue="choix">
+<body data-vue="metier">
 <header class="top">
   <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#0b5d63"/><rect x="12" width="10" height="10" rx="2" fill="#0b5d63" opacity=".55"/><rect y="12" width="10" height="10" rx="2" fill="#0b5d63" opacity=".55"/><rect x="12" y="12" width="10" height="10" rx="2" fill="#ff6a4d"/></svg>Brevia</a>
-  <button class="lien ed" id="retour" type="button">Changer de modèle</button>
-  <span class="ed droite"><button class="btn clair" id="telecharger" type="button">Télécharger</button><button class="btn" id="ouvrirEnvoi" type="button">Envoyer</button></span>
-  <a class="lien ch droite" href="/#prix">Tarifs de mise en ligne</a>
+  <div class="ou"><strong id="ouEtape"></strong><span class="barre" aria-hidden="true"><i id="avance"></i></span></div>
 </header>
 
-<main id="choix">
-  <div class="intro">
-    <h1>Créez la maquette de votre site</h1>
-    <p>Choisissez un modèle, mettez votre nom, votre adresse et vos photos, puis envoyez-la-nous. Le modèle et la maquette sont gratuits ; seule la mise en ligne est payante, et votre site est prêt en 48&nbsp;h.</p>
-    <label class="metier" for="filtre">Votre métier <select id="filtre"></select></label>
-  </div>
-  <p id="compte" class="petit" aria-live="polite"></p>
+<main id="p-metier" class="page">
+  <h1 tabindex="-1">Quel est votre métier ?</h1>
+  <p class="aide">Créez la maquette de votre site en 5 étapes. C'est gratuit et sans engagement.</p>
+  <div id="metiers"></div>
+  <p class="petit">Photos : Pixabay. Vous pourrez mettre les vôtres.</p>
+</main>
+
+<main id="p-modele" class="page">
+  <h1 tabindex="-1">Quel modèle vous plaît ?</h1>
+  <p class="aide">Touchez celui que vous préférez. Vous pourrez en changer.</p>
   <div id="grille"></div>
-  <p class="petit">Commerces fictifs. Photos : Pixabay. Vous pourrez mettre les vôtres.</p>
 </main>
 
 <main id="editeur">
-  <section class="panneau" aria-label="Personnaliser">
-    <div class="onglets" role="tablist">
-      <button role="tab" type="button" data-o="infos" aria-selected="true">Infos</button><button role="tab" type="button" data-o="textes">Textes</button><button role="tab" type="button" data-o="photos">Photos</button><button role="tab" type="button" data-o="style">Style</button>
-    </div>
-    <div class="onglet" id="o-infos">
-      <label>Nom du commerce <input id="f-nom" maxlength="60"></label>
-      <label>Activité <input id="f-metier" maxlength="60"></label>
-      <label>Adresse <input id="f-adresse" maxlength="100" autocomplete="street-address"></label>
-      <label>Code postal et ville <input id="f-ville" maxlength="60"></label>
-      <label>Téléphone <input id="f-tel" type="tel" maxlength="24" autocomplete="tel"></label>
+  <section class="panneau" id="p-infos">
+    <h1 tabindex="-1">Vos informations</h1>
+    <p class="aide">Le nom et la ville suffisent pour commencer. Le reste peut attendre.</p>
+    <label>Nom de votre commerce <input id="f-nom" maxlength="60" autocomplete="organization"></label>
+    <label>Votre ville <input id="f-ville" maxlength="60" placeholder="Ex. : 37000 Tours"></label>
+    <p id="manque" class="erreur" role="alert"></p>
+    <label>Votre téléphone <input id="f-tel" type="tel" maxlength="24" autocomplete="tel" placeholder="Ex. : 06 12 34 56 78"></label>
+    <label>Votre adresse <input id="f-adresse" maxlength="100" autocomplete="street-address" placeholder="Ex. : 12 rue de la Place"></label>
+    <label>Vos horaires <textarea id="f-hor" rows="4" maxlength="400"></textarea></label>
+    <details><summary>Ajouter un email, Instagram ou Facebook</summary>
+      <label>Votre activité <input id="f-metier" maxlength="60"></label>
       <label>Email affiché sur le site <input id="f-mail" type="email" maxlength="80"></label>
-      <label>Horaires, une ligne par jour <textarea id="f-hor" rows="5" maxlength="400"></textarea></label>
       <label>Lien Instagram <input id="f-ig" type="url" maxlength="120" placeholder="https://www.instagram.com/…"></label>
       <label>Lien Facebook <input id="f-fb" type="url" maxlength="120" placeholder="https://www.facebook.com/…"></label>
-    </div>
-    <div class="onglet" id="o-textes" hidden>
-      <label>Phrase d'accueil <textarea id="f-sl" rows="2" maxlength="110"></textarea></label>
-      <label>Texte du bouton <input id="f-b" maxlength="32"></label>
-      <label>À propos <textarea id="f-ap" rows="6" maxlength="600"></textarea></label>
-      <h2>Vos services</h2>
-      <div id="services"></div>
-      <button class="btn clair" id="ajoutService" type="button">Ajouter un service</button>
-    </div>
-    <div class="onglet" id="o-photos" hidden>
-      <button type="button" class="btn" data-importer>Importer mes photos</button>
-      <p class="petit">Vous pouvez en choisir plusieurs à la fois. Touchez ensuite une photo ci-dessous pour la cadrer ou la changer.</p>
-      <div id="emplacements"></div>
-      <label class="case"><input type="checkbox" id="f-gal"> Ajouter trois photos avant le contact</label>
-    </div>
-    <div class="onglet" id="o-style" hidden>
-      <h2>Mise en page</h2><div id="styles"></div>
-      <h2>Couleurs</h2><div id="palettes"></div>
-      <div class="deux"><label>Couleur principale <input type="color" id="f-k1"></label><label>Couleur d'accent <input type="color" id="f-k2"></label></div>
-      <button class="lien" id="zero" type="button">Remettre les textes et photos de départ</button>
-    </div>
+    </details>
+  </section>
+  <section class="panneau" id="p-photos">
+    <h1 tabindex="-1">Vos photos</h1>
+    <p class="aide">Pas de photo ? Ce n'est pas grave : gardez les nôtres et touchez « Suivant ».</p>
+    <button type="button" class="btn grand" data-importer>Ajouter mes photos</button>
+    <p class="petit">Vous pouvez en choisir plusieurs à la fois. Elles se mettent toutes seules à la bonne taille.</p>
+    <h2>Les photos de votre site</h2>
+    <p class="petit">Touchez une photo pour la changer ou la recadrer.</p>
+    <div id="emplacements"></div>
+    <label class="case"><input type="checkbox" id="f-gal"> Ajouter trois photos en bas du site</label>
   </section>
   <section class="apercu" aria-label="Aperçu du site">
-    <div class="taille"><button type="button" data-l="1200" aria-pressed="true">Ordinateur</button><button type="button" data-l="390" aria-pressed="false">Téléphone</button><span class="petit">Touchez un texte ou une photo pour le modifier</span><button type="button" class="btn importer" data-importer>Importer mes photos</button></div>
+    <div class="taille"><h1 tabindex="-1">Voici votre site</h1><span class="aide">Touchez un texte ou une photo pour le changer.</span><span class="ecrans"><button type="button" data-l="1200" aria-pressed="true">Ordinateur</button><button type="button" data-l="390" aria-pressed="false">Téléphone</button></span><button class="btn clair" id="ouvrirPlus" type="button">Couleurs et textes</button></div>
     <div id="cadre"><iframe id="vue" title="Aperçu de votre site" sandbox="allow-scripts"></iframe></div>
   </section>
-  <div class="bascule"><button type="button" data-m="modif" aria-pressed="false">Modifier</button><button type="button" data-m="vue" aria-pressed="true">Aperçu</button></div>
 </main>
+
+<nav class="bas" aria-label="Étapes"><button class="btn clair" id="retour" type="button">Retour</button><button class="btn" id="suivant" type="button">Suivant</button><button class="btn" id="ouvrirEnvoi" type="button">Envoyer ma maquette</button></nav>
+
+<dialog id="plus" aria-labelledby="tl">
+  <div class="tete"><h2 id="tl">Couleurs et textes</h2><button type="button" class="btn" data-ferme>Terminé</button></div>
+  <h2>Couleurs</h2><div id="palettes"></div>
+  <details><summary>Choisir mes propres couleurs</summary><div class="deux"><label>Couleur principale <input type="color" id="f-k1"></label><label>Deuxième couleur <input type="color" id="f-k2"></label></div></details>
+  <h2>Textes</h2>
+  <label>Phrase d'accueil <textarea id="f-sl" rows="2" maxlength="110"></textarea></label>
+  <label>Texte du bouton <input id="f-b" maxlength="32"></label>
+  <label>Présentation <textarea id="f-ap" rows="6" maxlength="600"></textarea></label>
+  <h2>Vos services</h2>
+  <div id="services"></div>
+  <button class="btn clair" id="ajoutService" type="button">Ajouter un service</button>
+  <div class="actions"><button class="btn" type="button" data-ferme>Terminé</button><button class="lien" id="zero" type="button">Tout remettre comme au départ</button></div>
+</dialog>
 
 <input type="file" id="multi" accept="image/*" multiple hidden>
 
