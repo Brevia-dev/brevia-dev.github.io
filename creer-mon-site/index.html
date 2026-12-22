@@ -59,7 +59,8 @@
       <button class="btn clair" id="ajoutService" type="button">Ajouter un service</button>
     </div>
     <div class="onglet" id="o-photos" hidden>
-      <p class="petit">Touchez une photo pour la remplacer par une autre, ou par la vôtre.</p>
+      <button type="button" class="btn" data-importer>Importer mes photos</button>
+      <p class="petit">Vous pouvez en choisir plusieurs à la fois. Touchez ensuite une photo ci-dessous pour la changer.</p>
       <div id="emplacements"></div>
       <label class="case"><input type="checkbox" id="f-gal"> Ajouter trois photos avant le contact</label>
     </div>
@@ -71,11 +72,13 @@
     </div>
   </section>
   <section class="apercu" aria-label="Aperçu du site">
-    <div class="taille"><button type="button" data-l="1200" aria-pressed="true">Ordinateur</button><button type="button" data-l="390" aria-pressed="false">Téléphone</button><span class="petit">Touchez un texte ou une photo pour le modifier</span></div>
+    <div class="taille"><button type="button" data-l="1200" aria-pressed="true">Ordinateur</button><button type="button" data-l="390" aria-pressed="false">Téléphone</button><span class="petit">Touchez un texte ou une photo pour le modifier</span><button type="button" class="btn importer" data-importer>Importer mes photos</button></div>
     <div id="cadre"><iframe id="vue" title="Aperçu de votre site" sandbox="allow-scripts"></iframe></div>
   </section>
   <div class="bascule"><button type="button" data-m="modif" aria-pressed="false">Modifier</button><button type="button" data-m="vue" aria-pressed="true">Aperçu</button></div>
 </main>
+
+<input type="file" id="multi" accept="image/*" multiple hidden>
 
 <dialog id="choixPhoto" aria-labelledby="tp">
   <div class="tete"><h2 id="tp">Choisir une photo</h2><button type="button" class="lien" data-ferme>Fermer</button></div>

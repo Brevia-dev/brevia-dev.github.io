@@ -102,14 +102,42 @@ function ouvrirPhotos(k) { if (!/^(h|a|s[0-5]|g[0-2])$/.test(k)) return; emplace
 function banque() { const m = $("banque").value; $("photos").innerHTML = Array.from({length:METIERS[m].n},(_,i) => `<button type="button" data-n="${m}-${i+1}" aria-label="Photo ${i+1}"><img loading="lazy" src="photos/${m}-${i+1}.webp" alt=""></button>`).join(""); }
 $("banque").onchange = banque;
 $("photos").onclick = v => { const b = v.target.closest("[data-n]"); if (!b) return; delete imports[emplacement]; d.ph[emplacement] = b.dataset.n; fini(); };
-$("import").onchange = async v => {
-  const f = v.target.files[0]; if (!f) return; $("infoImport").textContent = "Préparation de la photo…";
+// Réduit la photo sur l'appareil (1400 px au plus, 165 Ko environ) ; le passage par le canevas retire aussi la position GPS.
+async function reduire(f) {
   const u = URL.createObjectURL(f);
   try {
-    const im = new Image(); im.src = u; await im.decode();
-    const z = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth*z); c.height = Math.round(im.naturalHeight*z);
-    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); imports[emplacement] = c.toDataURL("image/jpeg", .8); fini();
-  } catch { $("infoImport").textContent = "Cette image ne s'ouvre pas ici. Essayez une photo JPG ou PNG."; } finally { URL.revokeObjectURL(u); }
+    const im = new Image(); im.src = u;
+    // Safari refuse parfois decode() sur une grande photo qu'il sait pourtant afficher : on attend alors le chargement.
+    try { await im.decode(); } catch { if (!im.complete) await new Promise((ok,ko) => { im.onload = ok; im.onerror = ko; }); }
+    if (!im.naturalWidth) throw new Error("image illisible");
+    let r = "";
+    for (const [cote, q] of [[1400,.8],[1400,.65],[1200,.6],[1000,.55],[800,.5]]) {
+      const z = Math.min(1, cote / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.naturalWidth*z)); c.height = Math.max(1, Math.round(im.naturalHeight*z));
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); r = c.toDataURL("image/jpeg", q); c.width = c.height = 0;
+      if (r.length < 220000) break;
+    }
+    if (!r.startsWith("data:image/jpeg")) throw new Error("image illisible");
+    return r;
+  } finally { URL.revokeObjectURL(u); }
+}
+$("import").onchange = async v => {
+  const f = v.target.files[0], k = emplacement; if (!f) return; $("infoImport").textContent = "Préparation de la photo…";
+  try { imports[k] = await reduire(f); fini(); } catch { $("infoImport").textContent = "Cette image ne s'ouvre pas ici. Essayez une photo JPG ou PNG."; }
+};
+// Plusieurs photos d'un coup : elles remplissent les emplacements encore sans photo du client, la grande photo d'abord.
+document.querySelectorAll("[data-importer]").forEach(b => b.onclick = () => { $("multi").value = ""; $("multi").click(); });
+$("multi").onchange = async v => {
+  const F = [...v.target.files].filter(f => !f.type || f.type.startsWith("image/")); if (!F.length) return;
+  const B = document.querySelectorAll("[data-importer]"); B.forEach(b => { b.disabled = true; b.textContent = "Préparation…"; });
+  const P = []; let rate = 0;
+  for (const f of F.slice(0, 12)) try { P.push(await reduire(f)); } catch { rate++; }
+  const libres = () => utiles().filter(k => !imports[k]);
+  if (P.length > libres().length && !d.gal) { d.gal = true; $("f-gal").checked = true; }
+  const L = libres(), n = Math.min(L.length, P.length); for (let i = 0; i < n; i++) imports[L[i]] = P[i];
+  B.forEach(b => { b.disabled = false; b.textContent = "Importer mes photos"; });
+  if (n) { emplacements(); dessiner(L[0] === "h"); garder(); compter("importer"); }
+  const trop = F.length - rate - n;
+  dire([n ? `${n} photo${n>1?"s ajoutées":" ajoutée"}. Touchez une photo pour la changer.` : "", rate ? `${rate} image${rate>1?"s ne s'ouvrent":" ne s'ouvre"} pas ici : essayez en JPG ou PNG.` : "", trop > 0 ? `${trop} photo${trop>1?"s n'ont":" n'a"} pas trouvé de place : touchez une photo pour la remplacer.` : ""].filter(Boolean).join(" "));
 };
 function fini() { $("choixPhoto").close(); emplacements(); change(); }
 document.querySelectorAll("[data-ferme]").forEach(b => b.onclick = () => b.closest("dialog").close());
