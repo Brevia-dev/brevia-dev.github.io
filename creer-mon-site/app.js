@@ -1,7 +1,7 @@
 "use strict";
 const $ = i => document.getElementById(i), FORM = "https://formspree.io/f/xbgylrzg", CLE = "brevia-maquette-1", DEPOT = "https://brevia-photos.pages.dev";
 const NOMS_PH = {h:"Grande photo",a:"À propos",g0:"Galerie 1",g1:"Galerie 2",g2:"Galerie 3"};
-let d = null, imports = {}, emplacement = "h", largeur = 1200;
+let d = null, imports = {}, formats = {}, emplacement = "h", largeur = 1200;
 
 // ---------- maquette ----------
 const adressePhoto = p => new URL(`photos/${p}.webp`, location.origin+location.pathname).href;
@@ -18,12 +18,14 @@ function garder() { try { localStorage.setItem(CLE, JSON.stringify({d, imports})
 const vue = $("vue"); let pret = false, minuterie = 0;
 vue.srcdoc = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style id="c"></style><style>[data-k],[data-p]{cursor:pointer}[data-k]:hover{outline:2px dashed #ff6a4d;outline-offset:3px}[data-p]:hover{outline:3px solid #ff6a4d;outline-offset:-3px}</style></head><body><script>
 const envoi=x=>parent.postMessage(x,"*");
-addEventListener("message",v=>{if(v.source!==parent||typeof v.data.corps!=="string")return;const y=scrollY;document.getElementById("c").textContent=v.data.css;document.body.innerHTML=v.data.corps;scrollTo({top:v.data.haut?0:y,behavior:"instant"})});
+addEventListener("message",v=>{if(v.source!==parent||typeof v.data.corps!=="string")return;const y=scrollY;document.getElementById("c").textContent=v.data.css;document.body.innerHTML=v.data.corps;scrollTo({top:v.data.haut?0:y,behavior:"instant"});mesurer()});
+const mesurer=()=>{const f={};for(const x of document.querySelectorAll("[data-p]"))if(x.clientHeight)f[x.dataset.p]=x.clientWidth/x.clientHeight;envoi({formats:f})};addEventListener("resize",mesurer);
 addEventListener("click",v=>{v.preventDefault();const a=v.target.closest("a[href^='#']"),k=v.target.closest("[data-k]"),p=v.target.closest("[data-p]");if(k)envoi({champ:k.dataset.k});else if(p)envoi({photo:p.dataset.p});else if(a)document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"})});
 envoi({pret:1})<\/script></body></html>`;
 addEventListener("message", v => {
   if (v.source !== vue.contentWindow || !v.data) return;
   if (v.data.pret) { pret = true; dessiner(true); }
+  else if (v.data.formats && typeof v.data.formats === "object") formats = v.data.formats;
   else if (typeof v.data.champ === "string") viser(v.data.champ);
   else if (typeof v.data.photo === "string") ouvrirPhotos(v.data.photo);
 });
@@ -59,7 +61,7 @@ function choisir(m, t) {
     const v = depart(d.m);
     for (const k of CHAMPS) if (d[k] !== v[k]) n[k] = d[k];
     if (JSON.stringify(d.s) !== JSON.stringify(v.s)) n.s = d.s;
-    n.ph = d.m === m ? d.ph : {}; n.gal = d.gal; if (d.k1 || d.k2) { n.c = d.c; n.k1 = d.k1; n.k2 = d.k2; }
+    n.ph = d.m === m ? d.ph : {}; n.cad = d.m === m ? d.cad : Object.fromEntries(Object.entries(d.cad).filter(([k]) => imports[k])); n.gal = d.gal; if (d.k1 || d.k2) { n.c = d.c; n.k1 = d.k1; n.k2 = d.k2; }
   }
   d = n; ouvrir();
 }
@@ -82,11 +84,11 @@ function services() {
 }
 $("services").oninput = v => { const x = v.target.dataset; d.s[x.i][x.j] = v.target.value; change(); };
 $("services").onclick = v => { const i = v.target.dataset.sup; if (i === undefined) return; d.s.splice(i,1);
-  for (let j = +i; j < 6; j++) for (const o of [d.ph, imports]) { if (o["s"+(j+1)]) o["s"+j] = o["s"+(j+1)]; else delete o["s"+j]; }
+  for (let j = +i; j < 6; j++) for (const o of [d.ph, d.cad, imports]) { if (o["s"+(j+1)]) o["s"+j] = o["s"+(j+1)]; else delete o["s"+j]; }
   services(); emplacements(); change(); };
 $("ajoutService").onclick = () => { d.s.push(["Nouveau service","Décrivez-le en une phrase courte.",""]); services(); emplacements(); $(`v-${d.s.length-1}-0`).select(); change(); };
 function utiles() { const n = d.t === "mosaique" || d.t === "ardoise" ? 3 : d.s.length; return ["h", ...Array.from({length:n},(_,i)=>"s"+i), "a", ...(d.gal ? ["g0","g1","g2"] : [])]; }
-function emplacements() { $("emplacements").innerHTML = utiles().map(k => `<button type="button" data-ph="${k}"><img src="${e(src(k))}" alt="">${e(NOMS_PH[k] || (d.s[+k[1]]?.[0]) || "Photo "+(+k[1]+1))}</button>`).join(""); }
+function emplacements() { $("emplacements").innerHTML = utiles().map(k => `<button type="button" data-ph="${k}"><img src="${e(src(k))}" alt=""${d.cad[k] ? ` style="${d.cad[k][2] ? `object-position:${d.cad[k][0]}% ${d.cad[k][1]}%` : "object-fit:contain"}"` : ""}>${e(NOMS_PH[k] || (d.s[+k[1]]?.[0]) || "Photo "+(+k[1]+1))}</button>`).join(""); }
 $("emplacements").onclick = v => { const b = v.target.closest("[data-ph]"); if (b) ouvrirPhotos(b.dataset.ph); };
 function couleurs() {
   $("styles").innerHTML = Object.entries(STYLES).map(([k,s]) => `<button type="button" data-t="${k}" aria-pressed="${k===d.t}"><b>${s[0]}</b>${s[1]}</button>`).join("");
@@ -98,10 +100,43 @@ $("palettes").onclick = v => { const b = v.target.closest("[data-c]"); if (!b) r
 let sur = 0; $("zero").onclick = () => { if (Date.now()-sur > 4000) { sur = Date.now(); $("zero").textContent = "Tout effacer ? Touchez encore pour confirmer"; setTimeout(() => $("zero").textContent = "Remettre les textes et photos de départ", 4000); return; } d = depart(d.m, d.t); imports = {}; remplir(); dessiner(true); garder(); };
 
 // ---------- photos ----------
-function ouvrirPhotos(k) { if (!/^(h|a|s[0-5]|g[0-2])$/.test(k)) return; emplacement = k; $("banque").value = d.m; banque(); $("infoImport").textContent = "Votre photo reste sur votre appareil."; $("import").value = ""; $("choixPhoto").showModal(); }
+function ouvrirPhotos(k) { if (!/^(h|a|s[0-5]|g[0-2])$/.test(k)) return; emplacement = k; $("banque").value = d.m; banque(); $("infoImport").textContent = "Elle est ajustée automatiquement au format de l'emplacement."; $("import").value = ""; $("choixPhoto").showModal(); $("choixPhoto").scrollTop = 0; montrerCadre(); }
+
+// ---------- cadrage ----------
+// Le cadre a le format exact de l'emplacement dans l'aperçu. On ne retouche pas l'image : on retient le point visé et le
+// zoom (d.cad), appliqués par rendre() dans l'aperçu, la maquette téléchargée et le site commandé.
+const cad = () => d.cad[emplacement] || [50, 50, 1], borne = (x, a, b) => Math.min(b, Math.max(a, x));
+function montrerCadre() {
+  const r = borne(formats[emplacement] || 4/3, .4, 3.2), c = $("cadreur"), im = $("cadrePhoto"), a = src(emplacement);
+  c.style.aspectRatio = r; c.style.width = `min(100%, ${(40*r).toFixed(1)}dvh)`;
+  if (im.getAttribute("src") !== a) im.src = a;
+  im.style.cssText = cadrage(d, emplacement); $("zoom").value = cad()[2] || 1; $("entiere").setAttribute("aria-pressed", cad()[2] === 0);
+}
+// Dépassement de la photo hors du cadre, en pixels, pour un zoom donné.
+function marge(z) { const c = $("cadreur"), im = $("cadrePhoto"), W = c.clientWidth, H = c.clientHeight, s = Math.max(W/im.naturalWidth, H/im.naturalHeight) * (z || 1); return {W, H, x:im.naturalWidth*s - W, y:im.naturalHeight*s - H}; }
+function cadrer2(x, y, z) { d.cad[emplacement] = [Math.round(borne(x,0,100)*10)/10, Math.round(borne(y,0,100)*10)/10, z && Math.round(borne(z,1,4)*100)/100]; montrerCadre(); clearTimeout(cadrer2.m); cadrer2.m = setTimeout(emplacements, 200); change(); }
+function glisser(dx, dy) { const [x,y,z] = cad(); if (!z) return; const m = marge(z); cadrer2(m.x > 1 ? x - dx/m.x*100 : x, m.y > 1 ? y - dy/m.y*100 : y, z); }
+function zoomer(z) { // le centre du cadre ne bouge pas
+  const [x,y,z0] = cad(), a = marge(z0), b = marge(z = borne(z,1,4)), f = (p, m, n, T) => n > 1 ? ((p/100*m + T/2) * (n+T)/(m+T) - T/2) / n * 100 : 50;
+  cadrer2(f(x, Math.max(0,a.x), b.x, a.W), f(y, Math.max(0,a.y), b.y, a.H), z);
+}
+$("zoom").oninput = v => { if ($("cadrePhoto").naturalWidth) zoomer(+v.target.value); };
+$("entiere").onclick = () => cad()[2] === 0 ? cadrer2(50, 50, 1) : cadrer2(50, 50, 0);
+const doigts = new Map(), ecart = () => { const [a,b] = [...doigts.values()]; return Math.hypot(a[0]-b[0], a[1]-b[1]); };
+$("cadreur").onpointerdown = v => { doigts.set(v.pointerId, [v.clientX, v.clientY]); try { $("cadreur").setPointerCapture(v.pointerId); } catch {} };
+$("cadreur").onpointermove = v => {
+  const p = doigts.get(v.pointerId); if (!p || !$("cadrePhoto").naturalWidth) return;
+  if (doigts.size === 2) { const e0 = ecart(); doigts.set(v.pointerId, [v.clientX, v.clientY]); if (e0 > 0) zoomer((cad()[2] || 1) * ecart() / e0); return; }
+  doigts.set(v.pointerId, [v.clientX, v.clientY]); glisser(v.clientX - p[0], v.clientY - p[1]);
+};
+$("cadreur").onpointerup = $("cadreur").onpointercancel = v => doigts.delete(v.pointerId);
+$("cadreur").onkeydown = v => { const f = {ArrowLeft:[20,0],ArrowRight:[-20,0],ArrowUp:[0,20],ArrowDown:[0,-20]}[v.key]; if (f) { v.preventDefault(); glisser(...f); } };
+// Pose une photo du client : une photo verticale est visée un peu au-dessus du milieu, là où sont en général les visages.
+function poser(k, p) { imports[k] = p.r; if (p.haute) d.cad[k] = [50, 35, 1]; else delete d.cad[k]; }
+
 function banque() { const m = $("banque").value; $("photos").innerHTML = Array.from({length:METIERS[m].n},(_,i) => `<button type="button" data-n="${m}-${i+1}" aria-label="Photo ${i+1}"><img loading="lazy" src="photos/${m}-${i+1}.webp" alt=""></button>`).join(""); }
 $("banque").onchange = banque;
-$("photos").onclick = v => { const b = v.target.closest("[data-n]"); if (!b) return; delete imports[emplacement]; d.ph[emplacement] = b.dataset.n; fini(); };
+$("photos").onclick = v => { const b = v.target.closest("[data-n]"); if (!b) return; delete imports[emplacement]; delete d.cad[emplacement]; d.ph[emplacement] = b.dataset.n; fini(); };
 // Réduit la photo sur l'appareil (1400 px au plus, 165 Ko environ) ; le passage par le canevas retire aussi la position GPS.
 async function reduire(f) {
   const u = URL.createObjectURL(f);
@@ -117,12 +152,12 @@ async function reduire(f) {
       if (r.length < 220000) break;
     }
     if (!r.startsWith("data:image/jpeg")) throw new Error("image illisible");
-    return r;
+    return {r, haute: im.naturalHeight > im.naturalWidth};
   } finally { URL.revokeObjectURL(u); }
 }
 $("import").onchange = async v => {
   const f = v.target.files[0], k = emplacement; if (!f) return; $("infoImport").textContent = "Préparation de la photo…";
-  try { imports[k] = await reduire(f); fini(); } catch { $("infoImport").textContent = "Cette image ne s'ouvre pas ici. Essayez une photo JPG ou PNG."; }
+  try { poser(k, await reduire(f)); emplacements(); change(); $("infoImport").textContent = "Photo ajoutée. Cadrez-la ci-dessus."; montrerCadre(); $("choixPhoto").scrollTop = 0; } catch { $("infoImport").textContent = "Cette image ne s'ouvre pas ici. Essayez une photo JPG ou PNG."; }
 };
 // Plusieurs photos d'un coup : elles remplissent les emplacements encore sans photo du client, la grande photo d'abord.
 document.querySelectorAll("[data-importer]").forEach(b => b.onclick = () => { $("multi").value = ""; $("multi").click(); });
@@ -133,11 +168,12 @@ $("multi").onchange = async v => {
   for (const f of F.slice(0, 12)) try { P.push(await reduire(f)); } catch { rate++; }
   const libres = () => utiles().filter(k => !imports[k]);
   if (P.length > libres().length && !d.gal) { d.gal = true; $("f-gal").checked = true; }
-  const L = libres(), n = Math.min(L.length, P.length); for (let i = 0; i < n; i++) imports[L[i]] = P[i];
+  const L = libres(), n = Math.min(L.length, P.length); for (let i = 0; i < n; i++) poser(L[i], P[i]);
   B.forEach(b => { b.disabled = false; b.textContent = "Importer mes photos"; });
   if (n) { emplacements(); dessiner(L[0] === "h"); garder(); compter("importer"); }
+  if (n === 1) { ouvrirPhotos(L[0]); $("infoImport").textContent = "Photo ajoutée. Cadrez-la ci-dessus."; return; }
   const trop = F.length - rate - n;
-  dire([n ? `${n} photo${n>1?"s ajoutées":" ajoutée"}. Touchez une photo pour la changer.` : "", rate ? `${rate} image${rate>1?"s ne s'ouvrent":" ne s'ouvre"} pas ici : essayez en JPG ou PNG.` : "", trop > 0 ? `${trop} photo${trop>1?"s n'ont":" n'a"} pas trouvé de place : touchez une photo pour la remplacer.` : ""].filter(Boolean).join(" "));
+  dire([n ? `${n} photo${n>1?"s ajoutées":" ajoutée"}. Touchez une photo pour la cadrer ou la changer.` : "", rate ? `${rate} image${rate>1?"s ne s'ouvrent":" ne s'ouvre"} pas ici : essayez en JPG ou PNG.` : "", trop > 0 ? `${trop} photo${trop>1?"s n'ont":" n'a"} pas trouvé de place : touchez une photo pour la remplacer.` : ""].filter(Boolean).join(" "));
 };
 function fini() { $("choixPhoto").close(); emplacements(); change(); }
 document.querySelectorAll("[data-ferme]").forEach(b => b.onclick = () => b.closest("dialog").close());

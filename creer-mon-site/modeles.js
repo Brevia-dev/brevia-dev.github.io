@@ -20,7 +20,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}h1,h2,h3,p{margin:0;ov
 .btn{display:inline-block;background:var(--accent);color:var(--suracc);text-decoration:none;font-weight:700;padding:15px 26px;border-radius:var(--r);line-height:1.25}
 nav{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}nav b{margin-right:auto;font-size:21px;line-height:1.2}nav a{text-decoration:none;font-size:15px}
 h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:28px}h3{font-size:21px;margin-bottom:6px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:26px}.ph{overflow:hidden;border-radius:var(--r)}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:26px}.ph{overflow:hidden;border-radius:var(--r);background:var(--doux)}
 .prix{font-weight:700;white-space:nowrap}.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gal .ph{aspect-ratio:4/3}
 .ct{background:var(--fonce);color:var(--surfonce)}.ct .g3{gap:34px}.ct h3{font-size:16px;opacity:.72;font-weight:500}.ct p{white-space:pre-line}.ct .btn{margin-top:28px}
@@ -59,11 +59,18 @@ cocon:`:root{--r:26px}body{font-family:${ROND};background:var(--clair)}.btn{bord
 h2{text-align:center;font-weight:600;color:var(--fonce)}.sv{background:var(--doux);border-radius:clamp(28px,5vw,60px);margin:clamp(48px,6vw,80px) 14px 0}.sv article{text-align:center}.sv .ph{aspect-ratio:1;margin-bottom:18px}.sv h3{color:var(--fonce)}.ap h2{text-align:left}.ap .ph{aspect-ratio:1;border-radius:26px 26px 999px 999px}.ct{border-radius:clamp(28px,5vw,60px) clamp(28px,5vw,60px) 0 0}.ct h2{color:inherit}.ct .w{text-align:center}`
 };
 
+// Cadrage d'une photo dans son emplacement : d.cad[k] = [x %, y %, zoom]. La photo remplit toujours l'emplacement sans
+// être déformée ; zoom 0 = photo entière, avec des marges. Le point choisi reste visible quel que soit l'écran.
+function cadrage(d, k) {
+  const c = d.cad?.[k]; if (!c) return "";
+  return c[2] === 0 ? "object-fit:contain" : `object-position:${c[0]}% ${c[1]}%` + (c[2] > 1 ? `;transform:scale(${c[2]});transform-origin:${c[0]}% ${c[1]}%` : "");
+}
+
 function rendre(d, src) {
   const p = PALETTES[d.c] || PALETTES.ocean, fonce = d.k1 || p[1], accent = d.k2 || p[2], clair = p[3], surf = surFond(fonce);
   let accclair = accent; for (let i=0; i<9 && contraste(accclair,fonce)<4.5; i++) accclair = melange(accclair, surf, .2);
   const vars = `:root{--fonce:${fonce};--accent:${accent};--clair:${clair};--encre:${melange(fonce,"#101010",.6)};--surfonce:${surf};--suracc:${surFond(accent)};--accclair:${accclair};--mot:${Math.max(6,...String(d.nom||"").split(/[\s-]+/).map(x=>x.length))};--doux:${melange(clair,accent,.13)};--trait:${melange(clair,fonce,.25)}}`;
-  const ph = (k, cls="") => `<div class="ph ${cls}" data-p="${k}"><img src="${e(src(k))}" alt="${e(d.nom)}"></div>`;
+  const ph = (k, cls="") => `<div class="ph ${cls}" data-p="${k}"><img src="${e(src(k))}" alt="${e(d.nom)}"${cadrage(d,k) && ` style="${cadrage(d,k)}"`}></div>`;
   const T = (tag, k, v, cls="") => `<${tag}${cls?` class="${cls}"`:""} data-k="${k}">${e(v)}</${tag}>`;
   const tel = (d.tel||"").replace(/[^\d+]/g,""), lienTel = tel ? "tel:"+tel : "#contact";
   const btn = `<a class="btn" href="${lienTel}" data-k="b">${e(d.b)}</a>`;
@@ -106,7 +113,7 @@ const HORAIRES = "Mardi à vendredi : 9 h à 18 h\nSamedi : 9 h à 17 h\nDimanch
 function depart(m, t) {
   const M = METIERS[m];
   return {m, t: t || M.tpl[0], c: M.pal, k1:"", k2:"", nom:M.nom, metier:M.l, adresse:"12 rue de la Place", ville:"Votre ville", tel:"01 99 00 12 34", mail:"", hor:HORAIRES,
-    ig:"", fb:"", sl:M.sl, b:M.b, ap:M.ap, s:M.s.map(x=>[x[0],x[1],""]), ph:{}, gal:false};
+    ig:"", fb:"", sl:M.sl, b:M.b, ap:M.ap, s:M.s.map(x=>[x[0],x[1],""]), ph:{}, cad:{}, gal:false};
 }
 function photoDefaut(d, k) {
   const n = METIERS[d.m].n, i = {h:1,s0:2,s1:3,s2:4,a:5,g0:6,g1:7,g2:8,s3:6,s4:7,s5:8}[k] || 1;
@@ -126,5 +133,7 @@ function verifier(o) {
   for (const k of ["k1","k2"]) if (/^#[0-9a-f]{6}$/i.test(o[k]||"")) r[k] = o[k];
   if (Array.isArray(o.s)) r.s = o.s.filter(Array.isArray).slice(0,6).map(x => [0,1,2].map(i => String(x[i] ?? "").slice(0,200)));
   if (o.ph && typeof o.ph === "object") for (const [k,v] of Object.entries(o.ph)) if (/^(h|a|s[0-5]|g[0-2])$/.test(k) && existe(v)) r.ph[k] = v;
+  if (o.cad && typeof o.cad === "object") for (const [k,v] of Object.entries(o.cad)) if (/^(h|a|s[0-5]|g[0-2])$/.test(k) && Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))
+    r.cad[k] = [Math.min(100,Math.max(0,v[0])), Math.min(100,Math.max(0,v[1])), v[2] === 0 ? 0 : Math.min(4,Math.max(1,v[2]))];
   r.gal = o.gal === true; return r;
 }
