@@ -1,5 +1,5 @@
 "use strict";
-const $ = i => document.getElementById(i), FORM = "https://formspree.io/f/xbgylrzg", CLE = "brevia-maquette-1";
+const $ = i => document.getElementById(i), FORM = "https://formspree.io/f/xbgylrzg", CLE = "brevia-maquette-1", DEPOT = "https://brevia-photos.pages.dev";
 const NOMS_PH = {h:"Grande photo",a:"À propos",g0:"Galerie 1",g1:"Galerie 2",g2:"Galerie 3"};
 let d = null, imports = {}, emplacement = "h", largeur = 1200;
 
@@ -162,9 +162,22 @@ async function telecharger(v) {
 const compter = x => { try { window.goatcounter?.count?.({path:"creer-mon-site/"+x, title:x, event:true}); } catch {} };
 
 // ---------- envoyer ----------
+// Photos importées : chiffrées ici, puis déposées. Le dépôt ne reçoit jamais la clé, qui part avec la demande.
+const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+async function deposer(cles) {
+  const cle = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const k = await crypto.subtle.importKey("raw", cle, "AES-GCM", false, ["encrypt"]);
+  const c = await crypto.subtle.encrypt({name:"AES-GCM", iv}, k, new TextEncoder().encode(JSON.stringify(Object.fromEntries(cles.map(x => [x, imports[x]])))));
+  const arret = new AbortController(), t = setTimeout(() => arret.abort(), 90000);
+  try {
+    const r = await fetch(DEPOT + "/depot", {method:"POST", headers:{"Content-Type":"application/octet-stream"}, body:new Blob([iv, c]), signal:arret.signal});
+    const {id} = r.ok ? await r.json() : {}; if (!/^[\w-]{24}$/.test(id || "")) throw new Error(r.status);
+    return `${DEPOT}/p/${id}#${b64(cle)}`;
+  } finally { clearTimeout(t); }
+}
 const lien = () => location.origin + location.pathname + "#m=" + encoder();
 const propre = s => String(s||"").replace(/\s+/g," ").trim();
-$("ouvrirEnvoi").onclick = () => { $("formEnvoi").hidden = false; $("merci").hidden = true; $("erreur").textContent = ""; $("noteImport").hidden = $("noteImport2").hidden = !utiles().some(k => imports[k]); if (!$("e-mail").value) $("e-mail").value = d.mail; $("envoi").showModal(); };
+$("ouvrirEnvoi").onclick = () => { $("formEnvoi").hidden = false; $("merci").hidden = true; $("erreur").textContent = ""; $("noteImport").hidden = !utiles().some(k => imports[k]); if (!$("e-mail").value) $("e-mail").value = d.mail; $("envoi").showModal(); };
 $("copier").onclick = async () => { try { await navigator.clipboard.writeText(lien()); dire("Lien copié." + (Object.keys(imports).length ? " Vos photos importées n'y sont pas." : "")); } catch { dire("Copie impossible sur ce navigateur."); } };
 $("formEnvoi").onsubmit = async v => {
   v.preventDefault(); const m = $("e-mail").value.trim();
@@ -172,15 +185,15 @@ $("formEnvoi").onsubmit = async v => {
   const base = depart(d.m);
   if (d.nom === base.nom && d.ville === base.ville) { $("erreur").textContent = "Mettez d'abord le nom de votre commerce et votre ville dans l'onglet Infos."; return; }
   if ($("e-piege").value) return;
-  const n = utiles().filter(k => imports[k]).length;
+  const cles = utiles().filter(k => imports[k]), n = cles.length, b = $("envoyer"); let photos = ""; b.disabled = true; $("erreur").textContent = "";
+  if (n) { b.textContent = "Envoi de vos photos…"; try { photos = await deposer(cles); } catch {} b.textContent = "Envoyer ma maquette"; }
   // Une seule ligne par information : HQ lit les champs Formspree ligne par ligne.
   const besoin = [`Site vitrine pour ${propre(d.nom)}, ${propre(d.metier)}, ${propre(d.ville)}`, `[MAQUETTE SITE] ${METIERS[d.m].l}, style ${STYLES[d.t][0]}`, `Adresse : ${propre(d.adresse === base.adresse ? "" : d.adresse) || "non indiquée"}, ${propre(d.ville)}`, `Téléphone : ${propre(d.tel === base.tel ? "" : d.tel) || "non indiqué"}`,
-    `Photos importées par le client : ${n ? n+" (à recevoir en réponse à notre email)" : "aucune"}`, `Message : ${propre($("e-msg").value) || "aucun"}`, `Maquette : ${lien()}`].join("\n");
-  const b = $("envoyer"); b.disabled = true; $("erreur").textContent = "";
+    `Photos importées par le client : ${!n ? "aucune" : photos ? `aucune à joindre, ${n} déjà reçue${n>1?"s":""}` : n+" (à recevoir en réponse à notre email)"}`, ...(photos ? [`Photos : ${photos}`] : []), `Message : ${propre($("e-msg").value) || "aucun"}`, `Maquette : ${lien()}`].join("\n");
   try {
     const r = await fetch(FORM, {method:"POST", headers:{"Accept":"application/json","Content-Type":"application/json"}, body:JSON.stringify({email:m, besoin, langue:"fr", _subject:"Brevia : nouvelle demande (maquette)"})});
     if (!r.ok) throw new Error(r.status);
-    $("formEnvoi").hidden = true; $("merci").hidden = false; compter("envoyer");
+    $("formEnvoi").hidden = true; $("merci").hidden = false; $("noteImport2").hidden = !n || !!photos; compter("envoyer");
   } catch { $("erreur").textContent = "L'envoi n'a pas marché. Réessayez, ou téléchargez votre maquette et envoyez-la à brevia.dev@gmail.com."; } finally { b.disabled = false; }
 };
 
