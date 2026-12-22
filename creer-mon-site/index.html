@@ -25,6 +25,8 @@
   <h1 tabindex="-1">Quel est votre métier ?</h1>
   <p class="aide">Créez la maquette de votre site en 5 étapes. C'est gratuit et sans engagement.</p>
   <button type="button" class="btn clair voir" id="voirVideo"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9L1 19z" fill="currentColor"/></svg>Voir la vidéo d'aide</button>
+  <label class="cherche">Cherchez votre métier <input id="cherche" type="search" autocomplete="off" placeholder="Ex. : coiffure"></label>
+  <p id="rien" class="aide" role="status" hidden>Nous n'avons pas encore ce métier : choisissez « Autre métier », tout se personnalise.</p>
   <div id="metiers"></div>
   <p class="petit">Photos : Pixabay. Vous pourrez mettre les vôtres.</p>
 </main>
@@ -33,6 +35,7 @@
   <h1 tabindex="-1">Quel modèle vous plaît ?</h1>
   <p class="aide">Touchez celui que vous préférez. Vous pourrez en changer.</p>
   <div id="grille"></div>
+  <button type="button" class="btn clair grand" id="plusModeles">Voir d'autres modèles</button>
 </main>
 
 <main id="editeur">

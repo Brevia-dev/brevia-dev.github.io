@@ -71,10 +71,20 @@ function complet() {
 const triMetiers = Object.entries(METIERS).sort((a,b) => (a[0]==="autre") - (b[0]==="autre") || a[1].l.localeCompare(b[1].l, "fr"));
 $("banque").innerHTML = triMetiers.map(([k,m]) => `<option value="${k}">${e(m.l)}</option>`).join("");
 function metiers() { if (!$("metiers").childElementCount) $("metiers").innerHTML = triMetiers.map(([k,m]) => `<button type="button" data-m="${k}"><img loading="lazy" src="photos/${k}-1.webp" alt=""><span>${e(m.l)}</span></button>`).join(""); }
+// Recherche sans accents ni majuscules, avec quelques mots courants ; « Autre métier » reste toujours proposé.
+const MOTS = {coiffure:"coiffeur coiffeuse cheveux", institut:"estheticienne beaute massage spa soin", plombier:"plomberie chauffage chaudiere", boulangerie:"boulanger patissier pain gateau", bar:"pub biere cocktail", restaurant:"cuisine traiteur bistrot", burger:"fast food snack kebab tacos", asiatique:"sushi japonais chinois vietnamien thai", garage:"mecanicien mecanique voiture auto", electricien:"electricite", jardin:"jardinage espaces verts paysage", hotel:"gite chambre", epicerie:"alimentation fruits legumes superette", telephone:"ordinateur portable ecran depannage", sport:"fitness coach pilates musculation gym", peintre:"peinture", couvreur:"toiture toit", librairie:"livres papeterie", cordonnier:"chaussures cles", autoecole:"permis conduite", tatoueur:"tatouage tattoo piercing", opticien:"lunettes optique", kine:"osteo masseur therapeute sante", immobilier:"agent maison location", mode:"pret a porter robe", bijouterie:"bijoux montre horloger", couture:"couturiere retouche", pressing:"laverie linge repassage", nettoyage:"femme de menage entretien vitres", taxi:"vtc chauffeur", macon:"maconnerie batiment travaux terrasse", menuisier:"menuiserie bois meuble cuisine", serrurier:"serrurerie cle porte", veterinaire:"animaux chien chat", toiletteur:"chien animaux", caviste:"vin", photographe:"photo mariage", onglerie:"ongles manucure", danse:"cours", traiteur:"mariage reception buffet", boucherie:"boucher viande", fromagerie:"fromage fromager", chocolatier:"chocolat bonbons", carrosserie:"voiture peinture", demenagement:"demenageur", fleuriste:"fleurs bouquet", barbier:"barbe coiffeur homme", cafe:"the salon", pizzeria:"pizza italien"};
+const plat = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+$("cherche").oninput = () => {
+  const q = plat($("cherche").value).trim(); let n = 0;
+  for (const b of $("metiers").children) { const k = b.dataset.m, v = !q || plat(METIERS[k].l + " " + (MOTS[k]||"")).split(/[^a-z]+/).some(x => x.startsWith(q)) || plat(METIERS[k].l).includes(q); b.hidden = !v && k !== "autre"; if (v && k !== "autre") n++; }
+  $("rien").hidden = n > 0;
+};
+$("plusModeles").onclick = () => { document.querySelectorAll("#grille [hidden]").forEach(x => x.hidden = false); $("plusModeles").hidden = true; };
 $("metiers").onclick = v => { const b = v.target.closest("[data-m]"); if (b) { metier = b.dataset.m; aller("modele"); } };
 function grille() {
   const f = metier || d?.m || "autre", L = [...METIERS[f].tpl, ...Object.keys(STYLES).filter(t => !METIERS[f].tpl.includes(t))];
-  $("grille").innerHTML = L.map(t => `<button class="modele" type="button" data-m="${f}" data-t="${t}"${d?.m === f && d.t === t ? ' aria-current="true"' : ""}><span class="v"><img loading="lazy" width="480" height="600" src="apercu/${f}-${t}.webp" alt=""></span><strong>${STYLES[t][0]}</strong><small>${STYLES[t][1]}</small><span class="btn">Choisir ce modèle</span></button>`).join("");
+  $("plusModeles").hidden = false;
+  $("grille").innerHTML = L.map((t,i) => `<button class="modele" type="button"${i > 5 ? " hidden" : ""} data-m="${f}" data-t="${t}"${d?.m === f && d.t === t ? ' aria-current="true"' : ""}><span class="v"><img loading="lazy" width="480" height="600" src="apercu/${f}-${t}.webp" alt=""></span><strong>${STYLES[t][0]}</strong><small>${STYLES[t][1]}</small><span class="btn">Choisir ce modèle</span></button>`).join("");
 }
 $("grille").onclick = v => { const b = v.target.closest(".modele"); if (b) { choisir(b.dataset.m, b.dataset.t); aller("infos"); } };
 function choisir(m, t) {
