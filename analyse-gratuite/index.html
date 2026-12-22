@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==="brevia-dev.github.io")location.replace("https://brevia-dev.pages.dev"+location.pathname)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse gratuite de votre site internet · Brevia</title>
+<meta name="description" content="Entrez l'adresse du site de votre commerce : vous voyez tout de suite ce qui est bien et ce qui vous fait perdre des clients. Gratuit, sans email à donner.">
+<link rel="canonical" href="https://brevia-dev.pages.dev/analyse-gratuite/">
+<meta property="og:title" content="Analyse gratuite de votre site internet · Brevia">
+<meta property="og:description" content="Ce qui est bien, ce qui vous fait perdre des clients. Résultat immédiat.">
+<meta property="og:url" content="https://brevia-dev.pages.dev/analyse-gratuite/">
+<style>
+:root{color-scheme:light;--ink:#14161a;--mut:#4d555c;--teal:#0b5d63;--rule:#d7dcdf;--coral:#ff6a4d}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:650;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,58px);max-width:16ch}h2{font-size:clamp(24px,2.8vw,32px)}p{margin:0;max-width:62ch}a{color:var(--teal)}.w{max-width:1060px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{border-bottom:1px solid var(--rule)}nav .w{display:flex;gap:22px;align-items:center;min-height:64px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--ink);font-size:15px}.brand{font-weight:700;font-size:20px;margin-right:auto;display:flex;gap:8px;align-items:center}
+.hero{background:var(--teal);color:#fff;padding:clamp(48px,7vw,96px) 0}.hero p{margin:18px 0 28px;font-size:19px;color:#dfeeee}form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;max-width:720px}label{flex:1 1 300px;font-weight:600}
+input{display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;padding:13px 14px;border:0;border-radius:10px;color:var(--ink);background:#fff}.btn{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:10px;padding:14px 22px;background:var(--coral);color:#14161a;text-decoration:none;cursor:pointer;min-height:52px}.btn:disabled{opacity:.7;cursor:wait}:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+#erreur{color:#fff;font-weight:600;font-size:16px;margin:12px 0 0}#res{padding:clamp(40px,6vw,72px) 0}#res h2{margin-bottom:12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:30px 0}ul{list-style:none;margin:0;padding:0}li{padding:12px 0 12px 32px;border-bottom:1px solid var(--rule);position:relative}li::before{position:absolute;left:2px;font-weight:700;content:"✓";color:var(--teal)}.am li::before{content:"→";color:#b8391d}
+h3{margin:0 0 6px;font-size:19px}.pt{font-size:15px;color:var(--mut)}footer{border-top:1px solid var(--rule);padding:22px 0;font-size:14px;color:var(--mut)}.suite{background:#f1f4f5;border-radius:14px;padding:28px;display:grid;gap:14px;justify-items:start}
+@media(max-width:720px){.cols{grid-template-columns:1fr}nav a.l{display:none}}
+</style>
+<script data-goatcounter="https://brevia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav><div class="w"><a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#0b5d63"/><rect x="12" width="10" height="10" rx="2" fill="#0b5d63" opacity=".55"/><rect y="12" width="10" height="10" rx="2" fill="#0b5d63" opacity=".55"/><rect x="12" y="12" width="10" height="10" rx="2" fill="#ff6a4d"/></svg>Brevia</a><a class="l" href="/creer-mon-site/">Créer ma maquette</a><a class="l" href="/#prix">Prix</a></div></nav>
+<header class="hero"><div class="w">
+  <h1>Que vaut le site de votre commerce ?</h1>
+  <p>Entrez son adresse : vous voyez tout de suite ce qui est bien et ce qui peut vous faire perdre des clients. C'est gratuit, sans inscription.</p>
+  <form id="f" novalidate><label>Adresse de votre site <input id="site" inputmode="url" autocapitalize="none" autocomplete="url" spellcheck="false" maxlength="300" placeholder="www.votre-commerce.fr"></label><button class="btn" id="go">Analyser mon site</button></form>
+  <p id="erreur" role="alert"></p>
+</div></header>
+<main class="w"><section id="res" hidden aria-live="polite" tabindex="-1"></section>
+<section id="quoi" style="padding:clamp(40px,6vw,72px) 0"><h2>Ce que nous regardons</h2><ul style="margin-top:16px;max-width:680px"><li>L'affichage sur téléphone et la sécurité (https)</li><li>Le bouton pour vous appeler, vos horaires, le plan</li><li>Le temps de réponse</li><li>Ce que Google lit : titre, description, infos pratiques</li></ul><p class="pt" style="margin-top:18px">L'analyse est automatique et porte sur la page d'accueil. Nous ne gardons ni l'adresse ni le résultat.</p></section></main>
+<footer><div class="w"><a href="/">Accueil</a> · <a href="/mentions-legales/">Mentions légales</a> · brevia.dev@gmail.com</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n};
+const suite=(titre,texte)=>{const d=el("div","","suite");d.append(el("h2",titre),el("p",texte));const a=el("a","Créer ma maquette gratuite","btn");a.href="/creer-mon-site/";const m=el("p","Ou écrivez-nous : ","pt"),l=el("a","brevia.dev@gmail.com");l.href="mailto:brevia.dev@gmail.com?subject=Analyse%20de%20mon%20site";m.append(l);d.append(a,m);return d};
+const liste=(titre,L,c)=>{const d=el("div","",c);d.append(el("h3",titre));const u=el("ul");L.forEach(x=>u.append(el("li",x)));d.append(u);return d};
+$("f").onsubmit=async v=>{v.preventDefault();$("erreur").textContent="";const site=$("site").value.trim();if(!site){$("erreur").textContent="Entrez l'adresse de votre site.";$("site").focus();return}
+ const b=$("go");b.disabled=true;b.textContent="Analyse en cours…";
+ try{const r=await fetch("/api/analyse",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({site})}),o=await r.json();if(o.erreur){$("erreur").textContent=o.erreur;return}
+  const R=$("res");R.replaceChildren();
+  if(o.pasUnSite)R.append(suite("C'est une page de réseau ou d'annuaire, pas votre propre site","Elle est utile, mais elle ne vous appartient pas. Voyez en quelques minutes à quoi ressemblerait un site à votre nom."));
+  else if(o.bloque)R.append(el("h2","Nous n'avons pas pu lire "+o.hote),el("p","Ce site refuse les visites automatiques. Cela ne veut pas dire qu'il a un problème : écrivez-nous et nous le regarderons nous-mêmes."));
+  else if(o.injoignable)R.append(el("h2",o.hote+" ne répond pas chez nous"),el("p","Vérifiez l'adresse, puis ouvrez-la sur votre téléphone. Si elle ne s'affiche pas non plus, vos clients voient la même chose."),el("br"),suite("Repartir sur de bonnes bases","Choisissez un modèle pour votre métier et voyez votre futur site. La maquette est gratuite, seule la mise en ligne est payante."));
+  else{const n=o.important.length;R.append(el("h2",n?(n===1?"Un point à corriger en priorité":n+" points à corriger en priorité"):"Votre site est déjà bien"),el("p",n?"Voici ce que nous avons vu sur "+o.hote+".":"Nous n'avons rien trouvé d'important à corriger sur "+o.hote+". Bravo."));
+   const c=el("div","","cols");if(o.bien.length)c.append(liste("Ce qui est bien",o.bien,""));const a=[...o.important,...o.details];if(a.length)c.append(liste(n?"Ce qui peut vous apporter plus de clients":"Des détails qui pourraient encore aider",a,"am"));R.append(c);
+   if(!o.lisible)R.append(el("p","Cette page se construit surtout dans le navigateur : nous n'avons pas pu vérifier le téléphone, les horaires ni le plan.","pt"),el("br"));
+   if(n)R.append(suite("Voyez ce que donnerait un nouveau site","Choisissez un modèle pour votre métier et mettez vos informations. La maquette est gratuite, seule la mise en ligne est payante, et votre site est prêt en 48 h."))}
+  $("quoi").hidden=true;R.hidden=false;R.focus({preventScroll:true});R.scrollIntoView({behavior:"smooth"});try{goatcounter.count({path:"analyse-gratuite/resultat",title:"analyse",event:true})}catch{}
+ }catch{$("erreur").textContent="L'analyse n'a pas marché. Réessayez dans un instant."}finally{b.disabled=false;b.textContent="Analyser mon site"}};
+}
+</script>
+</body>
+</html>
