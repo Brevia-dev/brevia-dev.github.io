@@ -71,6 +71,7 @@ details p{margin-top:10px;color:var(--mut)}
 .contact p{margin:0 auto 22px;color:#c9d3d6}
 .contact .btn{background:var(--coral);border-color:var(--coral)}
 .trades{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mq{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:26px 0}.mq img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:12px}@media (max-width:860px){.mq{grid-template-columns:1fr 1fr;gap:12px}}
 .trades li{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-weight:600}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .why h3{color:var(--teal)}
@@ -84,6 +85,7 @@ footer{padding:22px 0;font-size:14px;color:var(--mut)}
 <body>
 <nav><div class="wrap">
   <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#0b5d63"/><rect x="12" width="10" height="10" rx="2" fill="#0b5d63" opacity=".55"/><rect y="12" width="10" height="10" rx="2" fill="#0b5d63" opacity=".55"/><rect x="12" y="12" width="10" height="10" rx="2" fill="#ff6a4d"/></svg>Brevia</a>
+  <a class="l" href="/creer-mon-site/">Créer ma maquette</a>
   <a class="l" href="#exemples">Exemples</a>
   <a class="l" href="#methode">Comment ça marche</a>
   <a class="l" href="#prix">Prix</a>
@@ -97,7 +99,7 @@ footer{padding:22px 0;font-size:14px;color:var(--mut)}
     <h1>Le site de votre commerce, en ligne en 48&nbsp;h.</h1>
     <p>Restaurant, boulangerie, garage, salon, artisan : nous imaginons d'abord votre site, vous le voyez avant de vous engager, puis nous le mettons en ligne.</p>
     <ul class="facts"><li>150 € tout compris</li><li>Sans abonnement</li><li>Adapté aux téléphones</li><li>Prêt pour Google</li></ul>
-    <div class="ctas"><a class="btn" href="#contact">Demander mon site</a><a class="btn ghost" href="#exemples">Voir des exemples</a></div>
+    <div class="ctas"><a class="btn" href="/creer-mon-site/">Créer ma maquette gratuite</a><a class="btn ghost" href="#exemples">Voir des exemples</a></div>
   </div>
   <div class="shot"><img src="/commerces/img/pizzeria.jpg" alt="Exemple de site pour une pizzeria" width="800" height="1467"></div>
 </div></header>
@@ -113,7 +115,14 @@ footer{padding:22px 0;font-size:14px;color:var(--mut)}
   <p class="note" style="margin-top:14px">Exemples de commerces fictifs. Photos : Pixabay. Votre site utilise vos propres photos si vous en avez.</p>
 </div></section>
 
-<section class="alt"><div class="wrap">
+<section id="maquette" class="alt"><div class="wrap">
+  <h2>Créez votre maquette vous-même, gratuitement</h2>
+  <p>Choisissez un modèle pour votre métier, mettez votre nom, votre adresse et vos photos, puis envoyez-nous le résultat. Le modèle et la maquette sont gratuits ; seule la mise en ligne est payante, et votre site est prêt en 48&nbsp;h.</p>
+  <div class="mq"><a href="/creer-mon-site/?metier=fleuriste&amp;style=revue"><img src="/creer-mon-site/apercu/fleuriste-revue.webp" alt="Modèle de site pour fleuriste" loading="lazy" width="480" height="600"></a><a href="/creer-mon-site/?metier=barbier&amp;style=affiche"><img src="/creer-mon-site/apercu/barbier-affiche.webp" alt="Modèle de site pour barbier" loading="lazy" width="480" height="600"></a><a href="/creer-mon-site/?metier=cafe&amp;style=mosaique"><img src="/creer-mon-site/apercu/cafe-mosaique.webp" alt="Modèle de site pour café" loading="lazy" width="480" height="600"></a><a href="/creer-mon-site/?metier=plombier&amp;style=direct"><img src="/creer-mon-site/apercu/plombier-direct.webp" alt="Modèle de site pour plombier" loading="lazy" width="480" height="600"></a></div>
+  <a class="btn" href="/creer-mon-site/">Choisir mon modèle</a>
+</div></section>
+
+<section><div class="wrap">
   <h2>Pour quels commerces ?</h2>
   <p>Pour tous ceux que les clients cherchent sur leur téléphone avant de se déplacer.</p>
   <ul class="trades">
@@ -122,24 +131,24 @@ footer{padding:22px 0;font-size:14px;color:var(--mut)}
   </ul>
 </div></section>
 
-<section><div class="wrap why">
+<section class="alt"><div class="wrap why">
   <div><h3>Vous ne payez rien avant d'avoir vu</h3><p>La maquette de votre site vous est montrée avant toute commande.</p></div>
   <div><h3>Un prix connu d'avance</h3><p>150 € tout compris. Pas d'abonnement obligatoire, pas de frais cachés.</p></div>
   <div><h3>Un vrai contact</h3><p>Une seule adresse email, une réponse en français, rapidement.</p></div>
 </div></section>
 
-<section id="methode" class="alt"><div class="wrap">
+<section id="methode"><div class="wrap">
   <h2>Comment ça marche</h2>
-  <p>Pas de modèle tout fait ni de réunion interminable : un échange par email suffit.</p>
+  <p>Pas de réunion interminable : un échange par email suffit.</p>
   <div class="steps">
-    <div class="step"><h3>Vous voyez votre maquette</h3><p>Nous imaginons le site de votre commerce et vous l'envoyons, avant tout engagement.</p></div>
+    <div class="step"><h3>Vous voyez votre maquette</h3><p>Vous la créez vous-même en quelques minutes, ou nous l'imaginons pour vous. C'est gratuit et sans engagement.</p></div>
     <div class="step"><h3>Vous dites oui</h3><p>Vous recevez un devis de 150 €, prix fixe, et versez un acompte de 75 € par carte.</p></div>
     <div class="step"><h3>En ligne en 48&nbsp;h</h3><p>Votre site est publié, rapide, lisible sur téléphone et visible sur Google. Vous réglez alors les 75 € restants.</p></div>
     <div class="step"><h3>Il vit avec vous</h3><p>Une série de retouches est incluse. Ensuite, 30 € la modification, ou l'abonnement à 150 € par an, modifications comprises.</p></div>
   </div>
 </div></section>
 
-<section id="prix"><div class="wrap price">
+<section id="prix" class="alt"><div class="wrap price">
   <div>
     <h2>Un prix fixe et clair</h2>
     <p>Vous savez dès le départ ce que vous payez. Pas d'abonnement, pas de frais cachés, pas de surprise à la fin.</p>
@@ -162,7 +171,7 @@ footer{padding:22px 0;font-size:14px;color:var(--mut)}
   </div>
 </div></section>
 
-<section id="faq" class="alt"><div class="wrap">
+<section id="faq"><div class="wrap">
   <h2>Questions fréquentes</h2>
   <details><summary>Qui est Brevia ?</summary><p>Une petite équipe de développement web, basée en Tunisie, qui crée des sites pour des commerces et des artisans en France et dans les pays francophones. Tout se passe par email, en français.</p></details>
   <details><summary>Pourquoi un prix aussi bas ?</summary><p>Nous faisons des sites d'une page, pensés pour les commerces de proximité, avec une méthode rodée. Pas besoin d'une boutique en ligne ou d'un site de vingt pages pour être trouvé et contacté.</p></details>

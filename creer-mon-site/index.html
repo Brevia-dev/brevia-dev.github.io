@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==="brevia-dev.github.io")location.replace("https://brevia-dev.pages.dev"+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin">
+<title>Créez la maquette de votre site, gratuitement · Brevia</title>
+<meta name="description" content="Choisissez un modèle pour votre métier, mettez votre nom, vos photos et vos horaires, téléchargez la maquette. Gratuit. Mise en ligne en 48 h si vous le souhaitez.">
+<link rel="canonical" href="https://brevia-dev.pages.dev/creer-mon-site/">
+<meta property="og:title" content="Créez la maquette de votre site, gratuitement · Brevia">
+<meta property="og:description" content="Un modèle pour votre métier, vos textes, vos photos. La maquette est gratuite.">
+<meta property="og:url" content="https://brevia-dev.pages.dev/creer-mon-site/">
+<meta property="og:image" content="https://brevia-dev.pages.dev/commerces/img/boulangerie.jpg">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://brevia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body data-vue="choix">
+<header class="top">
+  <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="10" height="10" rx="2" fill="#0b5d63"/><rect x="12" width="10" height="10" rx="2" fill="#0b5d63" opacity=".55"/><rect y="12" width="10" height="10" rx="2" fill="#0b5d63" opacity=".55"/><rect x="12" y="12" width="10" height="10" rx="2" fill="#ff6a4d"/></svg>Brevia</a>
+  <button class="lien ed" id="retour" type="button">Changer de modèle</button>
+  <span class="ed droite"><button class="btn clair" id="telecharger" type="button">Télécharger</button><button class="btn" id="ouvrirEnvoi" type="button">Envoyer</button></span>
+  <a class="lien ch droite" href="/#prix">Tarifs de mise en ligne</a>
+</header>
+
+<main id="choix">
+  <div class="intro">
+    <h1>Créez la maquette de votre site</h1>
+    <p>Choisissez un modèle, mettez votre nom, votre adresse et vos photos, puis envoyez-la-nous. Le modèle et la maquette sont gratuits ; seule la mise en ligne est payante, et votre site est prêt en 48&nbsp;h.</p>
+    <label class="metier" for="filtre">Votre métier <select id="filtre"></select></label>
+  </div>
+  <p id="compte" class="petit" aria-live="polite"></p>
+  <div id="grille"></div>
+  <p class="petit">Commerces fictifs. Photos : Pixabay. Vous pourrez mettre les vôtres.</p>
+</main>
+
+<main id="editeur">
+  <section class="panneau" aria-label="Personnaliser">
+    <div class="onglets" role="tablist">
+      <button role="tab" type="button" data-o="infos" aria-selected="true">Infos</button><button role="tab" type="button" data-o="textes">Textes</button><button role="tab" type="button" data-o="photos">Photos</button><button role="tab" type="button" data-o="style">Style</button>
+    </div>
+    <div class="onglet" id="o-infos">
+      <label>Nom du commerce <input id="f-nom" maxlength="60"></label>
+      <label>Activité <input id="f-metier" maxlength="60"></label>
+      <label>Adresse <input id="f-adresse" maxlength="100" autocomplete="street-address"></label>
+      <label>Code postal et ville <input id="f-ville" maxlength="60"></label>
+      <label>Téléphone <input id="f-tel" type="tel" maxlength="24" autocomplete="tel"></label>
+      <label>Email affiché sur le site <input id="f-mail" type="email" maxlength="80"></label>
+      <label>Horaires, une ligne par jour <textarea id="f-hor" rows="5" maxlength="400"></textarea></label>
+      <label>Lien Instagram <input id="f-ig" type="url" maxlength="120" placeholder="https://www.instagram.com/…"></label>
+      <label>Lien Facebook <input id="f-fb" type="url" maxlength="120" placeholder="https://www.facebook.com/…"></label>
+    </div>
+    <div class="onglet" id="o-textes" hidden>
+      <label>Phrase d'accueil <textarea id="f-sl" rows="2" maxlength="110"></textarea></label>
+      <label>Texte du bouton <input id="f-b" maxlength="32"></label>
+      <label>À propos <textarea id="f-ap" rows="6" maxlength="600"></textarea></label>
+      <h2>Vos services</h2>
+      <div id="services"></div>
+      <button class="btn clair" id="ajoutService" type="button">Ajouter un service</button>
+    </div>
+    <div class="onglet" id="o-photos" hidden>
+      <p class="petit">Touchez une photo pour la remplacer par une autre, ou par la vôtre.</p>
+      <div id="emplacements"></div>
+      <label class="case"><input type="checkbox" id="f-gal"> Ajouter trois photos avant le contact</label>
+    </div>
+    <div class="onglet" id="o-style" hidden>
+      <h2>Mise en page</h2><div id="styles"></div>
+      <h2>Couleurs</h2><div id="palettes"></div>
+      <div class="deux"><label>Couleur principale <input type="color" id="f-k1"></label><label>Couleur d'accent <input type="color" id="f-k2"></label></div>
+      <button class="lien" id="zero" type="button">Remettre les textes et photos de départ</button>
+    </div>
+  </section>
+  <section class="apercu" aria-label="Aperçu du site">
+    <div class="taille"><button type="button" data-l="1200" aria-pressed="true">Ordinateur</button><button type="button" data-l="390" aria-pressed="false">Téléphone</button><span class="petit">Touchez un texte ou une photo pour le modifier</span></div>
+    <div id="cadre"><iframe id="vue" title="Aperçu de votre site" sandbox="allow-scripts"></iframe></div>
+  </section>
+  <div class="bascule"><button type="button" data-m="modif" aria-pressed="false">Modifier</button><button type="button" data-m="vue" aria-pressed="true">Aperçu</button></div>
+</main>
+
+<dialog id="choixPhoto" aria-labelledby="tp">
+  <div class="tete"><h2 id="tp">Choisir une photo</h2><button type="button" class="lien" data-ferme>Fermer</button></div>
+  <label class="btn depot" for="import">Importer ma photo<input type="file" id="import" accept="image/*"></label>
+  <p class="petit" id="infoImport">Votre photo reste sur votre appareil.</p>
+  <label>Ou une photo de notre sélection <select id="banque"></select></label>
+  <div id="photos"></div>
+</dialog>
+
+<dialog id="envoi" aria-labelledby="te">
+  <form id="formEnvoi" novalidate>
+    <div class="tete"><h2 id="te">Envoyer ma maquette</h2><button type="button" class="lien" data-ferme>Fermer</button></div>
+    <p>Le choix du modèle et la maquette sont <strong>gratuits</strong>, sans engagement. La mise en ligne est payante : <strong>150&nbsp;€</strong>, hébergement compris, et votre site est prêt 48&nbsp;h après votre accord et l'acompte. <a href="/#prix" target="_blank" rel="noopener">Voir les tarifs</a></p>
+    <label>Votre email <input id="e-mail" type="email" autocomplete="email" required maxlength="100"></label>
+    <label>Un petit message, si vous le souhaitez <textarea id="e-msg" rows="4" maxlength="1200" placeholder="Une question, une envie, un changement à prévoir…"></textarea></label>
+    <input type="text" id="e-piege" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="note" id="noteImport" hidden>Vous avez importé des photos. Elles ne partent pas avec ce formulaire : téléchargez votre maquette, puis joignez le fichier en répondant à l'email que vous recevrez de nous.</p>
+    <p class="petit">Nous recevons votre email, votre message et le contenu de la maquette, uniquement pour vous répondre. <a href="/mentions-legales/" target="_blank" rel="noopener">Mentions légales</a></p>
+    <p id="erreur" role="alert"></p>
+    <div class="actions"><button class="btn" id="envoyer" type="submit">Envoyer ma maquette</button><button class="btn clair" id="telecharger2" type="button">Télécharger ma maquette</button></div>
+    <button class="lien" id="copier" type="button">Copier le lien de ma maquette</button>
+  </form>
+  <div id="merci" hidden><h2>Votre maquette est bien envoyée</h2><p>Nous la regardons et nous vous répondons par email. Pensez à vérifier vos courriers indésirables.</p><p class="note" id="noteImport2" hidden>N'oubliez pas vos photos : téléchargez la maquette et joignez le fichier en répondant à notre email.</p><div class="actions"><button class="btn" id="telecharger3" type="button">Télécharger ma maquette</button><button class="btn clair" type="button" data-ferme>Fermer</button></div></div>
+</dialog>
+<div id="info" role="status"></div>
+<noscript><p style="padding:24px">Le configurateur a besoin de JavaScript. Vous pouvez aussi nous écrire à brevia.dev@gmail.com.</p></noscript>
+<script src="data.js"></script><script src="modeles.js"></script><script src="app.js"></script>
+</body>
+</html>
