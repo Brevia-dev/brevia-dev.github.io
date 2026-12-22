@@ -1,42 +1,16 @@
 "use strict";
 const $ = i => document.getElementById(i), FORM = "https://formspree.io/f/xbgylrzg", CLE = "brevia-maquette-1";
-const CHAMPS = ["nom","metier","adresse","ville","tel","mail","hor","ig","fb","sl","b","ap"];
-const HORAIRES = "Mardi à vendredi : 9 h à 18 h\nSamedi : 9 h à 17 h\nDimanche et lundi : fermé";
 const NOMS_PH = {h:"Grande photo",a:"À propos",g0:"Galerie 1",g1:"Galerie 2",g2:"Galerie 3"};
 let d = null, imports = {}, emplacement = "h", largeur = 1200;
 
 // ---------- maquette ----------
-function depart(m, t) {
-  const M = METIERS[m];
-  return {m, t: t || M.tpl[0], c: M.pal, k1:"", k2:"", nom:M.nom, metier:M.l, adresse:"12 rue de la Place", ville:"Votre ville", tel:"01 99 00 12 34", mail:"", hor:HORAIRES,
-    ig:"", fb:"", sl:M.sl, b:M.b, ap:M.ap, s:M.s.map(x=>[x[0],x[1],""]), ph:{}, gal:false};
-}
-function photoDefaut(k) {
-  const n = METIERS[d.m].n, i = {h:1,s0:2,s1:3,s2:4,a:5,g0:6,g1:7,g2:8,s3:6,s4:7,s5:8}[k] || 1;
-  return `${d.m}-${(i-1)%n+1}`;
-}
-const PHOTO = /^([a-z]+)-(\d+)$/;
-const existe = p => { const r = PHOTO.exec(p||""); return !!r && Object.hasOwn(METIERS,r[1]) && +r[2]>=1 && +r[2]<=METIERS[r[1]].n; };
 const adressePhoto = p => new URL(`photos/${p}.webp`, location.origin+location.pathname).href;
-const src = k => imports[k] || adressePhoto(existe(d.ph[k]) ? d.ph[k] : photoDefaut(k));
+const src = k => imports[k] || adressePhoto(photoDe(d, k));
 
 // Lien de la maquette : #m=<JSON en base64url>. Rien de ce qu'il contient n'est cru sur parole.
 function encoder() {
   const o = {...d}; const b = new TextEncoder().encode(JSON.stringify(o)); let s = ""; b.forEach(x => s += String.fromCharCode(x));
   return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-}
-function decoder(h) {
-  try { const s = atob(h.replace(/-/g,"+").replace(/_/g,"/")); return verifier(JSON.parse(new TextDecoder().decode(Uint8Array.from(s, c => c.charCodeAt(0))))); } catch { return null; }
-}
-function verifier(o) {
-  if (!o || typeof o !== "object") return null;
-  const m = Object.hasOwn(METIERS, o.m) ? o.m : "autre", r = depart(m, Object.hasOwn(STYLES, o.t) ? o.t : undefined);
-  for (const k of CHAMPS) if (typeof o[k] === "string") r[k] = o[k].slice(0, 600);
-  if (Object.hasOwn(PALETTES, o.c)) r.c = o.c;
-  for (const k of ["k1","k2"]) if (/^#[0-9a-f]{6}$/i.test(o[k]||"")) r[k] = o[k];
-  if (Array.isArray(o.s)) r.s = o.s.filter(Array.isArray).slice(0,6).map(x => [0,1,2].map(i => String(x[i] ?? "").slice(0,200)));
-  if (o.ph && typeof o.ph === "object") for (const [k,v] of Object.entries(o.ph)) if (/^(h|a|s[0-5]|g[0-2])$/.test(k) && existe(v)) r.ph[k] = v;
-  r.gal = o.gal === true; return r;
 }
 function garder() { try { localStorage.setItem(CLE, JSON.stringify({d, imports})); } catch { try { localStorage.setItem(CLE, JSON.stringify({d, imports:{}})); } catch {} } }
 
