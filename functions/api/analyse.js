@@ -34,6 +34,13 @@ async function lire(u) {
   }
   return null;
 }
+// Page remplie par JavaScript (React, Vue, constructeurs IA) ou presque sans texte : on ne donne aucun avis, comme SiteAudit.java.
+const visible = h => h.replace(/<(script|style|noscript|template)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+export function jugeable(html) {
+  const h = html.toLowerCase(), n = visible(h.replace(/<head[\s>][\s\S]*?<\/head>/g, " ")).length;
+  const coquille = /id=["']?(root|app|__next|__nuxt|svelte)["'\s>]|type=["']?module/.test(h);
+  return n >= (coquille ? 300 : 200);
+}
 export function constats(url, html, secondes, annee) {
   const h = html.toLowerCase(), texte = h.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
   const bien = [], important = [], details = [], lisible = texte.length >= 200;
@@ -64,5 +71,6 @@ export async function onRequestPost({request}) {
   let p = null; try { p = await lire(u); if (!p && u.protocol === "https:") { u.protocol = "http:"; p = await lire(u); } } catch { try { if (u.protocol === "https:") { u.protocol = "http:"; p = await lire(u); } } catch {} }
   if (p?.bloque) return json({bloque: true, hote: u.hostname});
   if (!p) return json({injoignable: true, hote: u.hostname});
+  if (!jugeable(p.html)) return json({illisible: true, hote: new URL(p.url).hostname});
   return json({hote: new URL(p.url).hostname, ...constats(p.url, p.html, p.secondes, new Date().getFullYear())});
 }
