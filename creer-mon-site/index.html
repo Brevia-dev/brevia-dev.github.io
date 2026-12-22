@@ -24,6 +24,7 @@
 <main id="p-metier" class="page">
   <h1 tabindex="-1">Quel est votre métier ?</h1>
   <p class="aide">Créez la maquette de votre site en 5 étapes. C'est gratuit et sans engagement.</p>
+  <button type="button" class="btn clair voir" id="voirVideo"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9L1 19z" fill="currentColor"/></svg>Voir la vidéo d'aide</button>
   <div id="metiers"></div>
   <p class="petit">Photos : Pixabay. Vous pourrez mettre les vôtres.</p>
 </main>
@@ -68,6 +69,11 @@
 </main>
 
 <nav class="bas" aria-label="Étapes"><button class="btn clair" id="retour" type="button">Retour</button><button class="btn" id="suivant" type="button">Suivant</button><button class="btn" id="ouvrirEnvoi" type="button">Envoyer ma maquette</button></nav>
+
+<dialog id="aide" aria-labelledby="tv">
+  <div class="tete"><h2 id="tv">Comment ça marche</h2><button type="button" class="btn" data-ferme>Fermer</button></div>
+  <video id="film" controls playsinline preload="none" poster="aide.webp" width="720" height="1120" aria-label="Vidéo sans son de 50 secondes : touchez votre métier, choisissez un modèle, écrivez votre nom et votre ville, ajoutez vos photos, puis envoyez."><source src="aide.mp4" type="video/mp4"></video>
+</dialog>
 
 <dialog id="plus" aria-labelledby="tl">
   <div class="tete"><h2 id="tl">Couleurs et textes</h2><button type="button" class="btn" data-ferme>Terminé</button></div>

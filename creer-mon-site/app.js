@@ -59,6 +59,8 @@ function aller(n, remplace) { if (document.body.dataset.vue === n && !remplace) 
 addEventListener("popstate", v => { const n = v.state?.n; if (n && (ORDRE.indexOf(n) < 1 || (n === "modele" ? metier : d))) montrer(n); });
 $("retour").onclick = () => aller(ORDRE[ORDRE.indexOf(document.body.dataset.vue) - 1]);
 $("suivant").onclick = () => { if (document.body.dataset.vue === "infos" && !complet()) return; aller(ORDRE[ORDRE.indexOf(document.body.dataset.vue) + 1]); };
+$("voirVideo").onclick = () => { $("aide").showModal(); $("film").currentTime = 0; $("film").play().catch(() => {}); compter("video"); };
+$("aide").addEventListener("close", () => $("film").pause());
 $("ouvrirPlus").onclick = () => { $("plus").showModal(); $("plus").scrollTop = 0; };
 function complet() {
   const b = depart(d.m), k = d.nom === b.nom ? "nom" : d.ville === b.ville ? "ville" : ""; if (!k) return true;
